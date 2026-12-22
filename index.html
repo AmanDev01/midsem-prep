@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MidSemPrep — M.Tech AI/ML Mid-Semester Exam Prep</title>
+<meta name="description" content="Simplified study notes, solved sample papers and high-probability topics for AAS, DMML, DRL and ACI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+</script>
+<script>
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="logo" href="index.html">🎓 MidSem<span>Prep</span></a>
+  
+  <nav class="main-nav">
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="aas.html" >AAS</a>
+    <a href="dmml.html" >DMML</a>
+    <a href="drl.html" >DRL</a>
+    <a href="aci.html" >ACI</a>
+  </nav>
+  <button id="themeBtn" title="Toggle dark mode">🌙</button>
+
+</div></header>
+<div class="wrap">
+<div class="hero">
+  <h1>🎓 Mid-Semester Exam Prep Hub</h1>
+  <p>Everything you need for your M.Tech (AI &amp; ML) EC2 mid-semester exams — simplified notes with diagrams, fully solved sample papers, and high-probability topics for all 4 subjects. Study from any device, anywhere.</p>
+  <div class="meta"><span>BITS Pilani WILP</span><span>4 Subjects</span><span>75+ Solved Questions</span><span>48 Ranked Hot Topics</span><span>32 Diagrams</span></div>
+</div>
+
+<main>
+<section>
+  <h2>📚 Pick Your Subject</h2>
+  <div class="subject-grid">
+    <a class="subject-card" href="aas.html" style="--card-color:#3556d4">
+      <div class="icon">🏗️</div>
+      <h3>AAS</h3>
+      <div class="code">Architecting AI Systems · AIML ZG509</div>
+      <p>AI vs traditional software, architect's role, ADLC, core components (feature store, model registry…), batch/streaming/online styles, model serving.</p>
+      <p><b>Inside:</b> 32 solved sample questions · 12 hot topics · 8 diagrams · 14 comparison tables</p>
+      <span class="cta">Start studying →</span>
+    </a>
+    <a class="subject-card" href="dmml.html" style="--card-color:#0e8a5f">
+      <div class="icon">🗄️</div>
+      <h3>DMML</h3>
+      <div class="code">Data Management for ML · Sessions 1–7</div>
+      <p>Data formats &amp; encodings, data architectures (lake vs warehouse vs lakehouse), pipelines, ETL/ELT, DataOps, ML lifecycle, ingestion.</p>
+      <p><b>Inside:</b> 10-question practice paper with solutions · 12 hot topics · 9 diagrams · 31 tables</p>
+      <span class="cta">Start studying →</span>
+    </a>
+    <a class="subject-card" href="drl.html" style="--card-color:#b45f06">
+      <div class="icon">🤖</div>
+      <h3>DRL</h3>
+      <div class="code">Deep Reinforcement Learning · 6 Q × 5% = 30%</div>
+      <p>Multi-armed bandits, MDPs, Bellman equations, Dynamic Programming, Monte Carlo methods — intuition first, then formulas.</p>
+      <p><b>Inside:</b> 25 solved numericals (step-by-step) · formula sheet · 12 hot topics · 7 diagrams</p>
+      <span class="cta">Start studying →</span>
+    </a>
+    <a class="subject-card" href="aci.html" style="--card-color:#6d3fc0">
+      <div class="icon">🧠</div>
+      <h3>ACI</h3>
+      <div class="code">Artificial &amp; Computational Intelligence · AIMLC ZG557</div>
+      <p>Intelligent agents, A* &amp; heuristics, hill climbing, genetic algorithms, ACO, NEAT, minimax, alpha-beta pruning, MCTS.</p>
+      <p><b>Inside:</b> 2 full sample papers solved (60 marks) · 12 hot topics · 8 diagrams · algorithm traces</p>
+      <span class="cta">Start studying →</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>🧭 How to Use This Site</h2>
+  <div class="grid3">
+    <div class="card"><b>1 · Start with 🎯 Hot Topics</b><p>Each subject page opens with topics ranked ★★★ / ★★ / ★ by exam probability — based on official sample papers and slide emphasis. Cover the ★★★ ones first.</p></div>
+    <div class="card"><b>2 · Read the 📘 Notes</b><p>Short, simple-English notes with diagrams, comparison tables, 💡 key points, 🧠 memory tricks and ⚠️ exam traps. Every formula comes with a plain-English meaning.</p></div>
+    <div class="card"><b>3 · Practice the 📝 Papers</b><p>Try each question yourself, then tap it to reveal the full step-by-step solution. All arithmetic in the solutions has been verified.</p></div>
+  </div>
+  <div class="key-point">On your phone: everything works offline once a page has loaded. Tap 🌙 for dark mode (great for night study). Use the tab buttons at the top of each page to jump between Hot Topics, Notes and Papers.</div>
+</section>
+
+<section>
+  <h2>🗓️ Suggested Revision Order</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>DRL &amp; ACI first</b> (most numerical — need practice time). Work every solved numerical with pen and paper: bandits, value iteration, MC returns, A* traces, alpha-beta pruning.</li>
+      <li><b>AAS next</b> — concept-heavy; focus on the comparison tables (AI vs traditional software, batch vs streaming vs online, REST vs gRPC) and the ADLC stages.</li>
+      <li><b>DMML last pass</b> — mostly compare-and-contrast; the tables are the exam gold (warehouse vs lake vs lakehouse, ETL vs ELT, row vs column, Avro vs Parquet vs Protobuf).</li>
+      <li><b>Final day:</b> re-read every 🎯 Hot Topics section + the DRL formula sheet + every ⚠️ Exam Trap box across all subjects.</li>
+    </ol>
+  </div>
+  <div class="warn">In the exam, marks come from <b>showing the method</b>: substitution steps in numericals, open/closed lists in A*, alpha/beta values at each node, and naming the exact terms in theory answers. Practice writing, not just reading.</div>
+</section>
+</main>
+
+</div>
+<button id="topBtn" title="Back to top">↑</button>
+<footer class="site-footer">
+  Made for BITS Pilani WILP M.Tech (AI &amp; ML) · Mid-Semester EC2 Prep · Study notes simplified from course material.<br>
+  Tip: use the 🌙 button for dark mode · All answers open/close on tap · Works offline once loaded.
+</footer>
+<script>
+const btn = document.getElementById('themeBtn');
+function syncBtn() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+syncBtn();
+btn.onclick = () => {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (d) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+  syncBtn();
+  location.reload(); // re-render mermaid in new theme
+};
+const topBtn = document.getElementById('topBtn');
+addEventListener('scroll', () => { topBtn.style.display = scrollY > 600 ? 'block' : 'none'; });
+topBtn.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>

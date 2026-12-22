@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMML — Data Management for Machine Learning</title>
+<meta name="description" content="Data representations, architectures, pipelines, DataOps & ML lifecycle — simplified notes, solved questions and hot topics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+</script>
+<script>
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="logo" href="index.html">🎓 MidSem<span>Prep</span></a>
+  
+  <nav class="main-nav">
+    <a href="index.html" >🏠 Home</a>
+    <a href="aas.html" >AAS</a>
+    <a href="dmml.html" class="active" >DMML</a>
+    <a href="drl.html" >DRL</a>
+    <a href="aci.html" >ACI</a>
+  </nav>
+  <button id="themeBtn" title="Toggle dark mode">🌙</button>
+
+</div></header>
+<div class="wrap">
+<div class="hero"><h1>DMML — Data Management for Machine Learning</h1><p>Data representations, architectures, pipelines, DataOps & ML lifecycle — simplified notes, solved questions and hot topics.</p>
+<div class="meta"><span>Sessions 1–7</span><span>Sessions 1–7</span><span>Solved Q&A</span><span>Compare-&-contrast heavy</span></div></div>
+
+<nav class="tabs">
+  <a href="#hot">🎯 Hot Topics</a>
+  <a href="#notes">📘 Study Notes</a>
+  <a href="#paper">📝 Solved Sample Paper</a>
+</nav>
+<main>
+<section id="hot">
+  <h2>🎯 High-Probability Topics — Study These First</h2>
+  <p>Ranking is based on the weight each topic gets in the official slides and chapter notes, the MediLink lab (the only worked case study — expect at least one scenario in that style), and classic BITS WILP exam patterns: compare-contrast tables plus "choose and justify" scenarios.</p>
+
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Data Warehouse vs Data Mart vs Data Lake vs Lakehouse</b> — the signature comparison of this course (whole section of Session 3 + Session 2). Be able to: give the 4-way comparison table (schema on write/read, ETL/ELT, cost, risks), define data swamp / dark data / WORN, explain why a lakehouse adds ACID table formats (Delta/Iceberg) to lake storage, and pick the right store for a given scenario.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Lambda vs Kappa architecture</b> — the bank fraud scenario from the slides is a ready-made exam question. Be able to: draw both, name the three Lambda layers (batch/cold, speed/hot, serving), state Lambda's duplicate-logic drawback and Kappa's replay idea, list Kappa's costs, and map both onto ML training vs real-time inference (training-serving skew).</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>OLTP vs OLAP + row-major vs column-major layouts</b> — compare on at least 5 dimensions with one example of each from the same business. Be ready for a small numerical: data read by a query from a row file vs a columnar file (e.g. 160 GB vs 2.4 GB), plus OLAP operations (roll-up, drill-down, slice/dice, pivot) and ACID vs BASE.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>ETL vs ELT</b> — define both, explain the three shortcomings of ETL (unstructured data, velocity, real-time) and the two reasons ELT won (cloud infrastructure, need for real-time data). Know where each fits warehouse vs lake, and the EtLT variant.</div></div>
+
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Serialization formats + schema evolution + modes of dataflow</b> — the entire Lab 1 (MediLink). Compare CSV / JSON / Avro / Protobuf / Parquet (text vs binary, row vs columnar); define backward and forward compatibility precisely; state the Avro default-value rule; match the 3 dataflow modes (database, REST/RPC, message broker) to consumers like MediLink's four.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data as asset vs liability</b> — PII restrictions, the three liability-reduction approaches (access restriction, pseudonymization, connection removal — recommended), why deletion is hard (tapes, Shift+Del), when to delete, crypto-shredding. Hospital/medical-records scenario is the favourite.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data sensitivity of ML pipelines + 5 reliability properties</b> — "the pipeline ran fine but the model got worse" = distribution change. Ordinary pipelines are sensitive to volume + correctness; ML pipelines also to distribution. Reliability = Durability, Consistency, Version control, Performance, Availability (and why integrity is not listed).</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Five data models + normalization</b> — relational / hierarchical / graph / document / key-value comparison table; the 3-step "choose a model" recipe; what 1NF–BCNF each removes; normalize-for-writing vs denormalize-for-reading.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data mesh vs data fabric + centralization models</b> — the four data mesh principles verbatim; the one-line distinction (mesh changes <i>who owns</i> data, fabric changes <i>how it is reached</i>); centralized vs decentralized vs hybrid with the bank / insurer / telecom examples, MDM and golden source.</div></div>
+
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Data lifecycle phases + DM components + roles</b> — generation → ingestion → processing → post-processing with activities in each; IBM's 4 components (integration/processing, storage, governance, security); DMBOK framework; the 6 data roles; the "what is missing" case-study pattern (architecture + governance).</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>ML lifecycle, three levels of ML software, DevOps vs DataOps vs MLOps</b> — the lifecycle loop, Data/Model/Code levels, CT (continuous training) as the piece unique to MLOps, DataOps pillars (automation, observability, incident response) and the 5 observability pillars.</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Ingestion: considerations, ways to ingest, CDC, data contracts and lineage</b> — batch vs micro-batch vs streaming, push vs pull, full snapshot vs incremental watermark (and why a watermark misses deletes → CDC), the list of ingestion factors, what a data contract contains.</div></div>
+</section>
+
+<section id="notes">
+
+  <h2 id="s1">Session 1 — Data Representations <span class="chip">S1</span></h2>
+
+  <h3>1.1 Why data management for ML</h3>
+  <div class="card">
+    <p><b>Data management</b> = the practice of <b>ingesting, processing, securing and storing</b> an organization's data, where it is then utilized for <b>strategic decision-making</b> to improve business outcomes. Three forces made it a priority: growth of big data (cloud, AI, IoT, edge), changing priorities (silos, security risks, decision bottlenecks), and the need for clean data to improve business outcomes.</p>
+    <p>An <b>ML system is essentially a data processing pipeline</b> whose purpose is to extract usable, repeatable insight from data. It differs from an ordinary log-processing pipeline in three ways:</p>
+    <ol class="steps">
+      <li><b>Success is hard to measure</b> — a model can run without errors and still predict badly.</li>
+      <li><b>Failures are hard to detect</b> — bad data rarely crashes training; it silently degrades the model for weeks.</li>
+      <li><b>It depends fully on the underlying data systems</b> — for structure, performance, accuracy and reliability. A model can never be more reliable than its data.</li>
+    </ol>
+  </div>
+  <div class="key-point">Sculley et al. (Google) showed the ML code in a production system is a small fraction of the whole; most of the system is data collection, verification, feature extraction, serving and monitoring. For most of an ML system, data management <i>is</i> the work.</div>
+
+  <h3>1.2 Formats of data</h3>
+  <p>Data is classified by how much of its <b>schema</b> is fixed in advance. A schema is the blueprint that defines how data is organized, stored and related — its rules, format and constraints.</p>
+  <table>
+    <thead><tr><th>Aspect</th><th>Structured</th><th>Semi-structured</th><th>Unstructured</th><th>Quasi-structured</th></tr></thead>
+    <tbody>
+      <tr><td>Schema</td><td>Fully predefined</td><td>Some fields fixed, rest free</td><td>None</td><td>Only a loose convention</td></tr>
+      <tr><td>Example</td><td>CSV/Excel of orders, DB table</td><td>JSON app event, XML, e-mail (from/to/subject fixed, body free)</td><td>Images, audio, handwritten notes, free text</td><td>Web-server / clickstream logs</td></tr>
+      <tr><td>Pros</td><td>Easy to analyse, fast retrieval</td><td>Schema can evolve; interoperable</td><td>Rich information; flexible storage</td><td>Can be parsed into structure with effort</td></tr>
+      <tr><td>Cons</td><td>Schema changes are complex and restrictive</td><td>Validation/analysis tricky</td><td>Difficult, slow to analyse</td><td>Facts buried in URLs/strings; needs pattern parsing</td></tr>
+      <tr><td>For ML</td><td>Columns become features almost directly</td><td>Parse and flatten; optional fields = missing values</td><td>Needs extraction first (embeddings, OCR, speech-to-text)</td><td>Parse with regex/tools first</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">JSON is <b>semi-structured, not unstructured</b> — it has structure but no enforced schema. In "classify this data" questions, the marks are in the justification: say which parts are fixed and which are free.</div>
+
+  <h3>1.3 Data models</h3>
+  <p>A <b>data model</b> is the way data is structured, stored and organized. Relational = the SQL family; the other four are grouped as NoSQL.</p>
+  <table>
+    <thead><tr><th></th><th>Relational</th><th>Hierarchical</th><th>Graph</th><th>Document</th><th>Key-Value</th></tr></thead>
+    <tbody>
+      <tr><td>Structure</td><td>Strict schema: tables, rows, columns</td><td>Tree (parent-child, one parent)</td><td>Nodes + edges (relationships first)</td><td>Semi-structured JSON/XML docs</td><td>key → value pairs</td></tr>
+      <tr><td>Querying</td><td>SQL (standard, powerful)</td><td>Navigational (DL/I)</td><td>Cypher, Gremlin</td><td>JSONPath, MongoDB query language</td><td>By key only</td></tr>
+      <tr><td>Performance</td><td>Moderate; complex queries</td><td>Fast top-down traversal</td><td>Fast for connected data</td><td>Fast document reads/writes</td><td>Extremely fast simple reads/writes</td></tr>
+      <tr><td>Usage</td><td>ERP, CRM, business apps</td><td>Legacy systems, file systems, B-tree indexes, Windows Registry</td><td>Social networks, fraud detection, recommendations</td><td>Content, catalogues, APIs, logs, e-mails as evidence</td><td>Caching, sessions, config</td></tr>
+      <tr><td>Examples</td><td>MySQL, PostgreSQL, Oracle, SQL Server</td><td>IBM IMS</td><td>Neo4j, Amazon Neptune, TigerGraph</td><td>MongoDB, CouchDB, Amazon DocumentDB, Firestore</td><td>Redis, DynamoDB, Riak</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <p><b>Relational essentials:</b> data is organized into <i>relations</i> (sets of tuples); a table is the visual form, a row is a tuple; relations are <b>unordered</b> (shuffling rows/columns changes nothing). In a document DB the content of each document is the priority; in a graph DB the <b>relationships</b> are the priority. A collection of documents ≈ a table, a document ≈ a row, but far more flexible (documents need not share fields).</p>
+    <p><b>Normalization</b> fixes a redundant table (no integrity, hard to interpret, highly redundant, not expandable) by storing each fact once and referencing it by key. Benefits: reduced redundancy, improved integrity, flexible expansion.</p>
+  </div>
+  <table>
+    <thead><tr><th>Normal form</th><th>Rule</th><th>What it removes</th></tr></thead>
+    <tbody>
+      <tr><td>1NF</td><td>Atomic values, no repeating groups</td><td>Lists stuffed into one cell</td></tr>
+      <tr><td>2NF</td><td>1NF + every non-key column depends on the whole key</td><td>Partial dependencies on part of a composite key</td></tr>
+      <tr><td>3NF</td><td>2NF + no non-key column depends on another non-key column</td><td>Transitive dependencies</td></tr>
+      <tr><td>BCNF</td><td>Every determinant is a candidate key</td><td>Remaining anomalies a stricter 3NF catches</td></tr>
+      <tr><td>4NF/5NF</td><td>No multi-valued / join dependencies</td><td>Rare cases</td></tr>
+    </tbody>
+  </table>
+  <div class="key-point"><b>Normalize for writing; denormalize for reading.</b> OLTP systems normalize to protect integrity on every update. Analytics and ML often denormalize on purpose: a training set is one wide row per entity, so joins are paid once when features are built.</div>
+  <div class="mnemonic">Choosing a model in 3 steps: (1) state the <b>relationship shape</b> (one-to-many → document, many-to-many → relational, highly connected → graph), (2) state the <b>dominant query</b> (by key → key-value, follow relationships → graph, aggregate → relational), (3) <b>name the model + one example system</b>.</div>
+
+  <h3>1.4 Query languages: declarative vs imperative</h3>
+  <table>
+    <thead><tr><th></th><th>Imperative</th><th>Declarative</th></tr></thead>
+    <tbody>
+      <tr><td>You write</td><td>Steps in fixed order: loop, test conditions, update variables, fetch next record</td><td>The pattern of data wanted + conditions + transformations (sort, group, aggregate)</td></tr>
+      <tr><td>Who decides "how"</td><td>The programmer (must know the optimal way)</td><td>The query optimizer: indexes, join order, execution order</td></tr>
+      <tr><td>Optimization</td><td>System cannot optimize for you</td><td>Performance improves with no query change (see SQL execution plans)</td></tr>
+      <tr><td>Output order</td><td>Assured by the code</td><td>Not guaranteed unless ORDER BY</td></tr>
+      <tr><td>Parallelism</td><td>Hard — a fixed sequence resists splitting</td><td>Natural — the database decides when/how to parallelize</td></tr>
+      <tr><td>Ease</td><td>More code, more errors</td><td>Easier; hides implementation details</td></tr>
+    </tbody>
+  </table>
+  <div class="example">Analogy from the slides — imperative: "open the door, go to the car park, open the car, check the bag, take it, close the car..." Declarative: "bring me the bag from the car if it is not empty." Same result, but only the second leaves the <i>how</i> to the executor. SQL <code>SELECT * FROM animals WHERE family = 'Sharks'</code> vs a loop over the list.</div>
+  <div class="card"><b>MapReduce sits between the two.</b> You write two pure functions — <b>map</b> (emit key-value pairs per record) and <b>reduce</b> (combine values sharing a key) — and the framework decides where and in what order they run across thousands of machines. Worked pattern: orders (Pune 250), (Mumbai 410), (Pune 180)... → map emits (city, amount) → shuffle groups by city → reduce sums: Pune 550, Mumbai 500. SQL equivalent: <code>SELECT city, SUM(amount) FROM orders GROUP BY city</code>.</div>
+
+  <h3>1.5 Data storage layouts: row vs column</h3>
+  <table>
+    <thead><tr><th></th><th>Row-major</th><th>Column-major</th></tr></thead>
+    <tbody>
+      <tr><td>Stores</td><td>All columns of a row together, row after row</td><td>All values of one column together, column after column</td></tr>
+      <tr><td>Fast at</td><td>Reading/writing whole records (fast writes)</td><td>Reading a few columns over many rows (fast reads)</td></tr>
+      <tr><td>Suits</td><td><b>OLTP</b></td><td><b>OLAP</b> and ML training reads</td></tr>
+      <tr><td>Compression</td><td>Weaker — mixed types per row</td><td>Strong — similar values adjacent (run-length, bitmap encoding)</td></tr>
+      <tr><td>Format / DB example</td><td>CSV, Avro / MS SQL Server</td><td>Parquet, ORC / Amazon Redshift, BigQuery</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">Worked example (chapter): feature table = 50M rows × 400 columns × 8 bytes = <b>160 GB</b>. A model needs 6 columns. Row-major read = all 160 GB. Column-major read = 50M × 6 × 8 = <b>2.4 GB</b> (≈ 67× less = 400 ÷ 6). At 1 GB/s: 160 s vs 2.4 s. With 4:1 compression: 0.6 GB.</div>
+  <div class="warn"><b>Binary ≠ columnar.</b> Avro is binary but <b>row-oriented</b> (good for event streams); Parquet is binary <b>and columnar</b> (good for analytics/training). This trap appears in the lab too: Avro ≈ CSV size but carries a typed schema; Parquet was ~4× smaller than CSV and read 2 of 10 columns several times faster.</div>
+
+  <h3>1.6 Data serialization and encoding</h3>
+  <p><b>Serialization</b> = converting data from one form to another (typically in-memory objects/text → bytes); <b>deserialization</b> reverses it. Why: to <b>store</b> within size constraints and <b>transfer</b> within bandwidth constraints. Rules: both sides must use the same algorithm (and usually schema); take care when producer and consumer use different programming languages.</p>
+  <table>
+    <thead><tr><th>Format</th><th>Text/Binary</th><th>Layout</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>CSV</td><td>Text</td><td>Row</td><td>Simple tables, no nesting, no types (all strings)</td></tr>
+      <tr><td>XML</td><td>Text</td><td>Hierarchical</td><td>Older systems; verbose (tags repeat)</td></tr>
+      <tr><td>JSON</td><td>Text</td><td>Row</td><td>Language-agnostic, ubiquitous; field names repeat per record; int/float not distinguished</td></tr>
+      <tr><td>Protocol Buffers</td><td>Binary</td><td>Row</td><td>Google; schema with numeric field tags; gRPC, TFRecord</td></tr>
+      <tr><td>Avro</td><td>Binary</td><td>Row</td><td>Apache, Hadoop/Spark; writer vs reader schema resolution; most compact</td></tr>
+      <tr><td>BSON</td><td>Binary</td><td>Document</td><td>Binary JSON used by MongoDB; adds types (dates, binary)</td></tr>
+      <tr><td>JSONB</td><td>Binary</td><td>Document</td><td>PostgreSQL binary JSON; stored parsed → indexable</td></tr>
+      <tr><td>Parquet</td><td>Binary</td><td><b>Column</b></td><td>Analytics; column pruning + compression</td></tr>
+      <tr><td>Pickle</td><td>Binary</td><td>Object</td><td>Python/PyTorch only; <b>unsafe for untrusted data</b> (can execute code)</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">Why binary is smaller: field names/types move out of every record into one schema. Kleppmann's record: JSON = <b>81 bytes</b>, Protobuf = <b>33</b> (numeric tags), Avro = <b>32</b> (no tags at all — values in schema order). At 50M events/day: JSON 4.05 GB vs Avro 1.6 GB → saves ~60% (≈894 GB/year).</div>
+  <div class="example">JSON → BSON (MongoDB), the slide's 2-step process: program holds JSON → <i>JSON-to-BSON serializer</i> → BSON bytes stored in DB → <i>BSON-to-JSON deserializer</i> → JSON back to the app. The two sides must match (same structure and algorithm, normally the same driver library).</div>
+  <div class="card">
+    <p><b>Schema evolution.</b> Old and new code and data coexist for years, so:</p>
+    <ul>
+      <li><b>Backward compatibility</b> — <i>newer code</i> can read data written by <i>older code</i>.</li>
+      <li><b>Forward compatibility</b> — <i>older code</i> can read data written by <i>newer code</i>.</li>
+    </ul>
+    <p>Rules: <b>Protobuf</b> — never reuse or change a field's tag number; make new fields optional. <b>Avro</b> — add or remove a field <b>only with a default value</b>; the reader resolves the writer's schema against its own. Lab 1 Step 6: adding <code>analyzer_id</code> with default "UNKNOWN" kept both directions working; the same field <i>without</i> a default raised SchemaResolutionError.</p>
+  </div>
+  <div class="mnemonic">The word names where the reader looks: <b>backward</b> = reader looks <i>back</i> at old data; <b>forward</b> = reader faces data from the <i>future</i>. Anchor on who is reading.</div>
+  <div class="warn">A renamed field in a schemaless pipeline does not error — it silently becomes a missing feature (nulls), and the model quietly gets worse. Prevention: schema registry + treating a rename as a breaking change + null-share validation per field on every load.</div>
+
+  <h3>1.7 Data processing types: OLTP vs OLAP, ACID vs BASE</h3>
+  <table>
+    <thead><tr><th></th><th>OLTP</th><th>OLAP</th></tr></thead>
+    <tbody>
+      <tr><td>Stands for</td><td>Online Transaction Processing</td><td>Online Analytical Processing</td></tr>
+      <tr><td>Purpose</td><td>Save each transaction immediately</td><td>Analyse data derived from OLTP</td></tr>
+      <tr><td>Data</td><td>Current, operational</td><td>Historical, consolidated</td></tr>
+      <tr><td>Volume</td><td>Many small transactions</td><td>Fewer queries over large datasets</td></tr>
+      <tr><td>Optimized for</td><td>Fast writes</td><td>Fast reads</td></tr>
+      <tr><td>Layout</td><td>Row-major</td><td>Column-major</td></tr>
+      <tr><td>Example</td><td>A GPay payment; office swipe-in</td><td>Analysis of GPay spending; attendance from swipe records</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>OLAP operations:</b> <b>Roll-up</b> (summarise up a dimension hierarchy: day→month→year), <b>Drill-down</b> (summary → finer detail; found the EU profitability dip in the slides' walk-through), <b>Slice and dice</b> (fix one dimension's value / select a sub-cube), <b>Pivot/rotate</b> (swap rows and columns). Typical calculations: margins (sales − costs), shares of a whole, KPI formulas, moving averages, growth %, trend analysis.</div>
+  <div class="grid2">
+    <div class="card"><b>ACID</b> (OLTP guarantees): <b>A</b>tomicity — all or nothing; <b>C</b>onsistency — valid state to valid state; <b>I</b>solation — concurrent transactions don't see partial work; <b>D</b>urability — committed data survives crashes.</div>
+    <div class="card"><b>BASE</b> (large distributed systems): <b>B</b>asically <b>A</b>vailable — availability over consistency; <b>S</b>oft state — data may change while replicas sync; <b>E</b>ventual consistency — replicas agree after a delay.</div>
+  </div>
+  <table>
+    <thead><tr><th>Feature</th><th>ACID</th><th>BASE</th></tr></thead>
+    <tbody>
+      <tr><td>Availability</td><td>Lower</td><td>High</td></tr>
+      <tr><td>Consistency</td><td>Strong, after each transaction</td><td>Consistent over time</td></tr>
+      <tr><td>Performance</td><td>Slower but accurate</td><td>Faster, may be stale</td></tr>
+      <tr><td>Scalability</td><td>Hard to scale</td><td>Highly scalable</td></tr>
+      <tr><td>Use cases</td><td>Banking, finance, e-commerce orders</td><td>Social media, real-time analytics, big data</td></tr>
+    </tbody>
+  </table>
+  <div class="mnemonic">OL<b>T</b>P: <b>T</b> = Transactions = Today's data = wri<b>T</b>es = rows. OL<b>A</b>P: <b>A</b> = Analysis = Archive = re<b>A</b>ds = columns.</div>
+
+  <h2 id="s2">Session 2 — Data Management Fundamentals <span class="chip">S2</span></h2>
+
+  <h3>2.1 Principles of data</h3>
+  <div class="card">
+    <p><b>1. Data as an asset.</b> No ML system exists without data — the model is a compressed summary of what it learned. Netflix: data-informed perspectives "improve our service". Implications: data is key to the business model; value comes from <i>transforming</i> data, not holding it. Truthful pain: collecting <i>relevant</i> data is not easy. As data grows, model error falls then flattens, while the likelihood of data problems keeps rising — so <b>more data ≠ better</b>.</p>
+    <p><b>2. Data as a liability.</b> The same data carries legal, ethical and security risk. Example: medical records — an asset for treatment, a liability if breached (lawsuits, reputational damage). Two myths: "more data == better" and "this stuff is easy".</p>
+  </div>
+  <table>
+    <thead><tr><th>Liability-reduction approach</th><th>What it means</th><th>Strengths / limits</th></tr></thead>
+    <tbody>
+      <tr><td>1. Access restriction</td><td>Restrict external and internal access (even employees); granular permissions; detailed logging to trace back</td><td>Simple and essential, but private data still sits next to model data</td></tr>
+      <tr><td>2. Anonymization / pseudonymization</td><td>Replace private identifiers reversibly (e.g. a different postcode from the same locality for weather prediction); reversing needs extra data/systems</td><td>Protects from casual inspection along the pipeline; preserves model-relevant properties; still reversible</td></tr>
+      <tr><td>3. Connection removal <b>(recommended)</b></td><td>Remove the link between PII and the data the model uses</td><td>Reduces risk most; harder than it seems; not trivially reversible</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <p><b>Restrictions on collection:</b> PII needs explicit consent + deletion criteria (loan/credit-card forms). Compliance by <i>organization location</i> (employee data on in-country servers), by <i>data origin</i> (EU data cannot exit the region), and <i>organization policies</i>. Sources of restrictions: governing laws, industry practices, insurance regulations, corporate governance policies. India: DPDP Act 2023; EU: GDPR (storage limitation, right to erasure).</p>
+    <p><b>Deletion is hard:</b> Shift+Delete leaves bytes on disk until overwritten (recovery software exploits this); archived tapes cannot be edited. Delete when: the user specifies a period, the org no longer needs the data, or policy sets a cut-off (GDPR). Job portals retaining profiles 6 months = a retention policy as a product feature.</p>
+  </div>
+  <div class="key-point"><b>Crypto-shredding:</b> encrypt each person's data with a per-person key; on an erasure request delete the key — every copy, including archived tapes, becomes unreadable at once. Plan deletion when you design storage, not when the first request arrives.</div>
+
+  <div class="card">
+    <p><b>3. Data sensitivity of ML pipelines.</b> Slide scenario: an e-commerce firm predicts New Year's Eve sales by country/region/language; an error silently drops one segment. The <b>data pipeline keeps succeeding</b> (it predicts nothing — fewer rows still move), but the <b>ML pipeline misbehaves</b>: the model learned the old distribution, so predictions for the missing segment and the language trends go wrong.</p>
+  </div>
+  <table>
+    <thead><tr><th>Sensitive to</th><th>Ordinary data pipeline</th><th>ML pipeline</th></tr></thead>
+    <tbody>
+      <tr><td>Volume of input data</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Correctness of input data</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td><b>Changes to data distribution</b></td><td>Not usually — the job still succeeds</td><td><b>Yes</b> — the model learned the old distribution</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">Exam pattern: "the pipeline ran successfully but the model got worse" → answer <b>distribution change</b> (missing segment / shifted range), then propose a <b>distribution check</b> (segment shares), not just row counts. A 12% volume drop passes a ±20% volume alert while a whole language vanishes.</div>
+  <div class="card"><b>4. Data reliability</b> — five properties, each answering a slide question:</div>
+  <table>
+    <thead><tr><th>Question</th><th>Property</th><th>In practice</th></tr></thead>
+    <tbody>
+      <tr><td>What if needed data is lost later?</td><td><b>Durability</b></td><td>Survives failures and time: replication, backups</td></tr>
+      <tr><td>Shouldn't all copies return the same data?</td><td><b>Consistency</b></td><td>Every replica returns the same, correct value</td></tr>
+      <tr><td>Don't we want to time travel when data changes often?</td><td><b>Version control</b></td><td>Retrieve and compare earlier versions</td></tr>
+      <tr><td>How fast must data be available?</td><td><b>Performance</b></td><td>Reads/writes fast enough for the workload</td></tr>
+      <tr><td>Is data there when we need it?</td><td><b>Availability</b></td><td>Serves data on request despite failures</td></tr>
+    </tbody>
+  </table>
+  <div class="card">Homework answer — <b>why integrity is not listed</b>: integrity (complete, correct, unaltered data) is the <i>result</i> of the other properties — durability prevents loss, consistency stops copies disagreeing, versioning makes changes traceable — while correctness of content belongs to data quality/validation in the processing phase, not to storage reliability.</div>
+
+  <h3>2.2 Components of data management (IBM)</h3>
+  <ol class="steps">
+    <li><b>Data integration and processing</b> — step 1 of the lifecycle: ingest raw data from web APIs, mobile apps, IoT devices, forms, surveys. Traditional method: <b>ETL</b>. ETL fails on today's data (not always structured; cannot keep up with velocity; no real-time) → <b>ELT</b>, popular due to cloud infrastructure advances + need for real-time data. Even then data must still be <b>filtered, merged, aggregated</b> before a BI dashboard or ML model can use it.</li>
+    <li><b>Data storage</b> — before or after processing; decided by the type and purpose of data. Warehouse = defined schema, mostly RDBMS, optimized for high-performance analytics on structured data (dashboards, BI, visualization). Lake = no schema, handy for semi/unstructured, optimized for cost and multi-type sources (AI, analytics at scale, sandbox). Warehouse + Lake = <b>Lakehouse</b>.</li>
+    <li><b>Data governance</b> — data governance councils align taxonomies so <b>metadata</b> (data about data) is added consistently across sources, and define roles and responsibilities so access is granted appropriately.</li>
+    <li><b>Data security</b> — guardrails protecting data from unauthorized access, corruption or theft (can you see a colleague's salary slip? a fellow patient's report?). Tools: <b>encryption</b> and <b>data masking</b>. Breaches cost money and brand.</li>
+  </ol>
+  <div class="warn"><b>Governance ≠ security.</b> Governance decides the rules (ownership, meaning, who may access); security enforces them technically (authentication, encryption, masking, logging). Easy 2-mark distinction.</div>
+
+  <h3>2.3 The data platform</h3>
+  <div class="card">Three complementary definitions: (1) a software suite to process and manage large amounts of data quickly and efficiently — collection, normalization, transformation, application; (2) a central repository and processing house for all the organization's data; (3) a collection of data pipelines that ingest, store, transform and deliver data to many destinations for different groups. Needs: fast query processing, large storage, elastic computing, in-memory caches, massively parallel query processing, columnar storage, in-memory data grids and clusters.</div>
+
+  <h3>2.4 DMBOK-style framework</h3>
+  <p>Data management at the centre, surrounded by seven components:</p>
+  <table>
+    <thead><tr><th>Component</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Data governance</td><td>Overarching support via stewardship, policies, processes, standards, leading practices</td></tr>
+      <tr><td>Data architecture</td><td>Infrastructure for storage, integration and use of data across the organization</td></tr>
+      <tr><td>Metadata</td><td>Use data more efficiently via critical information about data attributes</td></tr>
+      <tr><td>Data quality</td><td>Structure needed for data that fulfils business needs</td></tr>
+      <tr><td>Data lifecycle</td><td>Integrity from first introduction to final deletion</td></tr>
+      <tr><td>Analytics</td><td>Statistical and visualization techniques → insights → better decisions</td></tr>
+      <tr><td>Data privacy</td><td>Safe internal and external sharing</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.5 Phases of the data lifecycle</h3>
+  <pre class="mermaid">
+flowchart LR
+  G["Generation: logs, devices, images, medical diagnostics"] --> I["Ingestion: filter, select, sample, check lineage"]
+  I --> P["Processing: validate, clean, normalize or bucket, enrich and label"]
+  P --> PP["Post-processing: store with metadata, visualize, use for ML"]
+  </pre>
+  <div class="card">
+    <p><b>Generation/creation</b> — every dataset is created by some process, usually in a storage system that is not ours (serving-system logs, event images, medical diagnostics). Some datasets work when static (photo-recognition set usable for months <i>if representative</i> — winter-only photos break on other seasons); others need frequent updates.</p>
+    <p><b>Ingestion</b> — receive data into our system and write to storage. We cannot take everything: a <b>filtering and selection</b> step necessarily occurs; we may <b>sample</b> when volume is too high — an effective cost saver, but measure the quality cost vs the saving (rare-event detail is occasionally lost; more data generally trains better). APIs/RPC can deliver data in the required format and confirm <b>lineage</b>. Reliability concerns here: <b>correctness and throughput</b>.</p>
+    <p><b>Processing</b> — bad data → the model learns the errors. Validate (against field definitions, a schema, or the last known valid feed), clean (missing fields, duplicates, misclassifications, encoding errors), normalize or <b>bucket</b> (map a range into fewer groups), enrich and extend (join other sources; add <b>labels</b>).</p>
+    <p><b>Post-processing</b> — store processed data guided by access patterns (model structure, team structure, training process); <b>metadata</b> gives huge value when several people build on the same data; <b>visualization</b> must explain what each record means, how it links to other datasets, and whether it is clean and safe for training; then storage for future use and ML itself.</p>
+  </div>
+  <div class="example">Sampling trade-off (chapter numbers): 3B events/day at ₹40 per million = ₹1,20,000/day; a 20% sample cuts it to ₹24,000/day (~₹3.5 crore/year saved) — but a 1-in-200,000 rare event drops from 15,000 to 3,000 examples/day. If that event is fraud, sample common events and keep all rare ones (stratified sampling).</div>
+
+  <h3>2.6 Data roles</h3>
+  <table>
+    <thead><tr><th>Role</th><th>Main responsibilities</th></tr></thead>
+    <tbody>
+      <tr><td>Data analyst</td><td>Collect/clean data from sources, exploratory analysis, report preparation</td></tr>
+      <tr><td>Data engineer</td><td>Manage DBMS; develop and maintain data pipelines</td></tr>
+      <tr><td>Data scientist</td><td>Develop/maintain statistical and ML models; deep-insight analysis</td></tr>
+      <tr><td>Data architect</td><td>Create/maintain the organization's data blueprint and data systems</td></tr>
+      <tr><td>DB administrator</td><td>Install and manage database systems on infrastructure</td></tr>
+      <tr><td>BI analyst</td><td>Business insights and reporting</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.7 Connecting the dots</h3>
+  <div class="card">
+    <p><b>Data engineering</b> = design, build, maintain systems that collect, transform, store data — for analytics, data science and ML. Case study (recommendation engine): engineering covers sources, cleaning logic, storage, schedulers, maintenance, alarms, CRs. <b>What is missing?</b> First <b>architecture</b> (business acumen, data models, holistic view, design, orchestration, overall platform), then <b>governance</b> (privacy, security, monitoring and logging, lifecycle).</p>
+    <p>Conceptual relationship: <b>Architecture</b> = blueprints, standards, data models, integration flows · <b>Engineering</b> = pipelines, ETL/ELT, APIs, streaming, orchestration · <b>Big data</b> = volume, velocity, variety, distributed ecosystems · <b>Governance</b> = quality, compliance, metadata, stewardship, security.</p>
+  </div>
+  <div class="mnemonic">"What is missing from this project plan?" → always answer in two layers: <b>Architecture</b> (models, holistic design, orchestration) and <b>Governance</b> (privacy, security, monitoring, lifecycle).</div>
+
+  <h2 id="s3">Session 3 — Data Architectures <span class="chip">S3</span></h2>
+
+  <h3>3.1 Definitions and aspects</h3>
+  <div class="card">
+    <p><b>TOGAF:</b> a description of the structure and interaction of the enterprise's major types and sources of data, logical data assets, physical data assets and data management resources. <b>DAMA-DMBOK:</b> identifying the data needs of the enterprise and designing/maintaining the master blueprints to meet them, guiding integration, controlling assets, aligning investments with strategy. <b>Reis &amp; Housley (T1 — remember this one):</b> <i>the design of systems to support the <b>evolving</b> data needs of an enterprise, achieved by <b>flexible and reversible decisions</b> reached through a careful evaluation of <b>trade-offs</b>.</i> Data engineering architecture = the systems and frameworks making up the key sections of the data engineering lifecycle. Successful data engineering is built on rock-solid data architecture.</p>
+  </div>
+  <table>
+    <thead><tr><th></th><th>Operational architecture</th><th>Technical architecture</th></tr></thead>
+    <tbody>
+      <tr><td>Answers</td><td><b>What</b> needs to happen</td><td><b>How</b> it will happen</td></tr>
+      <tr><td>Covers</td><td>Functional requirements: people, processes, technology</td><td>How data is ingested, stored, transformed, served along the lifecycle</td></tr>
+      <tr><td>Example question</td><td>What business processes does the data serve? How is quality managed?</td><td>How will you move 10 TB per hour from the source DB to the data lake?</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>Traditional vs modern vs emerging:</b> traditional = on-premises centralized warehouse + nightly batch ETL + structured data + central IT ownership. Modern = cloud object storage, lakes/lakehouses, ELT and streaming, all data types, central platform team. Emerging (mesh, fabric) changes <i>who owns</i> data and <i>how it is reached</i>, not where it is stored.</div>
+
+  <h3>3.2 By centralization: centralized / decentralized / hybrid</h3>
+  <table>
+    <thead><tr><th>Model</th><th>How it works</th><th>Typical fit</th></tr></thead>
+    <tbody>
+      <tr><td>Centralized</td><td>Single point of control for governance, auditing, reporting; authoritative sources; single intelligent landing area; aggregation layer across business units; simplified enterprise consumption platforms</td><td>Highly regulated: banking, healthcare</td></tr>
+      <tr><td>Decentralized</td><td>Data organized front-to-back within business-unit silos (own sources, aggregation, reporting); platforms aggregate across units only for enterprise reporting</td><td>Insurance: MDM and domain data decentralized for different customer bases, core systems, data products</td></tr>
+      <tr><td>Hybrid</td><td>Organized by data domain with single golden sources and no duplication across domains; good with rapidly updated streams and clear unit-level processes</td><td>Telecom: centralized MDM + federated storage per domain</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>MDM</b> (master data management) = one trusted version of core entities (customers, products, locations). <b>Golden source</b> = the single authoritative copy of a dataset that everything else reads.</div>
+  <div class="mnemonic">Scenario cues: <b>regulation/audit → centralized</b>; <b>very different business units → decentralized</b>; <b>shared core entities + fast domain data → hybrid</b>. Always quote a detail from the scenario as justification.</div>
+
+  <h3>3.3 By storage: warehouse, mart, lake, lakehouse</h3>
+  <div class="card">
+    <p><b>Data warehouse</b> — right answer when: you run ETL, data is already transformed/structured, and the goal is business analytics. Load pushes data into the warehouse target DB. A <b>warehouse schema</b> is the logical blueprint of tables, keys and relationships between <b>fact tables</b> (measurable events: quantity, revenue — long and narrow) and <b>dimension tables</b> (context: product, customer, store, date — short and wide). Optimized for analytics: fast querying, consistent, understandable, efficient aggregation and slicing.</p>
+  </div>
+  <table>
+    <thead><tr><th></th><th>Star schema</th><th>Snowflake schema</th></tr></thead>
+    <tbody>
+      <tr><td>Dimensions</td><td>Single-level, <b>denormalized</b> (product holds id, name, category together)</td><td>Multi-level sub-dimensions, <b>normalized</b> (product → category → department)</td></tr>
+      <tr><td>Joins per query</td><td>Fewer (one per dimension) → fast</td><td>More (one per level) → can be slower</td></tr>
+      <tr><td>Storage</td><td>More (repeated values)</td><td>Less (no duplication)</td></tr>
+      <tr><td>Ease</td><td>Simple, intuitive even for non-technical users</td><td>Harder to design and maintain</td></tr>
+      <tr><td>Best for</td><td>Fast dashboards, ad hoc analysis</td><td>Complex hierarchical dimensions, strict reference-data consistency</td></tr>
+    </tbody>
+  </table>
+  <div class="key-point">Dimensions are small; facts are huge. Normalizing a 20,000-row product dimension saves ~1 MB while the fact table holds gigabytes — so the star schema's extra storage is negligible but its saved joins are felt on every query. That is why star usually wins.</div>
+  <div class="card"><b>Data mart</b> — a special case of the warehouse: a more refined subset serving one department / line of business (HR recruitment analytics, IT ticket dashboards). Avoids every department querying the whole warehouse; adds an extra transformation stage (pre-joined, pre-aggregated data) that significantly improves performance for complex joins/aggregations.</div>
+  <div class="card"><b>Data lake</b> — right answer when: you run ELT, data arrives at high velocity, it is unstructured, and transformation depends on each format. Practically limitless cheap storage for any size/type; on-demand clusters give nearly unlimited compute when querying. Failure modes: <b>dumping ground</b>, <b>data swamp</b> (disorganized, undocumented, untrusted), <b>dark data</b> (collected/stored in regular business but never reused), <b>WORN</b> — write once, read never. Facebook and Netflix use lakes heavily and still hold much WORN data.</div>
+  <div class="card"><b>Data lakehouse</b> — Databricks' convergence of warehouse and lake: the controls, data management and data structures of a warehouse <i>while still housing data in object storage</i> and supporting multiple query/transformation engines. Supports <b>ACID transactions</b> via open table formats (Delta Lake, Apache Iceberg, Apache Hudi) — plus schema enforcement and time travel.</div>
+  <pre class="mermaid">
+flowchart TD
+  A["Sources: events, databases, files"] --> B["Ingestion: batch and streaming"]
+  B --> C["Cheap object storage - the lake layer"]
+  C --> D["Open table format: Delta / Iceberg / Hudi - ACID, schema, time travel"]
+  D --> E["Governance layer: catalog, access control, lineage"]
+  E --> F["BI and SQL analytics"]
+  E --> G["Data science and ML training"]
+  E --> H["Streaming queries"]
+  </pre>
+  <table>
+    <thead><tr><th></th><th>Warehouse</th><th>Mart</th><th>Lake</th><th>Lakehouse</th></tr></thead>
+    <tbody>
+      <tr><td>Scope</td><td>Whole org</td><td>One department</td><td>Whole org</td><td>Whole org</td></tr>
+      <tr><td>Data</td><td>Structured</td><td>Structured, subject-specific</td><td>Any type, raw</td><td>Any type, raw + curated</td></tr>
+      <tr><td>Schema</td><td>On write</td><td>On write</td><td>On read</td><td>On write for tables; flexible underneath</td></tr>
+      <tr><td>Integration</td><td>ETL</td><td>Extra transform from warehouse</td><td>ELT</td><td>ELT</td></tr>
+      <tr><td>Cost</td><td>Higher</td><td>Low (small)</td><td>Lowest</td><td>Low</td></tr>
+      <tr><td>Main risk</td><td>Rigid, costly for varied data</td><td>Silos, inconsistent definitions</td><td>Swamp, dark data, WORN</td><td>Newer; needs governance discipline</td></tr>
+      <tr><td>Best for</td><td>BI, reporting</td><td>Department dashboards</td><td>Data science, exploration</td><td>BI + ML on one copy of data</td></tr>
+    </tbody>
+  </table>
+  <div class="mnemonic">Warehouse = a <b>library</b> (everything catalogued on entry). Lake = an <b>attic</b> (throw anything in, sort it when you need it). Lakehouse = a <b>library built over the attic</b> — same cheap space, catalogue and rules on top.</div>
+
+  <h3>3.4 By governance: data mesh vs data fabric</h3>
+  <div class="card">
+    <p><b>Data mesh</b> (Zhamak Dehghani) — response to sprawling monolithic platforms and the operational/analytical divide: reverse how we think about data, its locality and ownership — instead of flowing data into a centrally owned lake, <b>domains host and serve their own datasets</b> in an easily consumable way. Applies domain-driven design to data. Four principles:</p>
+    <ol class="steps">
+      <li><b>Domain-oriented decentralized data ownership and architecture</b></li>
+      <li><b>Data as a product</b> (owner, documentation, quality guarantees, SLAs)</li>
+      <li><b>Self-serve data infrastructure as a platform</b> (central team provides catalogs, monitoring, pipelines so domains focus on domain logic)</li>
+      <li><b>Federated computational governance</b> (global rules agreed jointly, enforced automatically)</li>
+    </ol>
+    <p>Example: the orders team exposes order events as a curated dataset with metadata describing schema, SLAs and usage guidelines.</p>
+    <p><b>Data fabric</b> — a unified data layer integrating lakes, warehouses, databases and SaaS tools through APIs, change data capture and virtualization. Example: a 360° customer view combining Salesforce sales data, lake transaction logs, and social sentiment via APIs. Characteristics: unified access; seamless integration and orchestration; security, governance and compliance; scalability and flexibility; real-time insights and multi-cloud support.</p>
+  </div>
+  <div class="key-point">One-liner worth marks: <b>mesh changes who OWNS and serves data; fabric changes how data is REACHED across systems.</b> They can coexist.</div>
+
+  <h3>3.5 By processing: Lambda and Kappa</h3>
+  <div class="card"><b>The problem</b> (slide scenario): a bank builds fraud analysis + alerts. Finding fraud patterns and reports = <b>batch</b>; alerting staff on a suspicious transaction now = <b>real time</b>. The same data must feed both and be reconciled in one architecture. Generally: big-data queries need distributed processing (MapReduce) whose results are stored separately → hours of latency; ideally combine real-time results (less accurate) with batch results (accurate).</div>
+  <pre class="mermaid">
+flowchart LR
+  SRC["Immutable append-only source"] --> BL["Batch layer - cold path"]
+  SRC --> SL["Speed layer - hot path"]
+  BL --> BV["Batch views: accurate, hours old (warehouse)"]
+  SL --> RV["Real-time views: fresh, approximate (NoSQL)"]
+  BV --> SV["Serving layer: merge or separate services"]
+  RV --> SV
+  SV --> Q["Queries, dashboards, ML"]
+  </pre>
+  <div class="card"><b>Lambda:</b> three independent systems. <b>Batch (cold) layer</b> stores all raw, immutable data and precomputes aggregated batch views — high accuracy over the full dataset but slow. <b>Speed (hot) layer</b> analyses data in real time, updating the serving layer incrementally — low latency at the expense of accuracy; a datum's change is stored as a new time-stamped event. <b>Serving layer</b> indexes batch views and combines results (merged query or separate services); the client picks timely-but-approximate or accurate-but-older. <b>Challenge:</b> multiple systems with different codebases — the same logic in two frameworks, error-prone, extremely difficult to reconcile.</div>
+  <pre class="mermaid">
+flowchart LR
+  SRC["All sources as ordered events"] --> LOG["Distributed fault-tolerant unified log (immutable, all events kept)"]
+  LOG --> SP["Stream processing - one codebase"]
+  SP --> V["Real-time views / serving"]
+  LOG -.->|"replay large chunks to recompute history"| SP
+  </pre>
+  <div class="card"><b>Kappa</b> (Jay Kreps): the stream platform is the backbone for <i>all</i> handling — ingestion, storage, serving; a true event-based architecture. Events are ordered, immutable, all retained; state changes only by appending. Batch = replay the log (with parallelism). <b>Challenges:</b> streaming is easy to talk about, harder to execute; complicated and expensive in practice; batch remains more efficient and cost-effective for enormous historical data.</div>
+  <div class="grid2">
+    <div class="card"><b>Lambda for ML:</b> batch layer = complete history for <b>training</b>; speed layer = real-time <b>inference/scoring</b>. Models trained on full history make immediate predictions on streams.</div>
+    <div class="card"><b>Kappa for ML:</b> one pipeline, same feature logic for historical and real-time data → simpler deployment, supports <b>online learning</b> (incremental model updates as data arrives).</div>
+  </div>
+  <div class="warn"><b>Training-serving skew:</b> features computed one way for training, another way for serving. Lambda invites it (two code paths); Kappa avoids it by construction. This link between architecture and ML quality is a likely 2-mark add-on.</div>
+  <div class="mnemonic">λ has two strokes = <b>two paths</b> (batch + speed). κ has one vertical line = <b>one stream</b>.</div>
+
+  <h3>3.6 Generalized big data architecture</h3>
+  <div class="card"><b>Big data</b> = massive, complex datasets that traditional data management systems cannot handle; terabytes–petabytes across transactions, social media, internal processes, research. When to adopt: volumes too large for a traditional DB; transform unstructured data for analysis/reporting; capture/process/analyze <b>unbounded streams</b> in real time or with low latency. Typical workloads: batch processing at rest, real-time processing in motion, interactive exploration, predictive analytics and ML.</div>
+  <table>
+    <thead><tr><th>V</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Volume</td><td>Massive amounts from web, IoT, transactions</td><td>Years of aircraft sensor readings</td></tr>
+      <tr><td>Velocity</td><td>Speed of data flowing in</td><td>Real-time social updates, high-frequency trades</td></tr>
+      <tr><td>Variety</td><td>Many formats beyond tables</td><td>Text, images, video alongside transactions</td></tr>
+      <tr><td>Veracity</td><td>Accuracy and reliability</td><td>Faulty sensors, duplicates, inconsistent IDs</td></tr>
+      <tr><td>Value</td><td>Real-world benefit</td><td>Optimized operations, new marketing opportunities</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Component</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Data sources</td><td>Every solution starts with one or more: databases, files, IoT devices</td></tr>
+      <tr><td>Data storage</td><td>Distributed file store (data lake) for high volumes of large files in various formats (batch)</td></tr>
+      <tr><td>Batch processing</td><td>Long-running jobs: read source files, filter/aggregate/prepare, write new files</td></tr>
+      <tr><td>Real-time message ingestion</td><td>Capture and store real-time messages for stream processing (message broker)</td></tr>
+      <tr><td>Stream processing</td><td>Filter, aggregate, prepare captured messages; write to an output sink</td></tr>
+      <tr><td>Analytical data store</td><td>Serve processed data in structured, queryable form — often a Kimball-style relational warehouse</td></tr>
+      <tr><td>Analysis and reporting</td><td>Insights via analysis, dashboards, ML</td></tr>
+      <tr><td>Orchestration</td><td>Automate repeated workflows: transform, move between sources/sinks, load, push to reports (Azure Data Factory, Oozie, Airflow)</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card"><b>Benefits:</b> technology choices (open source + vendors); performance through parallelism; elastic scale-out, pay for what you use; interoperability with IoT and enterprise BI.</div>
+    <div class="card"><b>Challenges:</b> complexity (many components/sources — hard to build, test, troubleshoot); specialized skillsets; technology maturity (Hive/Pig stable, Spark still changing fast).</div>
+  </div>
+
+  <h2 id="s4">Session 4 — Data Pipelines <span class="chip">S4</span></h2>
+
+  <h3>4.1 Modes of data flow (Kleppmann R1 + MediLink lab)</h3>
+  <p>Encoded data travels between processes in three ways. Lab 1 built all of them for <b>MediLink Diagnostics</b> (4 collection centres, 12 analyzers, 4 consumers) — expect a scenario in this style.</p>
+  <table>
+    <thead><tr><th>Mode</th><th>Coupling</th><th>Timing</th><th>MediLink use</th></tr></thead>
+    <tbody>
+      <tr><td>Through a <b>database</b></td><td>Shared storage; writer and reader never talk</td><td>Reader pulls later (batch/incremental)</td><td>LIMS → analytics store (DuckDB) via watermark extract</td></tr>
+      <tr><td><b>REST</b> (service call)</td><td>Client knows URL + resource shapes</td><td>Synchronous request/response</td><td>Doctor portal: GET /results/S100001; POST with validation (404, 422), pagination</td></tr>
+      <tr><td><b>RPC</b> (service call)</td><td>Client calls a named remote function</td><td>Synchronous; looks like a local call</td><td>Report generator calls interpret(test_code, value) — medical logic lives in one place</td></tr>
+      <tr><td><b>Message broker</b></td><td>Both sides know only broker + topic</td><td>Asynchronous; sender never waits</td><td>Analyzer events → CRITICAL alerts consumer + archive consumer (topics, pub/sub)</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>Lab lessons that make exam answers:</b>
+    <ul>
+      <li>The incremental extract used a watermark on <b>updated_at</b>, not collected_at — corrections change updated_at only; the wrong column = the stale-dashboard incident. <code>INSERT OR REPLACE</code> on the primary key made the job <b>idempotent</b> (re-running pulls 0 rows, re-delivered rows become updates).</li>
+      <li>Watermark extracts <b>cannot see deletes</b> — a deleted row never satisfies "updated_at &gt; watermark". Fix: CDC or soft-delete flags (Session 7).</li>
+      <li>REST/RPC are synchronous: if the service is down, the caller is down. Mitigate with timeouts, retries with backoff, caching, health checks. RPC's convenience <i>hides the network</i> — latency, timeouts, partial failures do not exist for local calls; that is its danger.</li>
+      <li>The broker decouples in <b>time and space</b>: the publisher sent 500 events in ~16 ms without waiting; the alert consumer filtered by topic prefix (CRITICAL.*); adding a consumer needs no producer change. But a non-durable broker loses events while a consumer is down → production alerts need a <b>durable</b> broker (Kafka keeps a log; consumers resume from their offset).</li>
+      <li>Format per flow: archive = <b>Parquet</b> (columnar analytics), events = <b>Avro</b> (compact + schema evolution), file for a finance clerk = <b>CSV</b> (opens in a spreadsheet).</li>
+    </ul>
+  </div>
+
+  <h3>4.2 What is a data pipeline</h3>
+  <div class="card"><b>Data pipelines are sets of processes that move and transform data from various sources to a destination where new value can be derived</b> (Densmore). The general stages mirror the data engineering lifecycle (T1): <i>generation → ingestion → transformation → serving</i>, with storage underneath and undercurrents across all stages (security, data management, DataOps, orchestration, software engineering). A pipeline is not one tool — it is the coordinated chain, scheduled and monitored by an orchestrator.</div>
+  <pre class="mermaid">
+flowchart LR
+  A["Sources: OLTP DBs, SaaS apps, events, files"] --> B["Ingestion: Fivetran / Airbyte / Kafka"]
+  B --> C["Storage: cloud warehouse or lakehouse (Snowflake, BigQuery, Databricks)"]
+  C --> D["Transformation: dbt / Spark SQL - the T of ELT"]
+  D --> E["Serving: BI dashboards, ML features, reverse ETL"]
+  O["Orchestration: Airflow / Dagster"] -.-> B
+  O -.-> C
+  O -.-> D
+  G["Observability, catalog, governance"] -.-> C
+  </pre>
+
+  <h3>4.3 The modern data stack</h3>
+  <div class="card">A <b>modular, cloud-native</b> set of managed tools around a cloud warehouse/lakehouse. Characteristics: managed SaaS (little infrastructure to run), <b>ELT-centric</b>, SQL as the shared language, separation of storage and compute, pay-per-use, plug-and-play layers (swap one tool without rebuilding the stack).</div>
+  <table>
+    <thead><tr><th>Layer</th><th>Job</th><th>Example tools</th></tr></thead>
+    <tbody>
+      <tr><td>Ingestion / integration</td><td>Move data from sources into central storage</td><td>Fivetran, Airbyte, Kafka, Kinesis</td></tr>
+      <tr><td>Storage + compute</td><td>Cloud warehouse / lakehouse</td><td>Snowflake, BigQuery, Redshift, Databricks</td></tr>
+      <tr><td>Transformation</td><td>Model raw → clean, tested tables (the T of ELT)</td><td>dbt, Spark, SQL</td></tr>
+      <tr><td>Orchestration</td><td>Schedule jobs, manage dependencies (DAGs), retry, alert</td><td>Airflow, Dagster, Prefect</td></tr>
+      <tr><td>Serving / BI</td><td>Dashboards, metrics, reverse ETL to business apps</td><td>Looker, Power BI, Tableau, Hightouch</td></tr>
+      <tr><td>Quality / observability / catalog</td><td>Tests, freshness, lineage, discovery</td><td>Great Expectations, Monte Carlo, DataHub</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.4 ETL vs ELT</h3>
+  <pre class="mermaid">
+flowchart TD
+  subgraph SG1["ETL - transform BEFORE load"]
+    A1["Extract from sources"] --> B1["Transform on a staging / ETL server"]
+    B1 --> C1["Load curated data into warehouse"]
+  end
+  subgraph SG2["ELT - transform AFTER load"]
+    A2["Extract from sources"] --> B2["Load raw data into warehouse / lake"]
+    B2 --> C2["Transform inside the platform with SQL / dbt"]
+  end
+  </pre>
+  <table>
+    <thead><tr><th></th><th>ETL</th><th>ELT</th></tr></thead>
+    <tbody>
+      <tr><td>Where T happens</td><td>Dedicated staging/ETL server, before load</td><td>Inside the warehouse/lake, after load</td></tr>
+      <tr><td>What is stored</td><td>Only transformed, structured data</td><td>Raw data first; curated tables derived from it</td></tr>
+      <tr><td>Schema</td><td>On write (decided upfront)</td><td>On read for raw; on write for curated layers</td></tr>
+      <tr><td>Handles unstructured / high velocity / real-time</td><td>Poorly (the slides' three NOs)</td><td>Well — that is why it exists</td></tr>
+      <tr><td>Scales via</td><td>The ETL server (a bottleneck)</td><td>Elastic, massively parallel cloud compute</td></tr>
+      <tr><td>Flexibility</td><td>New question may need re-extraction</td><td>Re-transform anytime — raw is already there</td></tr>
+      <tr><td>Fits</td><td>Stable structured sources; compliance that demands masking before landing</td><td>Varied, fast, large data; cloud platforms</td></tr>
+      <tr><td>Risk</td><td>Rigid, slow to change</td><td>Ungoverned raw layer → swamp</td></tr>
+    </tbody>
+  </table>
+  <div class="key-point">Why ELT won (say both in the exam): <b>(1) advancement in cloud infrastructure</b> — cheap elastic storage and compute inside the platform; <b>(2) the need for real-time data</b> — load first, transform on demand. Variant <b>EtLT</b>: a light transform during load (dedupe, mask PII) then the main modelling inside the warehouse.</div>
+
+  <h3>4.5 Batch vs streaming pipelines</h3>
+  <table>
+    <thead><tr><th></th><th>Batch</th><th>Streaming</th></tr></thead>
+    <tbody>
+      <tr><td>Data unit</td><td>Bounded chunks (files, table snapshots)</td><td>Unbounded, continuous events</td></tr>
+      <tr><td>Latency</td><td>Minutes to hours (scheduled)</td><td>Milliseconds to seconds</td></tr>
+      <tr><td>Typical tools</td><td>Spark, dbt + warehouse, Airflow jobs</td><td>Kafka, Flink, Spark Structured Streaming</td></tr>
+      <tr><td>Cost / complexity</td><td>Lower, mature</td><td>Higher; harder to test and operate</td></tr>
+      <tr><td>Use cases</td><td>Reports, training datasets, backfills</td><td>Alerts, fraud, live features, IoT</td></tr>
+      <tr><td>Failure handling</td><td>Rerun the job (idempotency)</td><td>Offsets, checkpoints, exactly/at-least-once</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>Unified data flow:</b> the goal of writing the processing logic <b>once</b> and applying it to both historical (batch) and live (stream) data. Routes: Kappa (treat everything as a stream and replay); lakehouse tables that accept both batch and streaming writes (Delta/Iceberg); unified engines/APIs (Spark, Flink, Apache Beam) where batch is just a bounded stream. Benefit for ML: one feature definition → no training-serving skew; one codebase to maintain.</div>
+
+  <h2 id="s5">Session 5 — Modern Data Infrastructure &amp; DataOps <span class="chip">S5</span></h2>
+
+  <h3>5.1 Modern data infrastructure</h3>
+  <div class="card">The cloud replaced the on-prem appliance era. Key traits: <b>separation of storage and compute</b> (object storage holds data; compute clusters spin up on demand and scale independently); <b>elasticity and pay-per-use</b>; managed services for every layer (ingestion, warehouse, orchestration); columnar MPP engines; convergence of warehouse and lake into the <b>lakehouse</b>; infrastructure defined as code and version-controlled. Result: small teams can run petabyte platforms that once needed large ops staff.</div>
+
+  <h3>5.2 Data science / ML infrastructure</h3>
+  <table>
+    <thead><tr><th>Layer</th><th>Purpose</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Data layer</td><td>Lake/lakehouse + warehouse; versioned datasets</td><td>S3 + Delta, BigQuery, DVC</td></tr>
+      <tr><td>Compute layer</td><td>On-demand clusters, GPUs for training</td><td>Spark/Databricks, Kubernetes, cloud GPU instances</td></tr>
+      <tr><td>Experimentation layer</td><td>Notebooks, experiment tracking, reproducibility</td><td>Jupyter, MLflow, Weights &amp; Biases</td></tr>
+      <tr><td>Feature layer</td><td>Define features once; serve offline + online</td><td>Feature stores (Feast, Tecton)</td></tr>
+      <tr><td>Deployment layer</td><td>Model registry, serving, monitoring</td><td>MLflow registry, REST/gRPC serving, drift monitors</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.3 Data serving for analytics and ML</h3>
+  <div class="card">
+    <p><b>Serving</b> is the last stage of the lifecycle: deliver data to consumers in a usable shape. For <b>analytics</b>: business intelligence (internal dashboards), operational analytics (real-time, acted on immediately), embedded analytics (customer-facing). For <b>ML</b>, two very different paths that must stay consistent:</p>
+    <ul>
+      <li><b>Offline serving (training)</b> — high throughput, large historical batches, columnar files (Parquet) from the lake/warehouse. Latency does not matter; completeness does.</li>
+      <li><b>Online serving (inference)</b> — single-row feature lookups in milliseconds at prediction time, usually a key-value store (Redis, DynamoDB).</li>
+    </ul>
+    <p>The <b>feature store</b> bridges the two: define a feature once, materialize it to both the offline store and the online store, with discovery and reuse — the standard cure for training-serving skew. Other ways to serve: file exchange, direct DB access, query federation, data sharing, semantic/metrics layers, reverse ETL into business tools.</p>
+  </div>
+
+  <h3>5.4 Automation and the DevOps foundation</h3>
+  <div class="card"><b>DevOps</b> merges development and operations: shared responsibility, short feedback loops, and automation of the path from commit to production. Building blocks: <b>version control</b> (git — single source of truth), <b>CI</b> (every commit automatically built and tested), <b>CD</b> (releases deployed automatically and reversibly), <b>infrastructure as code</b>, containers for identical environments. DataOps and MLOps both stand on this foundation.</div>
+  <div class="card"><b>CT/CD for ML:</b> classic CI/CD plus <b>CT — continuous training</b>, the piece unique to ML: the pipeline retrains, validates and republishes the model automatically. Retraining triggers: a schedule, arrival of new data, detected drift/model decay, or on demand. CI in ML also tests <i>data</i> (schema, distributions) and <i>models</i> (quality thresholds), not just code; CD delivers a whole <i>pipeline + model</i>, not just a binary.</div>
+
+  <h3>5.5 DataOps and observability</h3>
+  <div class="card"><b>DataOps</b> applies Agile, DevOps and lean/statistical process control ideas to data: deliver reliable data products quickly and keep improving. Per T1 it has three pillars: <b>automation</b> (CI/CD for pipeline code and data changes, orchestration, no manual steps), <b>monitoring and observability</b> (know data broke before the business does), and <b>incident response</b> (find root cause fast, blameless postmortems).</div>
+  <pre class="mermaid">
+flowchart LR
+  P["Plan data product"] --> D["Develop pipeline code"]
+  D --> T["Automated tests: code + data quality"]
+  T --> R["Deploy via CI/CD"]
+  R --> M["Monitor and observe in production"]
+  M --> IR["Incident response and root cause"]
+  IR --> P
+  </pre>
+  <table>
+    <thead><tr><th>Observability pillar</th><th>Question it answers</th></tr></thead>
+    <tbody>
+      <tr><td>Freshness</td><td>Is the data up to date? When did it last land?</td></tr>
+      <tr><td>Volume</td><td>Did the expected number of rows arrive?</td></tr>
+      <tr><td>Schema</td><td>Did fields change, appear or disappear?</td></tr>
+      <tr><td>Distribution</td><td>Are values in expected ranges and shares? (the ML-critical one)</td></tr>
+      <tr><td>Lineage</td><td>Where did this data come from; what breaks downstream?</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th></th><th>DevOps</th><th>DataOps</th><th>MLOps</th></tr></thead>
+    <tbody>
+      <tr><td>Manages</td><td>Application code</td><td>Data + pipelines</td><td>Models + data + code</td></tr>
+      <tr><td>Artifact shipped</td><td>Software release</td><td>Dataset / data product</td><td>Trained model + pipeline</td></tr>
+      <tr><td>Tests</td><td>Unit, integration</td><td>Data quality, schema, freshness</td><td>Data validation + model evaluation</td></tr>
+      <tr><td>Monitors</td><td>Uptime, latency, errors</td><td>Freshness, volume, schema, distribution</td><td>Drift, prediction quality, serving latency</td></tr>
+      <tr><td>Cycle</td><td>CI/CD</td><td>CI/CD + orchestration</td><td>CI/CD + <b>CT</b></td></tr>
+    </tbody>
+  </table>
+  <div class="example">ML data infrastructure case study (MediLink-style): analyzer events → durable broker (Kafka) → raw lake zone → validated/enriched lakehouse tables → feature store (offline Parquet for weekly "critical-result risk" training; online Redis for per-sample scoring) → model registry → scoring API beside the doctor portal → observability: freshness of extracts, distribution of test values per branch, drift alerts triggering CT retraining. Each component maps to a session of this course.</div>
+
+  <h2 id="s6">Session 6 — ML Lifecycle &amp; Workflow <span class="chip">S6</span></h2>
+
+  <h3>6.1 The ML lifecycle</h3>
+  <pre class="mermaid">
+flowchart LR
+  A["Business goal and scoping"] --> B["Data collection and preparation"]
+  B --> C["Feature engineering"]
+  C --> D["Model training and evaluation"]
+  D --> E["Deployment to production"]
+  E --> F["Monitoring and feedback"]
+  F -->|"drift or decay"| B
+  F -->|"objective changed"| A
+  </pre>
+  <div class="card">The lifecycle is a <b>loop</b>, not a line: business goal → data acquisition and preparation → model development (features, training, evaluation) → deployment → monitoring and maintenance → back to data (retrain) or to the goal (re-scope). Unlike classic software, an ML system degrades <i>without any code change</i>, because the world that generates the data changes — this is why monitoring and retraining are first-class stages.</div>
+
+  <h3>6.2 Three levels of ML software: Data, Model, Code</h3>
+  <table>
+    <thead><tr><th>Level</th><th>Pipeline</th><th>Main steps</th><th>Changes because</th></tr></thead>
+    <tbody>
+      <tr><td><b>Data</b></td><td>Data engineering pipeline</td><td>Ingestion → exploration and validation → wrangling/cleaning → labeling → splitting (train/val/test)</td><td>Sources, schemas and distributions change</td></tr>
+      <tr><td><b>Model</b></td><td>ML pipeline</td><td>Feature engineering → training (+ hyperparameter tuning) → evaluation → validation → packaging (pickle/ONNX)</td><td>New data, better algorithms, decayed accuracy</td></tr>
+      <tr><td><b>Code</b></td><td>Deployment pipeline</td><td>Build → test → package (container) → deploy → serve and log</td><td>Application features, bug fixes, dependencies</td></tr>
+    </tbody>
+  </table>
+  <div class="key-point">All three levels change <b>independently and at different speeds</b>, so all three must be versioned, tested and automated. A model can break with zero code commits (data changed) — version data + model + code together to reproduce any prediction.</div>
+
+  <h3>6.3 Forms of ML workflows</h3>
+  <p>Combine the <b>training mode</b> (offline/batch vs online/incremental) with the <b>prediction mode</b> (batch vs on-demand):</p>
+  <table>
+    <thead><tr><th>Form</th><th>Training</th><th>Prediction</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Offline (periodic batch retrain)</td><td>Batch (score a whole table on schedule)</td><td>Weekly churn scores pushed to the CRM</td></tr>
+      <tr><td>2</td><td>Offline</td><td>On-demand (REST/streaming, real time)</td><td>Fraud check at payment time — the most common form</td></tr>
+      <tr><td>3</td><td>Online (incremental learning)</td><td>On-demand</td><td>News/feed recommendations adapting through the day</td></tr>
+      <tr><td>4</td><td>Online</td><td>Batch</td><td>Rare; e.g. nightly scoring with continuously updated model</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.4 Deployment pipelines and serving patterns</h3>
+  <div class="card">
+    <p><b>Serving patterns:</b> <b>model-as-a-service</b> (REST/gRPC endpoint — independent scaling, most common), <b>embedded model</b> (packaged inside the app or edge device — no network hop, harder to update), <b>batch scoring</b> (scheduled job writes predictions to a table), <b>streaming scoring</b> (model inside a stream processor).</p>
+    <p><b>Release strategies:</b> <b>shadow</b> (new model sees live traffic, predictions logged not used), <b>canary</b> (small % of traffic first), <b>blue-green</b> (two environments, instant switch/rollback), <b>A/B</b> (compare business metrics between models).</p>
+  </div>
+  <div class="card"><b>DataOps → MLOps relationship:</b> DevOps automates code delivery; DataOps extends it to data pipelines and data quality; MLOps extends both to models (experiment tracking, registry, CT, drift monitoring). Reliable ML is impossible without reliable data underneath: <b>MLOps = DevOps + DataOps + model-specific practices</b>. Think of it as layers: code ⊂ code+data ⊂ code+data+model.</div>
+
+  <h3>6.5 Why model deployment pipelines fail</h3>
+  <table>
+    <thead><tr><th>Failure</th><th>Cause</th><th>Guard</th></tr></thead>
+    <tbody>
+      <tr><td>Training-serving skew</td><td>Feature computed differently in training vs serving code</td><td>Feature store / one shared feature definition</td></tr>
+      <tr><td>Upstream schema change</td><td>Field renamed/dropped; lenient readers fill nulls silently</td><td>Data contracts, schema registry, null-share checks</td></tr>
+      <tr><td>Data drift</td><td>Input distribution shifts from training data</td><td>Distribution monitoring, drift alerts</td></tr>
+      <tr><td>Concept drift</td><td>The relationship between inputs and target changes</td><td>Monitor live model quality; scheduled/triggered retrain (CT)</td></tr>
+      <tr><td>Stale model</td><td>No retraining trigger defined</td><td>CT pipeline with schedule + drift triggers</td></tr>
+      <tr><td>Environment mismatch</td><td>Different library versions between training and serving</td><td>Containers, pinned dependencies, registry metadata</td></tr>
+      <tr><td>Feedback loops</td><td>Model's own outputs shape its future training data</td><td>Holdout groups, careful label design</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">Most ML production failures are <b>silent data failures</b>, not crashes — the pipeline is green while predictions rot. Tie any failure question back to Session 2's distribution sensitivity and Session 5's observability pillars.</div>
+
+  <h2 id="s7">Session 7 — Data Collection &amp; Ingestion <span class="chip">S7</span></h2>
+
+  <h3>7.1 Data sources and generation in source systems</h3>
+  <table>
+    <thead><tr><th>Source type</th><th>What it generates</th><th>Notes for ingestion</th></tr></thead>
+    <tbody>
+      <tr><td>OLTP databases (relational/NoSQL)</td><td>Application state: orders, results, accounts</td><td>Do not hammer production; extract via replica, export or CDC</td></tr>
+      <tr><td>Application and server logs</td><td>What happened and when (events, errors)</td><td>Quasi-structured; parse; high volume</td></tr>
+      <tr><td>APIs / SaaS systems</td><td>CRM, payments, marketing data</td><td>Rate limits, pagination, auth; often via managed connectors</td></tr>
+      <tr><td>Message queues / event streams</td><td>Real-time events between services</td><td>Already in-motion; subscribe with consumers</td></tr>
+      <tr><td>Files and object storage</td><td>CSV/Parquet exports, partner feeds (SFTP)</td><td>Simple, universal; watch schemas and encodings</td></tr>
+      <tr><td>IoT devices and sensors</td><td>Continuous telemetry</td><td>Unbounded, bursty; edge buffering; late/out-of-order data</td></tr>
+      <tr><td>Third-party / public datasets</td><td>Enrichment data</td><td>Licensing, quality, refresh cadence</td></tr>
+    </tbody>
+  </table>
+  <div class="card">Inside a source database, writes also land in a <b>transaction log</b> (WAL/binlog) — the basis of log-based CDC. Questions to ask about any source (T1 checklist, condensed): who owns it; what schema and how does it change (is there a change/notification process?); volume and velocity; how to read without hurting the system; does it contain PII; what reliability/SLA does it offer.</div>
+
+  <h3>7.2 Ingestion and its key considerations</h3>
+  <div class="card"><b>Ingestion</b> = moving data from source systems into our storage — the first lifecycle stage after generation (Session 2 covered its role: filtering, selection, sampling; correctness and throughput as the reliability concerns). Before choosing a tool, settle these factors (T1):</div>
+  <ol class="steps">
+    <li><b>Bounded vs unbounded</b> — a finite dataset vs an endless event flow (all data is unbounded until we impose boundaries).</li>
+    <li><b>Frequency</b> — batch, micro-batch, or real-time streaming.</li>
+    <li><b>Synchronous vs asynchronous</b> — tightly coupled stages vs buffered, independent stages.</li>
+    <li><b>Serialization/deserialization</b> — formats and schemas on the wire (Session 1); the landing side must be able to decode.</li>
+    <li><b>Throughput and elastic scalability</b> — handle bursts; buffer so spikes do not drop data (backpressure).</li>
+    <li><b>Reliability and durability</b> — survive node failures; do not lose or duplicate events (at-least-once vs exactly-once).</li>
+    <li><b>Payload</b> — kind, shape, size, schema and metadata of what is sent.</li>
+    <li><b>Push vs pull vs poll</b> — source sends to us; we read from the source; we repeatedly check for changes.</li>
+  </ol>
+
+  <h3>7.3 Ways to ingest</h3>
+  <table>
+    <thead><tr><th>Way</th><th>How</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td>Direct DB connection (JDBC/ODBC)</td><td>Query the source, full or incremental SELECTs</td><td>Small/medium tables; simple setups</td></tr>
+      <tr><td>Change data capture (CDC)</td><td>Capture inserts/updates/<b>deletes</b> from the DB log</td><td>Keeping an analytics copy exactly in sync</td></tr>
+      <tr><td>APIs</td><td>REST pulls with pagination/rate limits</td><td>SaaS sources</td></tr>
+      <tr><td>Message queues / event platforms</td><td>Producers publish; we subscribe (Kafka, Kinesis)</td><td>Real-time events, decoupled systems</td></tr>
+      <tr><td>Managed connectors</td><td>Fivetran/Airbyte prebuilt source→destination syncs</td><td>Many standard sources, small teams</td></tr>
+      <tr><td>Object storage / file exchange</td><td>Drop files in S3/GCS or SFTP; load on arrival</td><td>Partner feeds, bulk history</td></tr>
+      <tr><td>Webhooks ("reverse APIs")</td><td>Source pushes an HTTP call to our endpoint on each event</td><td>SaaS event notifications</td></tr>
+      <tr><td>Web scraping / EDI</td><td>Extract from pages / legacy electronic interchange</td><td>Last resort; legal and fragility concerns</td></tr>
+    </tbody>
+  </table>
+  <pre class="mermaid">
+flowchart LR
+  S1["OLTP database"] -->|"snapshot or incremental query"| B1["Batch ingestion"]
+  S1 -->|"transaction log"| C1["Log-based CDC"]
+  S2["SaaS APIs"] -->|"connector pull"| B1
+  S3["Apps and IoT"] -->|"events push"| MB["Message broker"]
+  S4["Files / SFTP"] --> B1
+  MB --> ST["Streaming ingestion"]
+  B1 --> L["Landing zone: lake / lakehouse / warehouse"]
+  C1 --> L
+  ST --> L
+  </pre>
+  <div class="card">
+    <p><b>Batch patterns:</b> <b>full snapshot</b> (reload everything — simple, heavy) vs <b>incremental/differential</b> (only rows changed since a high-water mark — the lab's watermark on updated_at). <b>Streaming:</b> each event ingested as it happens via a broker.</p>
+    <p><b>CDC in two flavours:</b> <i>query-based</i> CDC polls with "updated_at &gt; last watermark" — easy, but adds query load and <b>misses deletes</b> (exactly the lab's WATCH OUT); <i>log-based</i> CDC tails the database's transaction log — low impact on the source, captures inserts, updates <b>and deletes</b> in order. Production answer for sync problems: log-based CDC or soft-delete flags.</p>
+  </div>
+
+  <h3>7.4 Data contracts, lineage and governance at ingestion</h3>
+  <div class="card">
+    <p><b>Data contract</b> — an explicit agreement between a data producer and its consumers covering: schema (fields, types, defaults), semantics (what each field means, units), quality expectations and SLAs (freshness, completeness), ownership, and the <b>change process</b> (how schema changes are proposed, tested and announced). Enforced with schema registries and CI checks that reject incompatible changes. The FreshNest incident — mobile team renames <code>amount</code> to <code>order_value</code>, churn feature silently goes null — is precisely what a contract prevents.</p>
+    <p><b>Lineage</b> — the record of where data came from and every transformation applied. Uses: debugging (trace a bad number to its source), impact analysis (what breaks if this column changes), trust, and compliance (prove where personal data flows for DPDP/GDPR).</p>
+    <p><b>Governance at the door:</b> register new feeds in the catalog, classify PII at ingestion (tag, mask, restrict before it spreads), validate on landing (schema, volume, distribution), and apply retention rules from day one (Session 2: plan deletion at design time).</p>
+  </div>
+  <div class="mnemonic">Ingestion design in one line: <b>"Bounded or not, how often, push or pull, what format, how much, how safe, what is promised"</b> — volume/velocity → frequency and scaling; schema → serialization and contract; reliability → durability and CDC.</div>
+
+</section>
+
+<section id="paper">
+  <h2>📝 Practice Paper (with Full Solutions)</h2>
+  <p><b>Practice Paper (created from syllabus pattern — no official sample was shared).</b> Modeled on BITS WILP mid-semester style: regular, closed/open-book mix of concept, compare-contrast, numerical and scenario questions. Attempt first, then open the solutions. Total <b>30 marks</b>, ~2 hours.</p>
+
+  <details class="qa"><summary>Q1. Classify each of the following as structured, semi-structured, unstructured or quasi-structured, with one line of justification each: (a) a CSV of bank transactions, (b) a customer complaint e-mail, (c) an X-ray image, (d) a web-server access log. <span class="marks">3 marks</span></summary><div class="answer">
+    <p><b>(a) Structured</b> — fixed columns with fixed types; a full schema is defined in advance.</p>
+    <p><b>(b) Semi-structured</b> — some fields are fixed (from, to, subject, date) while the body is free text; part schema, part free.</p>
+    <p><b>(c) Unstructured</b> — no schema at all; the pixels need feature extraction or a model before any analysis.</p>
+    <p><b>(d) Quasi-structured</b> — every line follows a loose convention but there is no declared schema; useful facts (URL parameters, referrer) are buried inside strings and must be parsed out with patterns.</p>
+    <p><i>Marking: 0.5 for each correct class + 0.25–0.5 for each justification. Common error: calling JSON/e-mail "unstructured" — they have partial structure.</i></p>
+  </div></details>
+
+  <details class="qa"><summary>Q2. State two advantages of declarative querying over imperative querying, with a reason for each. Where does MapReduce sit between the two styles, and why can a failed MapReduce task simply be re-run? <span class="marks">3 marks</span></summary><div class="answer">
+    <p><b>Advantage 1 — optimizer freedom:</b> the query states only <i>what</i> is wanted, so the database's query optimizer chooses indexes, join order and the execution plan; performance can improve in a new release with no change to the query (visible in SQL execution plans).</p>
+    <p><b>Advantage 2 — natural parallelism:</b> because no step order is fixed, the database can spread the work across cores or machines; an imperative loop fixes the sequence and resists splitting.</p>
+    <p><b>MapReduce sits between the two:</b> you write two small functions imperatively — <b>map</b> (emit key-value pairs per record) and <b>reduce</b> (combine values sharing a key) — but, like a declarative system, the framework decides where and in what order they run across machines. Because map and reduce must be <b>pure functions with no side effects</b>, a failed piece produces no partial state and can simply be executed again on another machine.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3. A payments company's feature table has 20 million rows and 200 columns at an average of 8 bytes per value. A nightly fraud-training job reads 10 of those columns. (a) How much data must be read from a row-major file and from a column-major file? (b) At 1 GB/s sequential read, state both read times. (c) The same company's app writes 3,000 small transactions per second that must never be half-recorded. Name the processing type, the suitable layout and one file/DB example for EACH of the two workloads. <span class="marks">4 marks</span></summary><div class="answer">
+    <p><b>(a)</b> Full table = 20,000,000 × 200 × 8 = 32,000,000,000 bytes = <b>32 GB</b>. Row-major must read every row in full: <b>32 GB</b>. Column-major reads only the 10 needed columns: 20,000,000 × 10 × 8 = 1,600,000,000 bytes = <b>1.6 GB</b> (200 ÷ 10 = 20× less).</p>
+    <p><b>(b)</b> Row-major: 32 s. Column-major: 1.6 s. (Compression would widen the gap further — similar values stored together compress well.)</p>
+    <p><b>(c)</b> Training workload = <b>OLAP</b>: few large reads of selected columns over history → <b>column-major</b> layout; example: Parquet files / Amazon Redshift or BigQuery. App writes = <b>OLTP</b>: many small whole-record writes needing <b>ACID</b> guarantees (a payment is atomic — all or nothing) → <b>row-major</b> layout; example: a relational row store such as MS SQL Server/PostgreSQL (events can additionally be published as Avro for downstream use).</p>
+    <p><i>Marking: 1.5 for (a), 0.5 for (b), 2 for (c) — both workloads must be mapped correctly with examples.</i></p>
+  </div></details>
+
+  <details class="qa"><summary>Q4. MediLink publishes analyzer events in Avro. The quality team adds a new field analyzer_id, but producers and consumers are upgraded at different times. Define backward and forward compatibility, state the Avro rule that keeps both, and explain exactly what breaks if the field is added as required with no default. <span class="marks">3 marks</span></summary><div class="answer">
+    <p><b>Backward compatibility:</b> newer code can read data written by older code (a v2 reader reads a v1 message). <b>Forward compatibility:</b> older code can read data written by newer code (a v1 reader reads a v2 message).</p>
+    <p><b>Avro rule:</b> add or remove fields <b>only if they have a default value</b>. Avro resolves the writer's schema against the reader's schema: a new (v2) reader of an old (v1) message fills the default (e.g. analyzer_id = "UNKNOWN") — backward compatible; an old (v1) reader of a new (v2) message simply ignores the extra field — forward compatible. The message grows only a few bytes because Avro writes no field names, only values in schema order.</p>
+    <p><b>Without a default:</b> when a v2 reader meets a v1 message there is no value and no default to fill, so schema resolution fails (SchemaResolutionError in the lab) — <b>every old message becomes unreadable by the new code</b>, i.e. backward compatibility is broken. Also never reuse a field name (or a Protobuf tag number) for a different meaning.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q5. A hospital chain wants a readmission-risk model from records containing names, phone numbers, government IDs, diagnoses and discharge dates. The data science team requests a full copy of the records. As the data manager, how do you reduce the liability while still enabling the model? Name all three approaches, state which is recommended, and describe how the hospital applies it. <span class="marks">3 marks</span></summary><div class="answer">
+    <p>Do not hand over a full copy — the data is an asset for care but a legal/reputational liability if breached (PII needs consent and deletion criteria; DPDP Act/GDPR apply). Three approaches:</p>
+    <ol>
+      <li><b>Access restriction</b> — only approved roles may read the patient table; granular permissions; every access logged for traceability.</li>
+      <li><b>Anonymization/pseudonymization</b> — replace identifiers reversibly (the model sees pseudo-IDs; a separate locked key table maps back); protects against casual inspection while preserving model-relevant properties.</li>
+      <li><b>Connection removal (recommended)</b> — build the training table with <b>no identifier that leads back to the person</b>: only what the model needs (age band, diagnosis codes, length of stay, discharge date). It reduces risk the most because a leak of model data exposes nobody; it is harder and not trivially reversible.</li>
+    </ol>
+    <p><b>Application:</b> link visits across time with a pseudonymous key held in a separate locked system; only the clinical system maps a risk score back to a named patient at the moment care is delivered. Set consent, retention and deletion rules up front (crypto-shredding handles copies on backups).</p>
+  </div></details>
+
+  <details class="qa"><summary>Q6. An e-commerce company's New Year's Eve forecast for one region is far below last year, yet every pipeline shows green. Investigation reveals that one language's app events were silently dropped for two weeks after an app update. Explain why the data pipeline succeeded while the ML pipeline failed, and propose two specific controls that would have caught this. <span class="marks">3 marks</span></summary><div class="answer">
+    <p><b>Why:</b> this is the <b>data sensitivity of ML pipelines</b>. An ordinary data pipeline is sensitive only to <i>volume</i> and <i>correctness</i>: fewer rows still move and the job reports success (a one-language drop is a small volume change). An ML pipeline additionally contains a <b>model that learned the data's distribution</b>; when a whole segment disappears, the learned patterns no longer match reality, so forecasts for that region/language degrade — with no error raised anywhere.</p>
+    <p><b>Control 1 — distribution monitoring:</b> track the <i>share</i> of events by key segments (language, region, country) and alert when a segment drops sharply or vanishes. A ±20% total-volume alert would NOT catch a 12% drop; a segment-share check would.</p>
+    <p><b>Control 2 — treat app releases as schema/contract changes:</b> validate each feed against the last known valid feed (schema + field null-shares + counts per segment) at ingestion, gated so a failed validation stops the pipeline before data reaches training; ideally enforce via a data contract/schema registry between the mobile team and the data team.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q7. Distinguish ETL from ELT and give the two reasons ELT became popular. A streaming-media company needs (a) an exact monthly subscription-revenue dashboard and (b) a recommendation model trained on viewing logs, thumbnails and subtitles. Recommend storage for each and state whether one lakehouse could serve both. <span class="marks">3 marks</span></summary><div class="answer">
+    <p><b>ETL vs ELT:</b> ETL extracts and <b>transforms data on a staging server before loading</b>, so only curated structured data lands in the warehouse. ELT <b>loads raw data first</b> and transforms it inside the warehouse/lake. ELT became popular because of (1) <b>advances in cloud infrastructure</b> — cheap, elastic storage and massively parallel compute inside the platform, and (2) <b>the need for real-time data</b> — ETL cannot keep up with unstructured data, growing velocity or real-time flows.</p>
+    <p><b>(a) Data warehouse:</b> revenue is structured, needs a defined schema (facts + dimensions), consistency and fast analytical queries for an exact finance dashboard.</p>
+    <p><b>(b) Data lake:</b> viewing logs are semi-structured; thumbnails and subtitles are unstructured; volume is large — the lake is optimized for cost and multi-type sources (AI, analytics at scale).</p>
+    <p><b>Lakehouse — yes:</b> it keeps all data cheaply in object storage while adding warehouse-style schema, governance and <b>ACID transactions</b> (Delta/Iceberg) for the structured revenue tables — one copy of data, one governance regime, serving BI and ML together.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q8. A bank is designing a fraud platform: analysts need pattern reports over two years of transactions, and branch staff must be alerted within seconds of a suspicious transaction. The team has strong batch skills and little streaming experience. (a) Recommend Lambda or Kappa and describe the layers of your design and what each does. (b) State the main drawback of your choice and one ML-specific risk, with a mitigation for each. <span class="marks">4 marks</span></summary><div class="answer">
+    <p><b>(a) Recommend Lambda.</b> The immutable, append-only transaction source feeds two paths:</p>
+    <ul>
+      <li><b>Batch layer (cold path):</b> stores all raw transactions (two years, immutable) and periodically computes accurate, precomputed fraud-pattern views in the warehouse — serves the analysts' reports and provides complete history for model training.</li>
+      <li><b>Speed layer (hot path):</b> stream-processes each incoming transaction for low-latency scoring/alerting, writing incremental real-time views (typically a NoSQL store) — fresh but possibly less accurate.</li>
+      <li><b>Serving layer:</b> indexes the batch views and combines them with real-time views (merged queries or separate services) so consumers choose timely-approximate or accurate-older results.</li>
+    </ul>
+    <p>Fit: the team's batch skills cover the larger half; exact historical reporting stays on mature batch tooling. Kappa would demand streaming expertise they lack, and replaying two years of events for every recomputation is slow and costly.</p>
+    <p><b>(b) Drawback of Lambda:</b> the same logic exists in <b>two codebases/frameworks</b> (batch and speed), which is error-prone and hard to reconcile. Mitigation: shared transformation libraries or a unified engine (Spark/Flink/Beam) so one definition compiles to both paths. <b>ML risk — training-serving skew:</b> training features (batch) and alert features (speed) computed by different code can disagree, degrading the deployed model. Mitigation: a <b>feature store</b> / single feature definition serving both offline training and online scoring, plus regular reconciliation between layers.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q9. A quick-commerce firm's central data team is a bottleneck: a six-week request backlog, and orders data is repeatedly misread because the central team does not understand cancellation rules. State the four principles of data mesh, and say in one line each why mesh (and not data fabric) fixes this scenario. <span class="marks">2 marks</span></summary><div class="answer">
+    <p><b>Four principles:</b> (1) <b>Domain-oriented decentralized data ownership and architecture</b>; (2) <b>Data as a product</b>; (3) <b>Self-serve data infrastructure as a platform</b>; (4) <b>Federated computational governance</b>.</p>
+    <p><b>Why mesh fits:</b> the symptoms are a central bottleneck plus lost domain knowledge — mesh moves ownership to the orders/delivery teams who understand cancellation rules (principle 1), makes them publish documented, SLA-backed datasets (2), turns the central team into a platform team providing catalogs/pipelines/monitoring (3), while shared privacy and interoperability rules stay global (4). <b>Data fabric</b> only unifies <i>access</i> across existing systems — ownership (and the misreading) would stay with the central team, so fabric alone does not fix the root cause. Mesh changes who <i>owns</i> data; fabric changes how data is <i>reached</i>.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q10. In the MediLink lab, the analytics extract used a watermark on updated_at, and critical alerts used a message broker. (a) Why updated_at and not collected_at, and what class of change can this watermark method still never detect — what is the production fix? (b) Give two reasons the alert flow uses a broker instead of REST polling, and the one property the production broker must add over the lab's ZeroMQ demo. <span class="marks">2 marks</span></summary><div class="answer">
+    <p><b>(a)</b> A correction (e.g. the re-run haemoglobin that became CRITICAL) changes <b>updated_at</b> but not collected_at — a collected_at watermark would never pick the corrected row, leaving dashboards stale (the incident in the story). Watermark extraction still <b>cannot see deletes</b>: a deleted LIMS row never satisfies "updated_at &gt; watermark". Production fix: <b>change data capture (log-based CDC)</b> or soft-delete flags that propagate deletions.</p>
+    <p><b>(b)</b> (1) Polling adds delay and load, while a broker delivers published events in milliseconds — needed for "alert within seconds"; (2) producers and consumers are <b>decoupled in time and space</b>: analyzers publish once without waiting or knowing the consumers, and new consumers (alerting, archive, a future ML scorer) subscribe without any producer change. The production broker must be <b>durable</b> (persist events, e.g. Kafka's on-disk log with consumer offsets), because the lab's in-memory pub/sub lost any critical events published while the alert consumer was down.</p>
+  </div></details>
+
+</section>
+
+</main>
+</div>
+<button id="topBtn" title="Back to top">↑</button>
+<footer class="site-footer">
+  Made for BITS Pilani WILP M.Tech (AI &amp; ML) · Mid-Semester EC2 Prep · Study notes simplified from course material.<br>
+  Tip: use the 🌙 button for dark mode · All answers open/close on tap · Works offline once loaded.
+</footer>
+<script>
+const btn = document.getElementById('themeBtn');
+function syncBtn() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+syncBtn();
+btn.onclick = () => {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (d) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+  syncBtn();
+  location.reload(); // re-render mermaid in new theme
+};
+const topBtn = document.getElementById('topBtn');
+addEventListener('scroll', () => { topBtn.style.display = scrollY > 600 ? 'block' : 'none'; });
+topBtn.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>

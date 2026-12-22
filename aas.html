@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAS — Architecting AI Systems</title>
+<meta name="description" content="AI system architecture, ADLC, components & design patterns — simplified notes, solved sample questions and hot topics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+</script>
+<script>
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="logo" href="index.html">🎓 MidSem<span>Prep</span></a>
+  
+  <nav class="main-nav">
+    <a href="index.html" >🏠 Home</a>
+    <a href="aas.html" class="active" >AAS</a>
+    <a href="dmml.html" >DMML</a>
+    <a href="drl.html" >DRL</a>
+    <a href="aci.html" >ACI</a>
+  </nav>
+  <button id="themeBtn" title="Toggle dark mode">🌙</button>
+
+</div></header>
+<div class="wrap">
+<div class="hero"><h1>AAS — Architecting AI Systems</h1><p>AI system architecture, ADLC, components & design patterns — simplified notes, solved sample questions and hot topics.</p>
+<div class="meta"><span>AIML ZG509</span><span>Module 1–3</span><span>Sample paper solved</span><span>Concept-heavy subject</span></div></div>
+
+<nav class="tabs">
+  <a href="#hot">🎯 Hot Topics</a>
+  <a href="#notes">📘 Study Notes</a>
+  <a href="#paper">📝 Solved Sample Paper</a>
+</nav>
+<main>
+<section id="hot">
+  <h2>🎯 High-Probability Topics — Study These First</h2>
+  <p>Ranked by crossing slide emphasis (topics with repeated comparison tables, dedicated worked numericals and case studies) with the official sample paper pattern — which is scenario-driven, comparison-heavy, and roughly 40% small numericals.</p>
+
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Batch vs Online vs Streaming vs Hybrid prediction</b> — M3's biggest block and Q3.1 of the sample paper. Be able to: pick a style for any scenario using the three selection questions (immediate answer needed? inputs known in advance? how fast do signals change?), reproduce the behaviour/infrastructure comparison table, and give one example per style (nightly recommendations = batch, Google Translate = online, fraud/delivery-time = streaming, DoorDash = hybrid).</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>The numericals toolkit</b> — 13 of 32 sample questions are arithmetic. Master these patterns cold: build-vs-buy break-even, GPU-hours and training cost (cost is independent of GPU count!), storage sizing with copies, serving cost vs utilisation, model memory and quantisation (params × bytes), LoRA parameter counts, PSI drift score, latency budgets, canary duration, A/B z-tests, availability chains, p95 vs mean.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Six-layer AI technology stack + core components</b> — Q1.1 asks you to place items into layers; M2 ends with a full component blueprint. Know the order hardware → data → model → inference → application → monitoring, and what the data layer, feature store, model registry, training infrastructure, serving layer and monitoring stack each do.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Feature store and training–serving skew</b> — appears in both M2 and M3 and in Q2.8. Be able to name the three problems it solves (management, computation, consistency), draw the batch+streaming → unified logic → training+serving split, and explain skew (two pipelines compute "the same" feature differently; accuracy drops silently).</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Drift and monitoring</b> — Q2.11 and Q2.12. Define data drift (P(X) changes) vs concept drift (P(Y|X) changes), give one example and one monitoring signal for each, know that PSI needs no true labels, compute a PSI, and describe canary checks (known inputs, expected outputs).</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Model serving choices</b> — Q3.8 and Q3.9. The four SageMaker inference options (real-time, serverless, asynchronous, batch transform) chosen by traffic shape, payload size and processing time; REST vs gRPC trade-offs; edge vs cloud vs hybrid with the quantisation size calculation.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Problem-framing toolkit</b> — Q1.2–Q1.4, Q2.1–Q2.3. The 5W+H framework, the four-step architectural cycle (stakeholder decides in Review), the AI business value matrix quadrants, the five-level AI–human interaction spectrum, and the three-domain success metrics framework. These are quick marks if memorised.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Testing in production and safe rollout</b> — Q3.11, Q3.12. Shadow vs A/B vs canary vs blue/green ("Blue and Gold") with one trade-off each; canary duration maths; two-proportion z-test significance; rollback tactics (versioned registry, feature flags, circuit breakers).</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data architecture quick wins</b> — Q2.6, Q2.7, Q3.3, Q3.4. Lake vs warehouse (schema-on-read vs schema-on-write), matching the six database types to access patterns, OLTP vs OLAP with row-major vs column-major, and broker connection counting (multiply vs add).</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>ADLC stages and iterative nature</b> — Q2.4. The five handout stages, the three textbook views (V-model, bottom-up ML, top-down LLM), the four phases of model development (heuristic first!), and why AI projects suit Agile over waterfall.</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>AI vs traditional software + DevOps/MLOps/LLMOps</b> — Q2.9. The "what is versioned" column is the exam favourite: code/config → +data, models, features → +prompts, fine-tuning data, adapters.</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Data preparation statistics</b> — Q3.5–Q3.7. Median vs mean imputation with outliers, IQR fence vs z-score rule (and why the outlier defeats z), Cohen's kappa, SMOTE interpolation formula, and data leakage (resample/scale only on the training split).</div></div>
+</section>
+
+<section id="notes">
+  <h2 id="m1">Module 1 — Foundations of AI System Architecture <span class="chip">M1</span></h2>
+
+  <h3>Why AI systems need architecture</h3>
+  <div class="card">
+    <p><b>Architecture</b> = the structure of a system: its components, how they interact, and the technical blueprint behind them. For AI it also covers how the system is <i>used, managed and evaluated</i> by stakeholders.</p>
+    <ul>
+      <li><b>Trust:</b> inference results must be relevant and trusted. Architecture builds trust through <b>guard rails</b>: canaries judging correctness against a gold standard, time and data-flow metrics, data-quality filters on incoming data, and human–system interfaces (alerting, troubleshooting, preset error protocols).</li>
+      <li><b>Unity of effort:</b> the whole team understands what is to be built. Many systems fail not because a part was built wrongly, but because the <i>wrong system</i> was built.</li>
+      <li><b>Broker of conflicts:</b> the architect brokers conflicting stakeholder demands into a unified, technically achievable vision within budget and schedule.</li>
+    </ul>
+  </div>
+
+  <h3>What is an AI system?</h3>
+  <p>An <b>AI system</b> is a computational model (or collection of models) that performs tasks normally needing human intelligence — it learns from experience, adapts, and makes decisions or predictions. Its architecture spans <b>hardware</b> (CPU/GPU/TPU), <b>software frameworks</b> (TensorFlow, PyTorch), <b>algorithms</b> (ML, neural architectures, inference engines) and <b>data pipelines</b> (ETL, feature stores). Narrow (weak) AI does specific tasks well; general (strong) AI is theoretical.</p>
+
+  <pre class="mermaid">flowchart LR
+  H["1 Hardware - CPU GPU TPU storage network"] --> D["2 Data layer - ingestion storage features"] --> M["3 Model layer - trained ML DL models"] --> I["4 Inference layer - runs models on new data"] --> A["5 Application layer - user-facing apps"] --> Mo["6 Monitoring layer - performance drift health"]</pre>
+
+  <div class="mnemonic">Six layers bottom-up: <b>H-D-M-I + A-M</b> — "plug in the <b>HDMI</b> in the <b>AM</b>": <b>H</b>ardware, <b>D</b>ata, <b>M</b>odel, <b>I</b>nference, <b>A</b>pplication, <b>M</b>onitoring.</div>
+
+  <div class="key-point">Six requirements of a well-architected AI system: <b>Performance</b> (low latency, accurate), <b>Scalability</b> (horizontal + vertical), <b>Efficiency</b> (quantization, distillation to cut compute/energy/cost), <b>Reliability</b> (availability, graceful degradation, human intervention), <b>Security</b> (adversarial attacks, data poisoning), <b>Explainability</b> (compliance, trust, debugging). Techniques to quote: Kubernetes for horizontal scaling; GPU/TPU + approximate nearest-neighbour search for performance; circuit breakers and multi-AZ redundancy for reliability; AES at rest + TLS in transit, OAuth 2.0/RBAC, adversarial training for security.</div>
+
+  <h3>AI systems vs traditional software</h3>
+  <table><thead><tr><th>Aspect</th><th>Traditional software</th><th>AI-enabled software</th></tr></thead><tbody>
+    <tr><td>Logic</td><td>Deterministic rules, fixed logic, consistent outputs</td><td>Heuristic, probabilistic, non-deterministic; evolves via feedback loops</td></tr>
+    <tr><td>What defines behaviour</td><td>Code; code and data separated</td><td>Part code, part <b>data</b>, part derived artifacts — data must be tested and versioned too</td></tr>
+    <tr><td>Performance depends on</td><td>Code quality</td><td>Code <i>and</i> data quality, quantity and timeliness</td></tr>
+    <tr><td>Verification</td><td>Deterministic outputs</td><td>Probabilistic results; adversarial, edge-case and out-of-distribution testing</td></tr>
+    <tr><td>After release</td><td>Done (bug fixes)</td><td>Continual monitoring, retraining, adaptation</td></tr>
+  </tbody></table>
+  <div class="example">Spam filtering. Rule-based: hard-coded keywords/domains break down — spammers adapt, false positives pile up, thousands of rules become unmanageable, no personalisation. ML-based: learns nuanced patterns from labelled data (Naive Bayes, SVM, deep learning), retrains periodically, scales without manual rules, personalises per user. Gartner estimated <b>85% of AI projects delivered erroneous outcomes</b> due to bias in data, algorithms or teams — a favourite quotable fact.</div>
+
+  <h3>Characteristics and challenges of AI workloads</h3>
+  <div class="grid2">
+    <div class="card"><b>Design challenges:</b> rapid evolution (designs outdated in months); numerous alternatives (LLM vs DL vs classical ML); imperfect, biased or scarce data; huge compute/resource constraints; "beyond the model" — the whole lifecycle needs systems thinking. <b>Key trade-offs:</b> accuracy vs interpretability, cost vs performance, latency vs accuracy.</div>
+    <div class="card"><b>Five types of software complexity:</b> <b>Integration</b> (frameworks you don't control, dependency conflicts), <b>Functional</b> (autonomous decisions must be correct: monitoring, human override, retraining), <b>Technical</b> (GPT-3 ≈ 3.14 × 10<sup>23</sup> FLOPs; memory, storage, scalability), <b>Verification</b> (probabilistic outputs; adversarial/edge/OOD tests), <b>Human interface</b> (automation levels, explainability). Example: a pedestrian detector passes unit tests but fails in bad weather.</div>
+  </div>
+  <div class="mnemonic">Five complexities: <b>I-F-T-V-H</b> — "<b>I</b> <b>F</b>ear <b>T</b>he <b>V</b>erification, <b>H</b>uman!"</div>
+  <p><b>ML system requirements</b> (R1): Reliability (ML fails <i>silently</i>), Scalability (model complexity, traffic, number of models; autoscaling), Maintainability (versioned code, data, artifacts; reproducibility), Adaptability (shifting data and business needs). Common NFRs add Explainability, Fairness, Privacy.</p>
+
+  <h3>Role of an AI architect</h3>
+  <p>The architect defines requirements with stakeholders, develops models/diagrams/documents, communicates with builders, oversees design, coordinates issues, conducts final acceptance. For AI systems additionally: communicates how AI delivers value, enables data scientists, collaborates with AI engineers on NFRs, and guides testing of autonomous decisions. Architecting ≈ <b>12–15% of project resources</b>. Roles: <b>Vision Holder</b>, <b>Technology Expert</b>, <b>AI Engineer</b>. Artifacts: CONOPS, UML/SysML diagrams, NFR specs, tactics and patterns.</p>
+
+  <div class="grid2">
+    <div class="card"><b>5W+H framework</b> — each evaluated through cost, schedule and performance lenses:<br><b>Who</b> — users, stakeholders, roles. <b>What</b> — purpose, constraints, technologies, data needs, computational complexity. <b>Why</b> — justification for decisions. <b>When</b> — delivery timelines, retraining cycles, milestones. <b>Where</b> — system positioning, data sources, execution environments, storage. <b>How</b> — testing, integration, error handling, performance metrics, security, observability.</div>
+    <div class="card"><b>The architectural cycle</b> (iterative):<br><b>1. Analysis</b> — decompose functions; identify key NFRs and driving metrics. <b>2. Synthesis</b> — creative first-order design using patterns and tactics. <b>3. Evaluation</b> — sort and prioritise concepts via modelling, prototyping, decision matrices. <b>4. Review</b> — review with all stakeholders; <b>the stakeholder makes the final decision</b>.</div>
+  </div>
+  <div class="mnemonic">Architectural cycle: <b>A-S-E-R</b> — "<b>A</b> <b>S</b>ystem <b>E</b>merges after <b>R</b>eview". Stakeholder decides in step 4 (Review).</div>
+
+  <div class="example"><b>Fraud detection hybrid (classic exam scenario):</b> a deep network spots off-nominal transactions well but cannot give the reasoning chain compliance needs; a symbolic engine can explain but is less robust. Architect's answer: <b>deep net as the first-stage filter</b>, feeding tagged transactions to a <b>symbolic classifier</b> that produces the audit trail. This resolves the <b>accuracy vs interpretability</b> trade-off.</div>
+
+  <p><b>Selecting the AI approach:</b> traditional ML for structured data and well-defined problems (fraud, predictive maintenance); deep learning for unstructured data (images, NLP, audio); foundation models + RAG for knowledge-intensive, conversational, real-time-information tasks. Six-step process: define vision → assess data landscape → select architecture → plan infrastructure → prototype and validate → implementation strategy (monitoring, feedback).</p>
+
+  <h3>Microservices for AI</h3>
+  <p>Independent services communicating through well-defined APIs. The deck's running example: conversational AI with four services behind an API gateway — <b>language understanding</b> (stateless, scales simply), <b>dialog management</b> (stateful — session state), <b>knowledge response</b>, and <b>conversation analytics</b> (logged asynchronously so the core loop is not slowed).</p>
+  <table><thead><tr><th>Advantages</th><th>Challenges</th></tr></thead><tbody>
+    <tr><td>Agility — independent development and deployment</td><td>Complexity — orchestration, monitoring, service discovery, load balancing</td></tr>
+    <tr><td>Scalability — scale each service independently</td><td>Communication overhead — added latency</td></tr>
+    <tr><td>Resilience — failures stay local; technological diversity</td><td>Data consistency — eventual consistency or distributed transactions</td></tr>
+  </tbody></table>
+  <div class="warn">Instance counting (Q1.5 pattern): as microservices, <b>add</b> the replicas of each service. As a monolith, the <b>busiest</b> service forces the copy count, and every copy carries <b>all</b> services — so multiply copies × number of services for service instances. Example: needs of 10/2/2/2 → 16 microservice instances vs 10 monolith copies = 40 service instances.</div>
+  <p><b>Exam shape:</b> "An ML system is more than the ML algorithm" — business requirements, interface, data stack, infrastructure, hardware, deployment and monitoring all surround the algorithm. Expect a question asking you to name what else must be built around a model.</p>
+
+  <h2 id="m2">Module 2 — AI Development Lifecycle and Components <span class="chip">M2</span></h2>
+
+  <h3>The ADLC: one lifecycle, three textbook views</h3>
+  <ul>
+    <li><b>Systems-engineering V model</b> (T1): conceptual design → system requirements → high-level design → detailed design → implementation, with each design level paired to a test level (unit → integration → system → acceptance). The system is validated against the <b>CONOPS</b> at acceptance. For AI, misalignment costs grow exponentially because of complex data dependencies.</li>
+    <li><b>Bottom-up design with ML/DL</b> (T2): data collection/analysis/pre-processing → model building → model evaluation → experimentation and model selection → deployment. Start from raw data, build up.</li>
+    <li><b>Top-down design with LLMs</b> (T2): data collection → <b>model evaluation</b> (assess existing models for cost/accuracy/latency) → fine-tuning → optimisation (quantisation, distillation) → deployment. Start from the application goal; build custom models only when trade-offs are not met.</li>
+  </ul>
+  <p>The handout condenses these into <b>five stages</b>, iterated forever ("an iterative and, in most cases, never-ending process" — R1):</p>
+
+  <pre class="mermaid">flowchart LR
+  P["1 Problem framing - CONOPS value metrics"] --> D["2 Data - collect validate transform"] --> M["3 Modelling - build evaluate select"] --> Dep["4 Deployment - controlled release"] --> Mon["5 Monitoring - drift health business"]
+  Mon -->|"iterate - drift and new data trigger the next loop"| P</pre>
+
+  <div class="mnemonic">Five ADLC stages: "<b>P</b>eople <b>D</b>on't <b>M</b>ind <b>D</b>eploying <b>M</b>odels" — Problem framing, Data, Modelling, Deployment, Monitoring.</div>
+
+  <h3>Stage 1: Problem framing</h3>
+  <p><b>CONOPS</b> (Concept of Operations) = the initial definition of the system-to-be: what it will do, how well, key constraints, and what it should <i>not</i> do. For AI systems it first delineates how AI creates value and the key data flows (ingestion, feature engineering, training/deployment workflows, inference integration points, feedback loops). Understand the current system first.</p>
+  <div class="grid2">
+    <div class="card"><b>AI business value matrix</b> (impact × complexity):<br>• <b>Quick wins</b> — high impact, low complexity (email categorisation, FAQ chatbots, sentiment analysis)<br>• <b>Strategic investments</b> — high impact, high complexity (fraud detection, predictive maintenance, autonomous vehicles)<br>• <b>Low priority</b> — low impact, low complexity (document tagging, automated reporting)<br>• <b>Avoid / reconsider</b> — low impact, high complexity (technology-first projects without clear ROI)</div>
+    <div class="card"><b>AI–human interaction spectrum</b> (human-driven → AI-driven):<br>1 <b>Manual operation</b> — human chooses, AI observes<br>2 <b>Decision support</b> — AI recommends, human decides (smart writing assistants)<br>3 <b>Shared control</b> — AI acts, human confirms<br>4 <b>Supervised autonomy</b> — AI operates, human oversees (advanced driver assistance)<br>5 <b>Full autonomy</b> — AI operates independently (self-driving vehicles)</div>
+  </div>
+  <table><thead><tr><th>Success metrics domain</th><th>Metric families</th><th>Examples</th></tr></thead><tbody>
+    <tr><td>Technical performance</td><td>Accuracy / Performance; Robustness / Reliability</td><td>Precision, recall, F1, AUC-ROC; latency, throughput; drift resilience, uptime</td></tr>
+    <tr><td>Business impact</td><td>Financial / Operational; Strategic / Adoption</td><td>ROI, cost reduction, TCO, time savings; market share, usage rate</td></tr>
+    <tr><td>User experience &amp; ethics</td><td>Usability / Fairness; Transparency / Privacy</td><td>CSAT, retention; demographic parity, equal opportunity; explainability score, data protection</td></tr>
+  </tbody></table>
+  <p>Tie ML metrics to business metrics (data scientists chase F1; companies chase revenue) — e.g. Netflix's <b>take-rate</b> = quality plays ÷ recommendations seen. Frame the business problem as an ML task (routing support tickets → classification); decouple objectives (separate quality and engagement models, combined with weights — tune without retraining).</p>
+
+  <h3>Stage 2: Data</h3>
+  <p><b>Data store requirements:</b> volume and velocity, formats, processing approach (batch/streaming/hybrid), timeliness, governance NFRs (redundancy, backups, compliance), built-in monitoring, specialised stores (vector DBs, feature stores, lakehouses). <b>Quality checks:</b> completeness, corruption, time-span regularity, format and range checks, automated drift/anomaly/bias testing. "A decision is only as good and valid as the data that was used."</p>
+
+  <h3>Stage 3: Modelling</h3>
+  <p>The model building, tuning and verification workflow loops until performance is acceptable: data sampling → data quality validation → initial model training → performance evaluation → (if not acceptable: feature engineering + hyperparameter tuning, repeat) → validation with <b>unseen data</b> → independent verification → <b>model commit (versioned)</b>. Documentation metadata (architecture, data sources, hyperparameters, metrics) is kept throughout.</p>
+  <div class="key-point">Four phases of model development (R1): <b>Phase 1 — Before ML:</b> try a heuristic first. <b>Phase 2 — Simplest ML models:</b> validate the framing and the data; build the end-to-end pipeline. <b>Phase 3 — Optimising simple models:</b> objectives, hyperparameters, features, more data, ensembles. <b>Phase 4 — Complex models:</b> only once simple models plateau. Skipping 1–2 loses your baseline and hides pipeline/framing bugs until it is expensive.</div>
+
+  <h3>Stage 4: Deployment</h3>
+  <p>Integrate the validated model into a pre-production baseline; automated CI/CD for ML workflows; containerisation; infrastructure-as-code; feature flags. Startup practices: <b>canary deployments</b> (limit initial exposure), <b>shadow mode</b> (run alongside the existing system), progressive rollouts, automated validation against benchmark datasets.</p>
+  <pre class="mermaid">flowchart LR
+  CC["Code change triggers CI CD"] --> BL["Blue - production pipeline with live users"]
+  CC --> GD["Gold - test pipeline with new model"]
+  GD --> VAL["Validation checks - metrics and A B results on production data"]
+  VAL --> PR["Gold becomes production"]
+  BL -.->|"previous pipeline kept for immediate rollback"| PR</pre>
+  <p><b>"Blue and Gold":</b> one pipeline serves production (Blue) while the new one (Gold) is built in parallel, connected to production data for comparative evaluation, then promoted — with Blue kept for instant rollback.</p>
+
+  <h3>Stage 5: Monitoring and continual learning</h3>
+  <pre class="mermaid">flowchart LR
+  CR["Canary records - known inputs with expected outputs"] --> ME["Model execution"]
+  DS["Data store"] --> ME
+  ME --> RS["Results store"] --> EC["Expected output check"] --> AL["Monitoring alerts - drift or pipeline issues"]</pre>
+  <p><b>Canary checks:</b> feed known inputs with expected outputs through the production pipeline; deviations trigger alerts indicating model drift or pipeline issues. Also monitor operational status (data flows, processing times, hardware) via dashboards, KPIs, real-time alerts. <b>Continual learning:</b> ML systems fail silently as distributions shift. Stateless retraining (from scratch) vs stateful training (fine-tune from the last checkpoint). Maturity stages: manual stateless retraining → automated retraining → automated stateful training → continual learning.</p>
+
+  <h3>Iterative nature + ADLC vs SDLC</h3>
+  <div class="example">Fraud-detection case: an initial <b>waterfall</b> plan ignored model-development iteration and underestimated integration complexity. Restructured around <b>three-week Agile sprints</b> with early integration testing on synthetic data → fraud losses down <b>37%</b> while meeting compliance. Iteration mechanisms: A/B testing (CTR, conversion, revenue), multi-armed bandits (explore/exploit), user-feedback thresholds and data drift (fashion changes by region/season) triggering retraining.</div>
+  <table><thead><tr><th>Aspect</th><th>Traditional SDLC</th><th>ADLC</th></tr></thead><tbody>
+    <tr><td>Starting point</td><td>Well-defined specifications</td><td>Uncertainty in data, feature relevance, model behaviour</td></tr>
+    <tr><td>Nature</td><td>Specification-driven</td><td>Experimental and iterative</td></tr>
+    <tr><td>Logic</td><td>Fixed, deterministic</td><td>Probabilistic; evolves through feedback loops</td></tr>
+    <tr><td>Behaviour defined by</td><td>Code</td><td>Code + data + artifacts</td></tr>
+    <tr><td>Verification</td><td>Deterministic outputs</td><td>Adversarial, edge-case, OOD testing</td></tr>
+    <tr><td>After release</td><td>—</td><td>Continual monitoring, retraining, adaptation</td></tr>
+  </tbody></table>
+  <p><b>Agile vs waterfall:</b> waterfall gives robust requirements elicitation, close project control and documentation time, but feedback and working code arrive late and it ignores model iteration. Agile gives quick stakeholder feedback, working code sooner, early integration testing — risks: a missed major function, loss of architectural coherence. T1's verdict: <b>Agile with architecting</b> is more effective for complex AI systems.</p>
+
+  <h3>MLOps and LLMOps</h3>
+  <p><b>MLOps</b> = tools and best practices for bringing ML into production (deploy, monitor, maintain): experiment tracking, model registries, feature stores, automated testing, continuous training pipelines. <b>LLMOps</b> extends MLOps to LLM apps: a pre-trained model is <b>adapted, scaled, served via API, monitored and refined from feedback</b> (RLHF, context engineering, A/B-tested prompts). Memorise the stack: <b>Hugging Face Transformers + PEFT/LoRA</b> (fine-tune) → <b>DeepSpeed</b> ZeRO/mixed precision (scale training) → <b>TGI</b> (serve: streaming + auto-batching) → <b>FastAPI</b> (REST API) → <b>Weights &amp; Biases</b> (monitor runs).</p>
+  <table><thead><tr><th></th><th>DevOps</th><th>MLOps</th><th>LLMOps</th></tr></thead><tbody>
+    <tr><td>Focus</td><td>Build, test, release software reliably</td><td>Bring ML models to production, keep them healthy</td><td>Adapt, serve, govern pre-trained LLMs</td></tr>
+    <tr><td><b>What is versioned</b></td><td>Code, configuration</td><td>+ data, models, features</td><td>+ prompts, fine-tuning data, adapters, model versions</td></tr>
+    <tr><td>Pipeline</td><td>CI/CD</td><td>CI/CD + continuous training</td><td>Fine-tune, scale, serve, API, monitor</td></tr>
+    <tr><td>Testing</td><td>Unit/integration; deterministic</td><td>+ data validation, model evaluation, canary checks</td><td>+ output-quality evaluation, guardrails, user feedback</td></tr>
+    <tr><td>Monitoring</td><td>Uptime, latency, errors</td><td>+ data drift, ML metrics</td><td>+ response quality, cost per request, satisfaction</td></tr>
+    <tr><td>Improvement loop</td><td>Bug fixes, releases</td><td>Retraining on new data</td><td>Prompt/context refinement, fine-tuning, RLHF</td></tr>
+  </tbody></table>
+
+  <h3>AI system components (the blueprint)</h3>
+  <pre class="mermaid">flowchart LR
+  S["Data sources and stores"] --> C["Data cleansing and transformation"] --> F["Feature store"] --> T["Training infrastructure and experiment tracking"] --> R["Model registry"] --> V["Model serving - API"] --> U["Results and end-user stores"]
+  V --> O["Pipeline operations store - logs metrics alerts"]
+  O --> OB["Observability stack - dashboards Prometheus"]
+  OB -->|"drift and new data trigger retraining"| T</pre>
+  <p>Underneath everything: resource management and orchestration (Docker, Kubernetes, workflow DAGs, CI/CD) and hardware (CPUs/GPUs/TPUs/FPGAs, storage, networking). R1's alternative layering: storage &amp; compute → resource management → ML platform → development environment. The <b>development pipeline</b> (dev data store → cleansing → model build/test → model registry) feeds validated models to the <b>production pipeline</b> (prod data store → cleansing → model execution → operations store → production model store); each stage independently verifiable, versioned, with traceable lineage.</p>
+
+  <h3>Data layer</h3>
+  <div class="grid2">
+    <div class="card"><b>Data lake</b> — reservoir of <b>raw</b> data in native format (structured, semi-structured, unstructured); <b>schema-on-read</b>; cost-effective scalability; ideal for exploratory analysis. E.g. clickstream logs, reviews, medical images.</div>
+    <div class="card"><b>Data warehouse</b> — <b>processed, curated</b> data in a consistent format; <b>schema-on-write</b>; optimised for querying; ideal for business intelligence (reports, dashboards). Synergy: raw data lands in the lake, gets cleansed and enriched, then moves to the warehouse. A <b>lakehouse</b> combines both.</div>
+  </div>
+  <table><thead><tr><th>Database type</th><th>Best for</th><th>Examples</th></tr></thead><tbody>
+    <tr><td>Relational (RDBMS)</td><td>Structured transactions, ACID, SQL, metadata</td><td>PostgreSQL, MySQL</td></tr>
+    <tr><td>Document (NoSQL)</td><td>Flexible semi-structured JSON at scale; sharding; BASE</td><td>MongoDB</td></tr>
+    <tr><td>Vector</td><td>Store/index/search embeddings; <b>semantic similarity search</b></td><td>FAISS, Pinecone, Weaviate, Qdrant, Milvus</td></tr>
+    <tr><td>Graph</td><td><b>Multi-hop relationships, traversal</b></td><td>Neo4j, Amazon Neptune, TigerGraph</td></tr>
+    <tr><td>Key-value / in-memory</td><td><b>Sub-millisecond</b> low-latency sessions and caching</td><td>Redis, Memcached, DynamoDB</td></tr>
+    <tr><td>Object</td><td>Unstructured data, flexible schemas, minimal indexing</td><td>Amazon S3, Azure Blob, GCS</td></tr>
+  </tbody></table>
+  <p>No one-size-fits-all: <b>match the store to the data and the access pattern</b>, not preference; real systems combine several. Formats: JSON (readable text); row-major CSV (fast to read whole examples) vs column-major Parquet (fast to read features); binary is compact. <b>Three modes of dataflow:</b> through databases (slow; both processes need access), through services (request-driven REST/RPC — microservices), through real-time transport (broker: pub-sub Kafka/Kinesis or queues RabbitMQ — in-memory, low latency).</p>
+
+  <h3>Feature store</h3>
+  <pre class="mermaid">flowchart LR
+  B["Batch data - training"] --> L["Unified feature logic - computed once"]
+  St["Streaming data - inference"] --> L
+  L --> FS["Feature store - store share discover"]
+  FS --> TR["Model training"]
+  FS --> SV["Model serving"]
+  FS --> MD["Central point for monitoring feature drift"]</pre>
+  <div class="key-point">The feature store solves three problems: <b>feature management</b> (share and discover features across models/teams), <b>feature computation</b> (compute once, store, reuse), <b>feature consistency</b> (unify batch and streaming logic so training and serving use identical definitions). It is also the central point for monitoring feature drift — and the main defence against training–serving skew.</div>
+  <div class="mnemonic">Feature store = <b>MCC</b>: <b>M</b>anagement, <b>C</b>omputation, <b>C</b>onsistency.</div>
+
+  <h3>Training infrastructure and model registry</h3>
+  <p><b>Compute:</b> GPUs/TPUs/FPGAs, distributed clusters; compute characterised by memory and speed (FLOPS); utilisation matters; cloud elasticity vs private data centres. <b>Scheduling ladder:</b> cron (fixed times) → schedulers (dependencies/queues, e.g. Slurm) → orchestrators (provision machines, e.g. Kubernetes) → workflow managers (ML workflows as DAGs: Airflow, Argo, Kubeflow, Metaflow). <b>Experiment tracking:</b> loss curves, metrics, hyperparameters; version code and data (Git, MLflow, DVC; Weights &amp; Biases).</p>
+  <table><thead><tr><th>Distributed training technique</th><th>Idea</th></tr></thead><tbody>
+    <tr><td>Data parallelism</td><td>Split data across machines; each trains a copy of the model</td></tr>
+    <tr><td>Model parallelism</td><td>Different parts of the model on different machines</td></tr>
+    <tr><td>Pipeline parallelism</td><td>Stages / micro-batches reduce idle time</td></tr>
+    <tr><td>Tensor parallelism</td><td>Split individual tensor operations across devices</td></tr>
+    <tr><td>ZeRO / sharded optimisers</td><td>Split model states across GPUs (DeepSpeed)</td></tr>
+  </tbody></table>
+  <p><b>Model registry / model store</b> keeps, for each model: the model definition (architecture), parameters, featurise-and-predict functions, dependencies (often a container), the training data reference, generation code, experiment artifacts and tags. All versions logged with lineage; a versioned registry enables <b>quick-switch rollback</b>. In production, model execution is a carefully managed black box — no direct updates during operation.</p>
+
+  <h3>Serving layer and monitoring</h3>
+  <p><b>Serving:</b> a model deployment service packages the model + dependencies and exposes an endpoint (e.g. FastAPI REST: client POSTs JSON, model answers). Scaling tools: request <b>batching</b> (throughput), <b>quantisation</b> int8 (latency), <b>ONNX/TensorRT</b> export, containers + Kubernetes/Ray Serve auto-scaling — full detail in the M3 serving section.</p>
+  <p><b>Monitoring:</b> every component sends telemetry to the <b>pipeline operations store</b>, which feeds the <b>observability stack</b> (dashboards, performance correlation, alerting, incident response) — the "nervous system" of the AI pipeline. Monitor four things for a model service: <b>System</b> (CPU/GPU, memory, latency), <b>Model</b> (output-quality drift — ROUGE/BERTScore), <b>Usage</b> (requests, input lengths), <b>Errors</b> (malformed inputs, decoding errors). Prometheus is the cloud-native standard. Failures split into software failures (dependency, deployment, hardware) and ML-specific failures (train–production mismatch, edge cases, degenerate feedback loops, distribution shifts).</p>
+
+  <h3>Build vs buy + numericals patterns</h3>
+  <p>Three factors: <b>the stage your company is at</b> (early: buy and focus on core problems), <b>your competitive advantage</b> (build what you must be great at), <b>maturity of available tools</b>. Leverage open-source for core algorithms.</p>
+  <div class="formula"><b>Numericals cheat-sheet (memorise the shapes):</b><br>
+  • Break-even: buy_rate × v = fixed + build_rate × v → v = fixed ÷ (buy_rate − build_rate)<br>
+  • Training time = total ops ÷ (GPUs × ops per GPU per second); <b>cost = GPU-hours × price</b> — halving GPUs doubles time but GPU-hours and cost stay the same<br>
+  • Model memory = parameters × bytes per parameter; GPUs needed = ceil(memory ÷ GPU memory)<br>
+  • Storage = records/day × size × days × copies<br>
+  • Serving cost per 1,000 = hourly price ÷ (req/s × 3600 ÷ 1000); at utilisation u, divide throughput by u (50% busy → double the cost)<br>
+  • Workers = peak req/s ÷ (req/s per worker × target utilisation), round up<br>
+  • PSI = Σ (new share − old share) × ln(new share ÷ old share); alert if &gt; 0.2<br>
+  • Availability chain: multiply availabilities; downtime = (1 − product) × minutes in period<br>
+  • Canary duration = requests needed ÷ (traffic × canary share)<br>
+  • Expected cost of mistakes = Σ (count of each error type × its cost) — compare settings/models this way</div>
+  <div class="warn">Three repeated traps from the M2 numericals: (1) <b>99.9% accuracy can be useless</b> under class imbalance — the "always genuine" model catches zero fraud; compare costs, not accuracy. (2) <b>Average latency hides the tail</b> — 90×20 ms + 10×400 ms averages 58 ms but p95 = 400 ms; write targets as p95/p99. (3) LoRA cuts <b>trainable parameters</b> 10,000× but GPU memory only ~3× — the full base model must still be loaded.</div>
+
+  <h2 id="m3">Module 3 — Architectural Styles, Data Pipelines, Model Serving <span class="chip">M3</span></h2>
+
+  <h3>Style, pattern, tactic — and the two axes</h3>
+  <div class="key-point"><b>Style</b> = a way of organising the whole system (components, connectors, data, configuration) — e.g. microservices, REST, publish–subscribe. <b>Tactic</b> = a first-order method solving one specific problem — e.g. heartbeat, ping-echo. <b>Pattern</b> = a strategic combination of tactics for a complex problem — e.g. pipe-and-filter pipeline.</div>
+  <p>AI pipeline <b>patterns</b>: pipe and filter (sequential/parallel stages, separation of concerns, independent scaling — Google's TFX), distributed store, blackboard (shared repository, pull-based components), service orientation. AI pipeline <b>tactics</b>: ping-echo, heartbeat, N-party voting, canary testing against known-good references, versioned models and datasets (rollback + traceability).</p>
+  <p><b>Two axes of architectural choice:</b> Axis 1 — how we divide the system (microservices, service-oriented/REST, event-based pub-sub, pipe-and-filter/blackboard). Axis 2 — <b>when and how predictions are computed</b> (batch, online, streaming, hybrid). Software styles say how parts call each other; they do not say when a prediction is computed or from which data.</p>
+
+  <h3>Batch, online, streaming, hybrid</h3>
+  <p><b>Batch features</b> (static) change slowly, from periodic jobs — e.g. a restaurant's mean preparation time over a month. <b>Streaming features</b> (dynamic) change quickly, from live events — e.g. orders in the last 10 minutes. Underneath: batch processing (historical data in lakes/warehouses; periodic Spark/MapReduce jobs; efficient for volume) vs stream processing (events in Kafka/Kinesis processed by engines like Flink; low latency, often stateful, in-memory).</p>
+  <p>Three modes of prediction: <b>1 Batch</b> (batch features only), <b>2 Online with batch features</b> (precomputed, e.g. embeddings), <b>3 Online with batch + streaming features = streaming prediction</b>. Online is also called <i>synchronous / on-demand</i>; batch is <i>asynchronous</i>.</p>
+
+  <pre class="mermaid">flowchart TD
+  subgraph BP["Batch prediction"]
+    DW["Data warehouse - batch features"] --> BJ["Scheduled batch job - model predicts"] --> PS["Predictions store"] --> AP["Application retrieves"]
+  end
+  subgraph OP["Online prediction"]
+    RQ["User request"] --> SVC["Prediction service - model"] --> RS["Instant response"]
+    BF["Precomputed batch features"] --> SVC
+  end
+  subgraph SP["Streaming prediction"]
+    EV["Live events"] --> RT["Real-time transport"] --> STP["Stream processing - streaming features"] --> SV2["Prediction service"]
+    BF2["Batch features"] --> SV2
+  end</pre>
+
+  <table><thead><tr><th></th><th>Batch</th><th>Online</th><th>Streaming</th></tr></thead><tbody>
+    <tr><td>When predictions are made</td><td>Periodically or when triggered</td><td>On request</td><td>On request, with fresh data</td></tr>
+    <tr><td>Optimised for</td><td><b>High throughput</b></td><td><b>Low latency</b></td><td>Low latency</td></tr>
+    <tr><td>Inputs known in advance?</td><td>Yes (required!)</td><td>No</td><td>No</td></tr>
+    <tr><td>Responds to recent changes?</td><td>No — only at the next run</td><td>Only through batch features</td><td>Yes, via streaming features</td></tr>
+    <tr><td>Features used</td><td>Batch</td><td>Batch, precomputed</td><td>Batch + streaming</td></tr>
+    <tr><td>Infrastructure</td><td>Batch jobs + a prediction store</td><td>Prediction service + precomputed features</td><td>Heaviest: real-time transport + stream processing + prediction service</td></tr>
+    <tr><td>Typical example</td><td>Movie recommendations overnight</td><td>Google Translate</td><td>Food-delivery time estimate; fraud check</td></tr>
+  </tbody></table>
+  <div class="warn">Two exam-favourite limitations: batch prediction <b>needs inputs known in advance</b> (arbitrary text to translate is impossible) and goes stale between runs — R1 calls it "largely a workaround" when online is not cheap or fast enough. Streaming prediction trains on a batch pipeline but serves from a streaming one, so features can drift apart — training–serving skew.</div>
+  <p><b>Hybrid:</b> precompute the common or expensive case, compute the rest online. DoorDash/UberEats: batch-precomputed <b>restaurant</b> recommendations (too many to generate online), online <b>food-item</b> recommendations after a click; or precompute popular queries, generate the rest online. Caching maths: with a 5 ms cache hit and 50 ms online compute, an 80% hit rate averages 0.8×5 + 0.2×50 = <b>14 ms</b>; 95% gives 7.25 ms. The fashion-recommendation case pairs an offline path (embeddings in a vector DB → knowledge-graph complements → pre-ranked lookup table) with an online path (nearest-neighbour search → checks → rank under 500 ms); optimise with ONNX/TensorRT, approximate nearest neighbours (FAISS, ScaNN), caching, event-driven embedding refresh for new arrivals.</p>
+  <div class="key-point">Selection questions (use these verbatim in answers): 1 Is an immediate result needed? No → batch; yes → online. 2 Are the inputs known in advance? Open-ended inputs rule out precomputation. 3 How fast do the signals change? Fast-changing signals need streaming features. 4 Can a hybrid serve both? 5 What are the latency and cost budgets? Measure the trade-off with throughput, mean + tail latency (p95/p99), compute cost, cost per 1,000 transactions.</div>
+  <div class="example">Applying the criteria: nightly recommendation email (hours, inputs known, slow signals) → batch. Translate pasted text (300 ms, inputs unknown) → online. Fraud check at payment (100 ms, signals change in seconds) → streaming. Conversational AI: analytics → batch; language understanding → online; live escalation alert → streaming. Netflix splits computation offline / nearline / online; Uber's Michelangelo serves the same model as a Spark batch job or an online RPC service.</div>
+
+  <h3>Data architecture and pipelines</h3>
+  <p><b>Why data needs its own architecture:</b> the code is the easy part. Two consumers (training reads history in bulk; serving needs one record in milliseconds), time (a 7-day feature and a 1-hour feature need different paths), quality (bad input gives bad answers with no error message), change (data, schemas, regulations change even when code doesn't). Data sources: user input (error-prone, needs checking), system-generated (logs, predictions), internal databases, third-party data.</p>
+  <p><b>Pipeline map</b> (left to right): sources → ingestion (batch/streaming) → raw store (data lake) → clean + validation gate → cleansed and conformed → feature engineering → feature store/warehouse → training (offline features) and serving (online features). Cross-cutting: versioning and lineage, catalogue, privacy controls, quality monitoring.</p>
+  <table><thead><tr><th>Ingestion</th><th>Batch</th><th>Streaming</th></tr></thead><tbody>
+    <tr><td>Data</td><td>Historical data in stores</td><td>Events in real-time transport</td></tr>
+    <tr><td>Processed by</td><td>Periodic jobs (Spark, MapReduce)</td><td>Stream processors, continuously (Flink)</td></tr>
+    <tr><td>Produces</td><td>Batch features (static)</td><td>Streaming features (dynamic)</td></tr>
+    <tr><td>Freshness</td><td>As fresh as the last run</td><td>Low latency, fresh values</td></tr>
+    <tr><td>Trade-off</td><td>Stale between runs</td><td>More moving parts to run and monitor</td></tr>
+  </tbody></table>
+  <p><b>Broker</b> = middleware between producers and consumers: publish–subscribe (Kafka, Kinesis) or message queue (RabbitMQ), in-memory for low latency. It gives <b>decoupling</b> (processes need not know each other), <b>persistence</b> (messages stored until delivered — sender and receiver need not run at the same time) and eventual delivery. Connection maths: point-to-point = <b>P×C</b> links; broker = <b>P+C</b>. A new consumer costs P new direct links, but only 1 via the broker.</p>
+  <div class="grid2">
+    <div class="card"><b>ETL vs ELT:</b> ETL extracts, transforms into target format, then loads (warehouse keeps only clean rows). ELT loads raw first, transforms at use time — flexible (rules can change later without re-extracting) but harder to search as data grows.</div>
+    <div class="card"><b>OLTP vs OLAP:</b> OLTP = inserts/updates as events happen; low latency, high availability, often ACID, <b>row-major</b> (update one subscriber's plan = one row). OLAP = aggregate a few columns over many rows (average monthly usage), <b>column-major</b> storage like Parquet. The line blurs: storage decoupled from compute; "online" now means how fast data is available.</div>
+  </div>
+  <p><b>Cleaning and quality:</b> missing values → impute mean/median (numeric) or mode (categorical); outliers → range checks, z-score, IQR → remove/cap/transform; different scales → standardise, min–max, log; corrupt rows → fix at source or quarantine. <b>Cleaning repairs data; validation decides whether a dataset may move on:</b> declare what good data looks like (schema, ranges, completeness, distributions) and check every batch automatically (Amazon Deequ on Spark: fail → stop publication, notify producers; pass → publish). Quality gates sit at ingestion (bronze), after cleansing (silver), before training, and on serving inputs; each compares against <b>baselines</b> from training data (e.g. new mean 4 std away + null rate 9% vs 5% limit → block the batch). Text for LLM pipelines gets its own prep: format normalisation (HTML/PDF → UTF-8), noise removal, <b>deduplication</b> (hash/shingling — duplicates over-weight text and waste compute), preserving structure markers; quality can matter more than quantity.</p>
+  <div class="warn">Outlier trap (Q3.5 pattern): a big outlier drags the <b>mean</b> up and inflates the <b>standard deviation</b> — so a "z &gt; 3" rule can miss the very outlier that caused the distortion, while the <b>IQR fence</b> (Q3 + 1.5×IQR) still flags it, because quartiles are robust. Same logic: impute missing values with the <b>median</b>, not the outlier-dragged mean.</div>
+  <p><b>Feature engineering ops:</b> imputation, scaling (min–max, standardise, log), discretisation, hashing trick for high-cardinality categories, feature crossing, positional embeddings. <b>Good features</b> score high on importance (tree scores, permutation importance, SHAP — contributions add to the prediction; suspiciously high importance = leakage warning), <b>coverage</b> (share of examples with a value) and <b>distribution stability</b> between training and production. More features is not always better: leakage risk, overfitting, serving memory/latency, technical debt.</p>
+  <p><b>Data leakage</b> causes: splitting time-correlated data randomly instead of by time; scaling before splitting; imputing with test-split statistics; bad duplicate handling; group leakage; the data-generation process. Detect via feature-vs-label predictive power and ablations; never touch the test split except for the final report.</p>
+  <p><b>Labels:</b> annotators with guidelines, historical outcomes, semi-supervised, crowdsourcing, LLM-generated synthetic data. Quality: <b>Cohen's kappa</b> = (observed − chance) ÷ (1 − chance) removes the agreement chance alone would give; low kappa → fix the guidelines. <b>Class imbalance:</b> accuracy misleads (98% accurate yet zero defaults found); use recall/precision, resampling, <b>SMOTE</b> (x_new = x + λ(x_nn − x), on the <b>training split only</b>), or cost-sensitive learning.</p>
+  <p><b>Training–serving skew:</b> two pipelines compute "the same" feature two ways (30-day mean at training vs 1-hour mean at serving), so the model silently sees different values — accuracy drops with no crash. Prevent: feature store (one definition), unify batch and streaming logic, <b>log the features used at serving time and train on them</b>, reuse code, compare training vs serving feature distributions. Uber Michelangelo: shared feature store (~10,000 features), one feature DSL applied identically at training and prediction, near-real-time features logged back to HDFS, a backfill tool for cold start; offline path = HDFS lake + Spark/Hive; online path = Kafka + Samza → Cassandra.</p>
+  <p><b>Versioning and privacy:</b> version data as well as code (Git holds the small .dvc pointer, DVC pushes data to remote storage; one tag restores the exact code+data pair); catalogues record location, schema, lineage, quality. Privacy: minimisation, pseudonymisation (a salted hash still allows joins — re-linkable by whoever holds the salt), encryption, access control, consent; differential privacy for training data. Regulations: GDPR (access/delete/rectify, 72-hour breach notice), CCPA, India's DPDP Act 2023 (parental consent under 18, breach to the Board within 72 hours, fines up to ₹250 crore).</p>
+
+  <h3>Model serving architectures</h3>
+  <p><b>Model serving</b> = making a trained model available to produce predictions reliably, at the required speed and scale. The processing style (batch/online/streaming) decides <i>when</i>; serving is <i>how</i> that choice runs: batch → a scheduled job writes predictions to a store; online → an always-on service; streaming → the online service plus a live feature pipeline. Three questions: how is the model <b>packaged</b> (versioned artifact + dependencies in a container), how is it <b>called and where does it run</b> (REST or RPC; managed service, model server, or edge), how is a new version <b>rolled out safely</b> (shadow, A/B, canary, blue/green)?</p>
+  <p><b>What serving must deliver</b> — caller: stable interface, latency within budget, consistent features (same definitions as training). Operator: throughput at acceptable cost, versions and rollback, monitoring (latency, errors, prediction logs joined with outcomes). <b>Latency budget:</b> every stage spends part of it (network + gateway + feature lookup + model + encode); a model that grows 30 ms breaks the promise unless another stage shrinks. <b>Packaging path:</b> model commit (versioned registry) → build container image (model + runtime + API) → push to image registry → deploy to cluster (Kubernetes or managed endpoint) → expose REST/gRPC endpoint. ONNX/TensorRT for hardware acceleration; TF Lite/TorchScript for mobile. No direct updates to a running model.</p>
+
+  <table><thead><tr><th>Aspect</th><th>REST</th><th>RPC (e.g. gRPC)</th></tr></thead><tbody>
+    <tr><td>Interaction</td><td>Operate on named resources (URIs) with a uniform interface</td><td>Call a remote procedure as if local (access transparency)</td></tr>
+    <tr><td>Interface</td><td>At most four generic operations: PUT create, GET read, POST modify, DELETE</td><td>Specific operations declared in an IDL; client/server stubs generated</td></tr>
+    <tr><td>Payload</td><td>Self-described messages, typically JSON text (~2.5× larger than binary)</td><td>Marshaled, often binary (Protocol Buffers) — compact, fast to parse</td></tr>
+    <tr><td>State / coupling</td><td>Stateless — any replica can answer; loose coupling</td><td>Client and server share the interface definition (strict contract)</td></tr>
+    <tr><td>Use for</td><td>Public APIs, web/mobile clients, easy docs (FastAPI: OpenAPI, Pydantic validation)</td><td>High-volume internal calls in one organisation/data centre; streaming responses (token-by-token LLM output)</td></tr>
+  </tbody></table>
+  <div class="warn">REST's generic interface is easy to change but does not say what a call means or what input it needs — mistakes surface only at run time. RPC's illusion of a local call breaks on network failure — a local call cannot fail that way.</div>
+
+  <table><thead><tr><th>SageMaker option</th><th>Use case</th><th>Payload / time</th><th>Maps to</th></tr></thead><tbody>
+    <tr><td><b>Real-time</b></td><td>Low-latency or high-throughput sustained online requests</td><td>Up to 25 MB; 60 s</td><td>Online prediction (persistent, always-on endpoint)</td></tr>
+    <tr><td><b>Serverless</b></td><td>Intermittent or unpredictable traffic</td><td>Up to 4 MB; 60 s</td><td>Online, bursty — no instances to manage; pay per use, not idle</td></tr>
+    <tr><td><b>Asynchronous</b></td><td>Queued requests, large payloads, long processing</td><td>Up to 1 GB; up to 1 hour</td><td>Queued online — scales to zero when idle</td></tr>
+    <tr><td><b>Batch transform</b></td><td>Offline predictions on datasets available up front</td><td>GBs; jobs run for days</td><td>Batch prediction — no persistent endpoint</td></tr>
+  </tbody></table>
+  <div class="mnemonic">Choosing a managed option: look at <b>traffic shape</b> (sustained → real-time; bursty/occasional → serverless), <b>payload size</b> (huge → asynchronous), and <b>whether the caller can wait</b> (dataset up front, nobody waiting → batch transform).</div>
+
+  <p><b>Model servers and scaling:</b> a hand-written FastAPI service does the basics; a <b>model server</b> (e.g. TGI for LLMs) adds request batching, <b>continuous batching</b> (new requests join a running batch), token streaming, quantised serving. Ray Serve/Kubernetes auto-scale replicas; callers see one address — a load balancer dispatches to replicas. <b>Batching</b> raises throughput but adds waiting time per request; <b>quantisation</b> cuts size and latency but can cost accuracy — measure both. Keep model services <b>stateless</b> behind the balancer; stateful services must share state via a distributed cache or DB. Sizing: one replica at 20 ms/request = 50 req/s; 400 req/s peak → 8 replicas; +30% headroom → 11.</p>
+
+  <table><thead><tr><th>Deployment</th><th>When used</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr><td><b>Edge only</b></td><td>Real-time decisions critical; connectivity unreliable/expensive</td><td>Ultra-low latency; private; cheap; works offline</td><td>Limited compute; heavy compression needed</td></tr>
+    <tr><td><b>Cloud only</b></td><td>High accuracy, large models, stable connectivity</td><td>Powerful models; central updates</td><td>High latency; network dependence; privacy</td></tr>
+    <tr><td><b>Hybrid</b></td><td>Some decisions time-sensitive, others analysed later</td><td>Balanced; less bandwidth; scalable</td><td>Careful task split needed</td></tr>
+  </tbody></table>
+  <p>Edge path: train (hardware-aware) → optimise (quantise, prune, distil) → convert (ONNX, TensorRT, TF Lite) → deploy runtime (TF Lite, TorchScript, Core ML) → run on device, monitor drift (confidence scores, KL/Wasserstein distribution comparison, flag out-of-distribution inputs). Lightweight models: MobileNet, EfficientNet-Lite, Tiny-YOLO. Size maths: params × 4 bytes (float32) → ÷4 with int8. Re-check accuracy after quantising.</p>
+
+  <h3>Testing models in production and safe rollout</h3>
+  <table><thead><tr><th>Technique</th><th>How it works</th><th>Trade-off</th></tr></thead><tbody>
+    <tr><td><b>Shadow deployment</b></td><td>New model gets a copy of requests; predictions logged, never served</td><td>Safe, but doubles inference cost; cannot measure user response</td></tr>
+    <tr><td><b>A/B testing</b></td><td>Traffic split randomly; compare with statistical significance</td><td>Measures real impact; some users get the worse model</td></tr>
+    <tr><td><b>Canary release</b></td><td>New model serves a small, growing share of traffic</td><td>Limits the blast radius; needs monitoring and rollback</td></tr>
+    <tr><td><b>Interleaving</b></td><td>Results from two models mixed for the same user (rankings)</td><td>Sensitive with less traffic; ranking-type tasks</td></tr>
+    <tr><td><b>Bandits</b></td><td>Route traffic adaptively to the better model (explore/exploit)</td><td>More data-efficient; harder to build</td></tr>
+  </tbody></table>
+  <p>Example canary schedule: 1% → 5% → 25% → 100%, checking errors and latency before each step, instant rollback on failure (e.g. automatic rule: roll back if canary error rate &gt; 2× baseline). Blue/green shifts router weights in steps — (100,0) → (90,10) → (50,50) → (0,100) — with Blue running throughout, so rollback is one configuration change. Rollback support: versioned models and datasets, feature flags, circuit breakers falling back to simpler models, a registry quick-switch. A/B significance: z = (rate difference) ÷ standard error; need |z| &gt; 1.96 at the 5% level; fewer users → larger SE → smaller z, so tests must run long enough.</p>
+
+  <pre class="mermaid">flowchart LR
+  CL["Clients - web mobile services"] --> GW["API gateway and load balancer"]
+  GW --> V1["Model service v1 - replicas"]
+  GW --> V2["Model service v2 - canary or shadow"]
+  V1 --> OFS["Online feature store"]
+  V2 --> OFS
+  MR["Model registry"] --> V1
+  MR --> V2</pre>
+  <p>Around this online path: a batch path (scheduled jobs write predictions to a store), monitoring (latency, throughput, errors; prediction logs joined with outcomes give <b>live accuracy</b> — only predictions whose outcome has arrived count), and CI/CD with progressive rollout. Quotable numbers: Uber's busiest models served 250,000+ predictions/second at P95 latency under 10 ms; SageMaker shadow tests copy a chosen share of traffic to a shadow variant, log (never return) its responses, and promote via guardrails with linear/canary shifting and automatic rollback.</p>
+</section>
+
+<section id="paper">
+  <h2>📝 Solved Sample Paper</h2>
+  <p>These are the official AIML ZG509 sample questions (Modules 1–3), each solved in full.</p>
+
+  <p><b>Module 1 scenario (Q1.1–Q1.4):</b> an agritech start-up's app lets farmers photograph a crop leaf and get a disease diagnosis.</p>
+
+  <details class="qa"><summary>Q1.1 Place each item in a layer of the six-layer AI technology stack (hardware, data, model, inference, application, monitoring): (i) GPUs used to train the classifier; (ii) the pipeline that resizes, labels and stores leaf images; (iii) the trained CNN; (iv) the component that runs the CNN on each uploaded photo; (v) the farmer-facing mobile app; (vi) a weekly job that tracks how often the model answers "unknown disease". <span class="marks">2 marks</span></summary><div class="answer">
+    <table><thead><tr><th>Item</th><th>Layer</th><th>Why</th></tr></thead><tbody>
+      <tr><td>(i) GPUs for training</td><td><b>1 Hardware</b></td><td>Raw compute</td></tr>
+      <tr><td>(ii) Resize/label/store pipeline</td><td><b>2 Data</b></td><td>Ingestion, storage, preprocessing, feature engineering</td></tr>
+      <tr><td>(iii) Trained CNN</td><td><b>3 Model</b></td><td>The learned artifact itself</td></tr>
+      <tr><td>(iv) Runs the CNN per photo</td><td><b>4 Inference</b></td><td>Executes the model against new data</td></tr>
+      <tr><td>(v) Farmer-facing mobile app</td><td><b>5 Application</b></td><td>Integrates AI into the user-facing product</td></tr>
+      <tr><td>(vi) Weekly "unknown disease" tracker</td><td><b>6 Monitoring</b></td><td>Watches performance, drift and model health</td></tr>
+    </tbody></table>
+    <p>Order bottom-up: Hardware → Data → Model → Inference → Application → Monitoring (HDMI + AM).</p>
+  </div></details>
+
+  <details class="qa"><summary>Q1.2 For the same app, use the 5W+H framework to write one question the architect should ask under "Where" and one under "How". <span class="marks">1 mark</span></summary><div class="answer">
+    <p><b>Where</b> (execution environment, data sources, storage): "Where will inference run — on the farmer's phone (edge) or in the cloud — given weak rural connectivity? And where will the leaf images be stored?"</p>
+    <p><b>How</b> (testing, error handling, metrics, security): "How will the classifier be tested on out-of-distribution photos (blur, poor light, diseases not in training), and how will errors be handled — e.g. what confidence threshold triggers an 'unknown disease' answer instead of a wrong diagnosis?"</p>
+    <p>Any one question per heading that clearly belongs to that heading earns the mark.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q1.3 Name the four steps of the architectural cycle in order. In which step does the stakeholder take the final decision? <span class="marks">1 mark</span></summary><div class="answer">
+    <p><b>1 Analysis</b> (decompose functions and sub-functions; identify key NFRs and driving metrics) → <b>2 Synthesis</b> (creative first-order design using patterns and tactics) → <b>3 Evaluation</b> (sort and prioritise concepts via modelling, prototyping, decision matrices) → <b>4 Review</b> (review with all stakeholders).</p>
+    <p>The stakeholder makes the final decision in <b>Step 4, Review</b>.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q1.4 A well-architected AI system should be performant, scalable, efficient, reliable, secure and explainable. Pick the two requirements most critical for the crop-disease app and give one technique to meet each. <span class="marks">2 marks</span></summary><div class="answer">
+    <p>Cheap phones + weak networks + harmful wrong diagnoses point to:</p>
+    <ol class="steps">
+      <li><b>Efficiency / performance on constrained devices:</b> farmers use cheap phones on weak networks, so inference must be small and fast. Technique: <b>quantisation (int8) or distillation</b> of the CNN for optimised, on-device inference (also algorithm optimisation such as a lightweight MobileNet-class architecture).</li>
+      <li><b>Reliability:</b> a wrong or dropped diagnosis is costly for the farmer. Technique: <b>graceful degradation and error handling</b> — confidence thresholds that answer "unknown, consult an expert" instead of guessing, plus fault tolerance (circuit breakers) and redundancy (multiple availability zones) for the cloud parts.</li>
+    </ol>
+    <p>Explainability (with a confidence display so farmers trust the diagnosis) is also defensible; the key is linking each chosen requirement to a concrete technique from the "Considerations for an AI System" slide.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q1.5 A conversational AI system is split into four microservices. At peak, language understanding needs 10 replicas, dialog management 2, knowledge response 3 and analytics 1. (i) How many instances run as microservices, and how many if the system were one monolith copied enough times to meet the peak? (ii) Give one advantage and one challenge that microservices bring to this system. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li><b>Microservices:</b> add the replicas: 10 + 2 + 3 + 1 = <b>16 instances</b>.</li>
+      <li><b>Monolith:</b> the busiest service (language understanding, 10) sets the copy count, so <b>10 copies of the whole monolith</b> must run. Each copy carries all four services, i.e. 10 × 4 = <b>40 service instances</b> — most of them idle capacity for dialog, knowledge and analytics.</li>
+    </ol>
+    <p>(ii) <b>Advantage:</b> independent scaling — only language understanding gets 10 replicas (also: independent deployment/agility, fault isolation). <b>Challenge:</b> operational complexity — orchestration, monitoring, service discovery (also: communication latency between services, data consistency across services).</p>
+  </div></details>
+
+  <details class="qa"><summary>Q1.6 In fraud detection, a deep network spots unusual transactions well but cannot give the chain of reasoning that compliance requires, while a symbolic engine can. Describe the architecture an architect would propose to combine them, and state the trade-off it resolves. <span class="marks">2 marks</span></summary><div class="answer">
+    <p><b>Two-stage hybrid pipeline:</b> the <b>deep network acts as the first-stage filter</b>, scanning all transactions and flagging/tagging off-nominal ones. The flagged transactions are then fed to a <b>symbolic classifier</b>, which classifies them with an explicit chain of reasoning that compliance can audit. The accurate-but-opaque component narrows the volume; the interpretable-but-less-robust component explains the final decision.</p>
+    <p><b>Trade-off resolved:</b> <b>accuracy vs interpretability</b> — the system keeps the deep net's detection power while delivering the symbolic engine's explainable reasoning where it is legally required.</p>
+  </div></details>
+
+  <p><b>Module 2 scenario A (Q2.1–Q2.5):</b> a general-insurance company wants AI to triage motor-insurance claims, settling small clear claims automatically and sending the rest to a claims officer.</p>
+
+  <details class="qa"><summary>Q2.1 Place each initiative in a quadrant of the AI business value matrix: (i) the claim-triage model; (ii) automatically tagging scanned claim documents by type. <span class="marks">1 mark</span></summary><div class="answer">
+    <p>(i) <b>Claim-triage model → Strategic investment</b> (high impact, high complexity): it automates core settlement decisions — big cost and speed gains — but needs workflow integration, risk controls and human review paths.</p>
+    <p>(ii) <b>Document tagging → Low priority</b> (low impact, low complexity): the matrix slide literally lists "document tagging" in this quadrant — easy to do, but by itself it moves no business needle.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.2 Which level of the AI–human interaction spectrum would you recommend for (i) claims under ₹10,000 and (ii) claims above ₹5 lakh? Give one reason for (ii). <span class="marks">2 marks</span></summary><div class="answer">
+    <p>(i) Claims under ₹10,000: <b>full autonomy</b> — the AI settles small, clear claims independently (the stated goal), with monitoring and audit logs. (Supervised autonomy — AI operates, human oversees — is also acceptable if justified.)</p>
+    <p>(ii) Claims above ₹5 lakh: <b>decision support</b> — the AI recommends, the claims officer decides. <b>Reason:</b> the money at risk is large, so errors are costly and accountability/auditability demand that a human owns the final decision; the model's role is to speed up and inform the officer, not replace them.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.3 Give one success metric for the triage system from each domain of the success metrics framework: technical performance, business impact, and user experience and ethics. <span class="marks">1 mark</span></summary><div class="answer">
+    <ul>
+      <li><b>Technical performance:</b> precision/recall of the auto-settle decision (e.g. recall of fraudulent or complex claims wrongly auto-settled &lt; 1%), or p95 inference latency.</li>
+      <li><b>Business impact:</b> average claim-settlement time cut from days to minutes, or % of claims auto-settled, or cost per processed claim.</li>
+      <li><b>User experience &amp; ethics:</b> claimant satisfaction (CSAT) with the claims process, or a fairness metric such as demographic parity — equal auto-rejection rates across customer groups.</li>
+    </ul>
+  </div></details>
+
+  <details class="qa"><summary>Q2.4 In week 1 the data scientists propose a large deep network. Using the four phases of model development, say what phases 1 and 2 recommend instead, and give one risk of skipping them. <span class="marks">2 marks</span></summary><div class="answer">
+    <p><b>Phase 1 — Before ML:</b> try a non-ML <b>heuristic</b> first, e.g. "auto-settle claims under ₹10,000 with complete documents and no injury". <b>Phase 2 — Simplest ML models:</b> a simple model such as logistic regression to <b>validate the problem framing and the data</b> and to build the <b>end-to-end pipeline</b> (ingestion → features → prediction → workflow).</p>
+    <p><b>Risk of skipping:</b> no baseline — you cannot tell whether the deep network's complexity is actually buying anything, and pipeline/data/framing flaws (e.g. leakage, wrong label definition) are discovered late, after heavy compute has been spent. (Complex models come only in Phase 4, once simple models plateau.)</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.5 An OCR service for claim documents can be bought at ₹2 per page, or built in-house at ₹60,000 per month fixed plus ₹0.50 per page. (i) At what monthly volume do both cost the same? (ii) Which option is cheaper at 30,000 pages and at 60,000 pages a month? Name one factor other than cost that should shape the decision. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Set costs equal: 2v = 60,000 + 0.5v → 1.5v = 60,000 → <b>v = 40,000 pages/month</b> (break-even).</li>
+      <li>At 30,000 pages: buy = ₹60,000; build = 60,000 + 15,000 = ₹75,000 → <b>buying is cheaper</b>.</li>
+      <li>At 60,000 pages: buy = ₹1,20,000; build = 60,000 + 30,000 = ₹90,000 → <b>building is cheaper</b>.</li>
+    </ol>
+    <p><b>Non-cost factor</b> (any one of the three build-vs-buy factors): the company's stage (early-stage → buy and focus on core problems), whether OCR is a <b>competitive advantage</b> (it isn't — triage is), or the <b>maturity of available tools</b> (mature commercial OCR argues for buying). Data-privacy control over claim documents is also creditable.</p>
+  </div></details>
+
+  <p><b>Module 2 scenario B (Q2.6–Q2.10):</b> an online marketplace is building a product-search and ranking system.</p>
+
+  <details class="qa"><summary>Q2.6 The team has raw clickstream logs in JSON and curated daily sales tables. Which belongs in a data lake and which in a data warehouse? State whether each is schema-on-read or schema-on-write. <span class="marks">1 mark</span></summary><div class="answer">
+    <p><b>Raw clickstream JSON → data lake</b>, which stores raw data in native format and applies the schema only when the data is read: <b>schema-on-read</b>.</p>
+    <p><b>Curated daily sales tables → data warehouse</b>, which stores processed, curated data in a consistent format enforced at load time: <b>schema-on-write</b> — optimised for querying and BI.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.7 Name the type of database best suited to each: (i) product embeddings for semantic search; (ii) shopping-cart sessions that need sub-millisecond reads; (iii) "bought together" relationships that need multi-hop traversal. <span class="marks">1 mark</span></summary><div class="answer">
+    <ul>
+      <li>(i) <b>Vector database</b> (FAISS, Pinecone, Weaviate, Milvus) — built to store, index and search embeddings by similarity.</li>
+      <li>(ii) <b>Key-value / in-memory store</b> (Redis, Memcached) — sub-millisecond reads for low-latency sessions and caching.</li>
+      <li>(iii) <b>Graph database</b> (Neo4j, Amazon Neptune) — nodes and edges, optimised for multi-hop relationship traversal.</li>
+    </ul>
+  </div></details>
+
+  <details class="qa"><summary>Q2.8 Name the three problems a feature store addresses, and say in one line why it matters for the ranking system. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li><b>Feature management</b> — share and discover features across models and teams.</li>
+      <li><b>Feature computation</b> — compute once, store and reuse (no duplicated expensive jobs).</li>
+      <li><b>Feature consistency</b> — unify batch and streaming logic so training and serving use identical definitions.</li>
+    </ol>
+    <p><b>Why it matters here:</b> the ranking model is trained on batch features but served online — the feature store guarantees the same feature values in both, preventing training–serving skew that would silently degrade ranking quality (it is also the central point for monitoring feature drift).</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.9 Compare DevOps, MLOps and LLMOps by what each one versions. <span class="marks">1 mark</span></summary><div class="answer">
+    <p>Each step adds to the one before:</p>
+    <ul>
+      <li><b>DevOps</b> versions <b>code and configuration</b>.</li>
+      <li><b>MLOps</b> versions code and configuration <b>plus data, models and features</b> (behaviour now depends on data, not just code).</li>
+      <li><b>LLMOps</b> additionally versions <b>prompts, fine-tuning data, adapters (e.g. LoRA) and model versions</b> of the adapted pre-trained LLM.</li>
+    </ul>
+  </div></details>
+
+  <details class="qa"><summary>Q2.10 Training the ranking model needs 7.2 × 10²⁰ operations. The team has 100 GPUs, each doing 10¹⁴ operations per second. (i) How many hours does training take? (ii) At ₹150 per GPU-hour, what does it cost? Does the cost change with 50 GPUs? Explain. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Combined speed = 100 × 10¹⁴ = 10¹⁶ ops/s. Time = 7.2 × 10²⁰ ÷ 10¹⁶ = 7.2 × 10⁴ s = 72,000 s = <b>20 hours</b>.</li>
+      <li>GPU-hours = 100 GPUs × 20 h = 2,000 GPU-hours. Cost = 2,000 × ₹150 = <b>₹3,00,000</b>.</li>
+      <li>With 50 GPUs: time doubles to 40 h, but GPU-hours = 50 × 40 = 2,000 — <b>the cost does not change</b>. The total work (operations, hence GPU-hours) is fixed; GPU count only trades wall-clock time against parallelism.</li>
+    </ol>
+  </div></details>
+
+  <details class="qa"><summary>Q2.11 Six months after deployment, the marketplace's ranking quality falls. Distinguish data drift from concept drift, giving one example of each that could explain the fall, and name one thing to monitor for each. <span class="marks">2 marks</span></summary><div class="answer">
+    <p><b>Data drift</b> = the input distribution P(X) changes while the input→output relationship holds. Example: the marketplace expands to a new region or season — user demographics and the product mix shift away from what the model trained on. <b>Monitor:</b> input feature distributions against the training baseline (e.g. PSI on feature or score bands) — <b>no true labels needed</b>.</p>
+    <p><b>Concept drift</b> = the relationship P(Y|X) changes — the same inputs now lead to different outcomes. Example: after a festival-season or economic shift, users who used to click budget items now prefer premium ones, so what counts as a "good ranking" has changed. <b>Monitor:</b> live model performance against actual outcomes (CTR/conversion of ranked results) — this <b>requires true labels/feedback</b>, so it is detected later.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.12 At training time, a model's scores were spread evenly across 4 bands (25% each). This week the shares are 10%, 20%, 30% and 40%. PSI adds, for every band, (new share − old share) × ln(new share ÷ old share), and an alert is raised above 0.2. Use ln 0.4 ≈ −0.92, ln 0.8 ≈ −0.22, ln 1.2 ≈ 0.18 and ln 1.6 ≈ 0.47. (i) Compute the PSI. Is an alert raised? (ii) Why can this check run before any true labels arrive, and what should the team check next? <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Band 1: (0.10 − 0.25) × ln(0.10/0.25) = (−0.15)(−0.92) = <b>0.138</b></li>
+      <li>Band 2: (0.20 − 0.25) × ln(0.8) = (−0.05)(−0.22) = <b>0.011</b></li>
+      <li>Band 3: (0.30 − 0.25) × ln(1.2) = (0.05)(0.18) = <b>0.009</b></li>
+      <li>Band 4: (0.40 − 0.25) × ln(1.6) = (0.15)(0.47) = <b>0.0705</b></li>
+      <li>PSI = 0.138 + 0.011 + 0.009 + 0.0705 ≈ <b>0.23 &gt; 0.2 → alert raised</b>.</li>
+    </ol>
+    <p>(ii) PSI compares only the <b>model's score distribution</b> this week with the training-time distribution — no ground truth is involved, so it works the moment predictions are made (unlike accuracy, which waits for outcomes). <b>Next:</b> investigate whether the <b>data</b> changed (feature/input drift, broken pipeline), the <b>model/pipeline</b> changed, or the <b>world</b> changed (concept drift) — and only then decide whether retraining is justified.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.13 A bank wants to adapt an open-source LLM with 70 billion parameters, each stored in 2 bytes, on GPUs with 80 GB of memory. (i) How much memory is needed just to hold the model, and how many GPUs at minimum? (ii) LoRA trains 10,000 times fewer parameters. How many parameters are trained? Why does GPU memory fall by much less than 10,000 times? <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Memory = 70 × 10⁹ × 2 bytes = <b>140 GB</b>.</li>
+      <li>GPUs = 140 ÷ 80 = 1.75 → round up → <b>at least 2 GPUs</b>, before any training overhead.</li>
+      <li>LoRA trainable parameters = 70 × 10⁹ ÷ 10,000 = <b>7 million</b> (0.01% of the model).</li>
+    </ol>
+    <p><b>Why memory falls far less:</b> the entire frozen 140 GB base model must <b>still be loaded</b> for every forward and backward pass; LoRA only shrinks the gradients and optimiser states, which belong to the small adapter. The LoRA paper reports 10,000× fewer trainable parameters but only about <b>3× less GPU memory</b> vs full fine-tuning of GPT-3 175B.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2.14 A support platform stores 6 million chat transcripts a day, 5 KB each, and keeps 2 copies of everything. Its model server costs ₹36 an hour and handles 50 requests per second. (i) How much storage is needed for one year? (ii) What does serving 1,000 requests cost when the server is fully busy, and when it is busy only 50% of the time? <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Per day: 6,000,000 × 5 KB = 30,000,000 KB = <b>30 GB/day</b>.</li>
+      <li>Per year: 30 × 365 = 10,950 GB ≈ 10.95 TB. With 2 copies: 2 × 10.95 ≈ <b>21.9 TB (~22 TB)</b>.</li>
+      <li>Fully busy: 50 req/s × 3,600 = 180,000 requests/hour → cost per 1,000 = ₹36 ÷ 180 = <b>₹0.20</b>.</li>
+      <li>At 50% utilisation the same ₹36 hour yields only 90,000 requests → ₹36 ÷ 90 = <b>₹0.40 per 1,000 — double</b>. Lower utilisation means fewer requests share the same fixed hourly price.</li>
+    </ol>
+  </div></details>
+
+  <p><b>Module 3 scenario A (Q3.1–Q3.4):</b> a telecom operator is designing AI services for its subscribers.</p>
+
+  <details class="qa"><summary>Q3.1 Choose batch, online or streaming prediction for each, with a one-line reason: (i) monthly churn-risk scores sent to the retention team; (ii) a chatbot that classifies free-text complaints; (iii) a SIM-swap fraud alert that uses activity from the last 10 minutes. <span class="marks">2 marks</span></summary><div class="answer">
+    <ul>
+      <li>(i) <b>Batch</b> — no immediate answer is needed, all subscribers (inputs) are known in advance, and churn signals change slowly; score everyone monthly and store the results.</li>
+      <li>(ii) <b>Online</b> — free text cannot be known in advance (precomputation impossible) and the user needs an immediate reply, so predict on request.</li>
+      <li>(iii) <b>Streaming</b> — the decision needs an immediate answer <i>and</i> depends on fast-changing signals (last 10 minutes of activity), so streaming features plus a prediction service are required.</li>
+    </ul>
+  </div></details>
+
+  <details class="qa"><summary>Q3.2 Classify each as an architectural style, a pattern or a tactic: (i) splitting the system into billing, profile and complaint services; (ii) components sending regular heartbeat signals; (iii) a pipe-and-filter chain of cleaning, feature and scoring stages. <span class="marks">1 mark</span></summary><div class="answer">
+    <ul>
+      <li>(i) <b>Style</b> — microservices / service orientation organises the <i>whole system</i> into independently deployed services.</li>
+      <li>(ii) <b>Tactic</b> — heartbeat is a first-order method solving one specific problem (detecting that a component is still alive).</li>
+      <li>(iii) <b>Pattern</b> — pipe-and-filter is listed among the AI pipeline patterns: a strategic combination (chained, independently scalable transformation stages) solving the complex pipeline problem.</li>
+    </ul>
+  </div></details>
+
+  <details class="qa"><summary>Q3.3 Six services publish events and five services consume them. (i) How many connections are needed point-to-point, and how many through a broker? (ii) A sixth consumer is added. How many new connections does each design need? Name one other benefit of the broker. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Point-to-point: every producer links to every consumer = 6 × 5 = <b>30 connections</b>.</li>
+      <li>Broker: each service connects once = 6 + 5 = <b>11 connections</b>.</li>
+      <li>Adding a sixth consumer: point-to-point needs <b>6 new connections</b> (one per producer); the broker needs <b>1</b>.</li>
+    </ol>
+    <p><b>Other broker benefit:</b> <b>persistence</b> — the broker stores a message until it is delivered, so producer and consumer need not run at the same time (also creditable: decoupling — in publish–subscribe, processes need not know each other; low-latency in-memory passing).</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3.4 Classify each as OLTP or OLAP and name the storage layout that suits it: (i) updating one subscriber's plan; (ii) the average monthly data use per telecom circle. <span class="marks">1 mark</span></summary><div class="answer">
+    <p>(i) <b>OLTP</b> — a low-latency insert/update touching one record; suits <b>row-major</b> storage (read and write the whole row at once).</p>
+    <p>(ii) <b>OLAP</b> — aggregates a few columns (month, usage) over many rows; suits <b>column-major</b> storage such as Parquet (read just the needed columns).</p>
+  </div></details>
+
+  <p><b>Module 3 scenario B (Q3.5–Q3.7):</b> an online travel platform predicts which hotel bookings will be cancelled.</p>
+
+  <details class="qa"><summary>Q3.5 Nightly room rates (₹ thousand) for one hotel are 4, 5, 5, 6, 6, 7, 51, plus one missing value. (i) Find the mean and median of the seven known values. Which should fill the missing value, and why? (ii) Take Q1 = 5, Q3 = 7 and a standard deviation of about 17. Does the IQR rule (above Q3 + 1.5 × IQR) flag 51? Does a "z &gt; 3" rule? Explain the difference. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Mean = (4+5+5+6+6+7+51) ÷ 7 = 84 ÷ 7 = <b>12</b>. Median = 4th of the 7 sorted values = <b>6</b>.</li>
+      <li>Fill the missing value with the <b>median (6)</b>: the outlier 51 drags the mean up to 12 — an atypical rate — while the median is robust to it.</li>
+      <li>IQR = Q3 − Q1 = 7 − 5 = 2. Fence = 7 + 1.5 × 2 = <b>10</b>. 51 &gt; 10 → <b>IQR rule flags it</b>.</li>
+      <li>z = (51 − 12) ÷ 17 ≈ <b>2.3 &lt; 3</b> → the <b>z-rule misses it</b>.</li>
+    </ol>
+    <p><b>Difference:</b> the outlier itself inflates the statistics the z-rule depends on (it drags the mean up and blows up the standard deviation), so its own z stays under 3. Quartiles are barely affected by one extreme value, so the IQR fence still catches it.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3.6 Two annotators label 20 guest reviews as "complaint" or "not complaint". They agree on 18, and the agreement expected by chance is 0.6. Find the raw agreement and Cohen's kappa. <span class="marks">1 mark</span></summary><div class="answer">
+    <p>Raw agreement = 18 ÷ 20 = <b>0.9</b>.</p>
+    <p>Cohen's kappa = (observed − chance) ÷ (1 − chance) = (0.9 − 0.6) ÷ (1 − 0.6) = 0.3 ÷ 0.4 = <b>0.75</b> — strong agreement beyond what chance alone would produce. (A low kappa would mean the labelling guidelines are unclear and should be fixed before labelling more.)</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3.7 Cancellations are 4% of bookings. SMOTE creates a synthetic example between x = (2, 10) and its nearest minority neighbour (4, 16), with λ = 0.25 (features: lead time in weeks, price in ₹ thousand). Find the new point, and say on which data split SMOTE must be applied. <span class="marks">1 mark</span></summary><div class="answer">
+    <p>x_new = x + λ(x_nn − x) applied per feature: lead time = 2 + 0.25 × (4 − 2) = <b>2.5 weeks</b>; price = 10 + 0.25 × (16 − 10) = <b>11.5 (₹ thousand)</b>. New point: <b>(2.5, 11.5)</b>.</p>
+    <p>SMOTE must be applied to the <b>training split only</b>, after splitting. Resampling before the split puts (near-)copies of test rows into training — <b>data leakage</b> — making evaluation dishonestly optimistic.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3.8 A crop-disease classifier with 20 million parameters (float32, 4 bytes each) must run for farmers with weak mobile connectivity. (i) Choose edge-only, cloud-only or hybrid deployment, with one benefit and one cost of your choice. (ii) Find the model size in MB before and after int8 quantisation, and name one thing to re-check after quantising. <span class="marks">2 marks</span></summary><div class="answer">
+    <p>(i) <b>Edge-only</b> (on-device) — weak connectivity makes a cloud round trip unreliable, exactly the deck's "offline pest classifier on a phone" case. <b>Benefit:</b> works without internet, with ultra-low latency and the photo staying private on the device. <b>Cost:</b> the phone's compute/memory/power are limited, so the model must be heavily compressed, and pushing model updates to devices is harder. (Hybrid — on-device first, uncertain cases to the cloud when a connection exists — is also defensible with the same reasoning.)</p>
+    <ol class="steps">
+      <li>float32: 20 × 10⁶ × 4 bytes = <b>80 MB</b>.</li>
+      <li>int8 (1 byte per weight): 20 × 10⁶ × 1 = <b>20 MB</b> — 4× smaller.</li>
+      <li>Re-check: <b>accuracy</b> after quantisation — compression can degrade it, so measure before and after.</li>
+    </ol>
+  </div></details>
+
+  <details class="qa"><summary>Q3.9 Choose a managed inference option (real-time endpoint, serverless, asynchronous or batch transform) for each, with a reason: (i) scoring all 2 million upcoming hotel bookings every night; (ii) a partner API called a few times an hour at irregular times; (iii) a 500 MB video upload that takes 20 minutes to analyse. <span class="marks">2 marks</span></summary><div class="answer">
+    <ul>
+      <li>(i) <b>Batch transform</b> — the whole dataset is available up front and nobody is waiting per request; an offline nightly job scores it with no persistent endpoint left running.</li>
+      <li>(ii) <b>Serverless</b> — intermittent, unpredictable traffic; no instances to manage and you pay per invocation, not for idle time (an always-on real-time endpoint would mostly sit idle).</li>
+      <li>(iii) <b>Asynchronous</b> — the 500 MB payload and 20-minute processing exceed real-time/serverless limits (25 MB/4 MB, 60 s); asynchronous inference queues requests, allows up to ~1 GB payloads and ~1 hour processing, and can scale to zero when idle.</li>
+    </ul>
+  </div></details>
+
+  <details class="qa"><summary>Q3.10 A RAG assistant promises answers within 200 ms. The time is spent as follows: network 40 ms, authentication 10 ms, retrieval 60 ms, LLM generation 70 ms, post-processing 10 ms. (i) How much headroom is left? (ii) The team adds a re-ranker that takes 25 ms. Is the budget still met? Suggest one way to bring it back within 200 ms. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>Used = 40 + 10 + 60 + 70 + 10 = <b>190 ms</b>. Headroom = 200 − 190 = <b>10 ms</b>.</li>
+      <li>With the 25 ms re-ranker: 190 + 25 = <b>215 ms → budget missed by 15 ms</b>.</li>
+      <li>Fix (any one): <b>quantise or distil the LLM</b> to cut the 70 ms generation stage; speed retrieval with <b>approximate nearest-neighbour search</b> (cut the 60 ms); or <b>cache</b> answers/retrieval results for frequent queries so most requests skip the expensive stages.</li>
+    </ol>
+  </div></details>
+
+  <details class="qa"><summary>Q3.11 A recommendation service receives 400 requests per second. A new model needs 3,000 canary requests before it can be judged. (i) How long does the canary take with 2% of traffic, and with 10%? (ii) State the trade-off between the two choices. <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>2% canary: 400 × 0.02 = 8 req/s → 3,000 ÷ 8 = 375 s ≈ <b>6.25 minutes</b>.</li>
+      <li>10% canary: 400 × 0.10 = 40 req/s → 3,000 ÷ 40 = 75 s = <b>1.25 minutes</b>.</li>
+    </ol>
+    <p>(ii) <b>Trade-off: speed of the decision vs blast radius.</b> The 10% canary reaches a verdict 5× sooner, but if the new model is bad, 5× more users are exposed to it in the meantime. The 2% canary limits the damage but keeps you uncertain longer.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3.12 In an A/B test, the current model converts 10.0% of users and the new model 11.0%. The standard error of the difference is 0.004. (i) Find the z-score. Is the lift significant at the 5% level (|z| &gt; 1.96)? (ii) If each arm had only a quarter as many users, the standard error would double. What would z be then, and what does this say about how long a test must run? <span class="marks">2 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li>z = (0.110 − 0.100) ÷ 0.004 = 0.01 ÷ 0.004 = <b>2.5</b>. Since 2.5 &gt; 1.96, the lift <b>is significant</b> at the 5% level.</li>
+      <li>Quarter the users → SE doubles to 0.008 → z = 0.01 ÷ 0.008 = <b>1.25 &lt; 1.96 → not significant</b>, even though the measured lift (1 percentage point) is identical.</li>
+    </ol>
+    <p><b>Lesson:</b> significance depends on sample size, not just the size of the lift. An A/B test must run long enough to gather enough users per arm to shrink the standard error — stopping early makes real improvements look like noise (and the trade-off is that some users keep receiving the worse model while it runs).</p>
+  </div></details>
+</section>
+
+</main>
+</div>
+<button id="topBtn" title="Back to top">↑</button>
+<footer class="site-footer">
+  Made for BITS Pilani WILP M.Tech (AI &amp; ML) · Mid-Semester EC2 Prep · Study notes simplified from course material.<br>
+  Tip: use the 🌙 button for dark mode · All answers open/close on tap · Works offline once loaded.
+</footer>
+<script>
+const btn = document.getElementById('themeBtn');
+function syncBtn() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+syncBtn();
+btn.onclick = () => {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (d) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+  syncBtn();
+  location.reload(); // re-render mermaid in new theme
+};
+const topBtn = document.getElementById('topBtn');
+addEventListener('scroll', () => { topBtn.style.display = scrollY > 600 ? 'block' : 'none'; });
+topBtn.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>

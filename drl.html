@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRL — Deep Reinforcement Learning</title>
+<meta name="description" content="Bandits, MDPs, Dynamic Programming & Monte Carlo — with step-by-step solved numericals and hot topics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+</script>
+<script>
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="logo" href="index.html">🎓 MidSem<span>Prep</span></a>
+  
+  <nav class="main-nav">
+    <a href="index.html" >🏠 Home</a>
+    <a href="aas.html" >AAS</a>
+    <a href="dmml.html" >DMML</a>
+    <a href="drl.html" class="active" >DRL</a>
+    <a href="aci.html" >ACI</a>
+  </nav>
+  <button id="themeBtn" title="Toggle dark mode">🌙</button>
+
+</div></header>
+<div class="wrap">
+<div class="hero"><h1>DRL — Deep Reinforcement Learning</h1><p>Bandits, MDPs, Dynamic Programming & Monte Carlo — with step-by-step solved numericals and hot topics.</p>
+<div class="meta"><span>Mid-Sem EC2 · 30%</span><span>6 Questions × 5%</span><span>Numericals solved step-by-step</span><span>Formula sheet included</span></div></div>
+
+<nav class="tabs">
+  <a href="#hot">🎯 Hot Topics</a>
+  <a href="#notes">📘 Study Notes</a>
+  <a href="#paper">📝 Solved Sample Paper</a>
+</nav>
+<main>
+<section id="hot">
+<h2>🎯 High-Probability Topics — Study These First</h2>
+<p>Ranked from the official EC2 sample-paper pattern (25 questions: 3 Intro, 6 Bandits, 5 MDP, 5 DP, 6 MC) and lecture emphasis. The exam has <b>6 questions × ~5 marks = 30%</b>, so expect roughly one question per unit plus one extra from Bandits or MC. Every sample question mixes a conceptual part (a) with numerical parts (b)–(c) — practise the arithmetic patterns below until they are automatic.</p>
+
+<div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Incremental Q-updates + ε-greedy tracing</b> — the single most repeated numerical (sample Q5, Q6, Q7). Given a sequence of (action, reward) pairs, trace \(Q\) with \(Q \leftarrow Q + \frac{1}{n}(R-Q)\) using <i>that action's own count</i>, identify the greedy action, then compute ε-greedy selection probabilities (greedy gets \(1-\varepsilon+\varepsilon/k\), including ties splitting the exploit mass).</div></div>
+<div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Returns \(G_t\) with discounting (backward recursion)</b> — appears inside MDP, MC and off-policy questions (Q11, Q20, Q21, Q22). Practise \(G_t = R_{t+1} + \gamma G_{t+1}\) starting from \(G_T=0\), and verify by direct expansion where the <i>first</i> reward carries weight \(\gamma^0 = 1\).</div></div>
+<div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>First-visit vs every-visit MC</b> — Q20 and Q21 both test this. Compute all returns in an episode, then average only first-visit returns vs all returns for a state or (state, action) pair. Know why the two estimates differ and the backward-scan implementation trap.</div></div>
+<div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Importance sampling: ordinary vs weighted</b> — Q23, Q24, Q25. Compute \(\rho = \prod \pi/b\) per episode, then OIS \(=\sum\rho G / n\) and WIS \(=\sum\rho G / \sum\rho\). Know: OIS unbiased but high (possibly infinite) variance; WIS biased but stable and bounded by the observed return range.</div></div>
+<div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Value iteration &amp; iterative policy evaluation sweeps</b> — Q15, Q17, Q18. Do 2–3 simultaneous (two-array) sweeps by hand, compare with in-place updates, and solve the Bellman equations exactly (linear equations for a 2-state loop) to find the remaining error.</div></div>
+<div class="hot"><span class="prob high">★★ HIGH</span><div><b>UCB action selection</b> — Q8. Compute \(Q_t(a)+c\sqrt{\ln t/N_t(a)}\) for each arm, pick the max, then re-select after updating one count/estimate. Also solve for the smallest \(c\) that makes an under-sampled arm win.</div></div>
+<div class="hot"><span class="prob high">★★ HIGH</span><div><b>Policy iteration (evaluate → improve → repeat)</b> — Q16 and the race-car slides. One improvement step can be insufficient: re-evaluation can change a previously rejected action. Finish by proving stability — check every action against the final values.</div></div>
+<div class="hot"><span class="prob high">★★ HIGH</span><div><b>Bellman expectation vs optimality numericals</b> — Q13, Q14. Compute \(q_\pi(s,a)\) by averaging branch returns first, \(v_\pi(s)\) by weighting with the policy, then \(v_*(s)=\max_a q(s,a)\). Expectation comes <i>before</i> the max because the agent commits to an action before the outcome is revealed.</div></div>
+<div class="hot"><span class="prob med">★★ MEDIUM</span><div><b>Sample average vs constant step-size after a change</b> — Q6. Derive error formulas: sample mean error decays like \(c/(n_{old}+k)\) (slow), constant-α error decays like \((1-\alpha)^k\) (fast but noisy). Expect a "how many steps until within 0.5?" part.</div></div>
+<div class="hot"><span class="prob med">★★ MEDIUM</span><div><b>Agent/reward identification + expected-return comparison</b> — Q1, Q2, Q3. Identify agent, actions, reward signal, policy vs model; compare policies by expected total reward; solve a break-even inequality (bonus B, cost c, penalty p). Also "why RL ≠ supervised learning".</div></div>
+<div class="hot"><span class="prob med">★ MEDIUM-LOW</span><div><b>Optimistic initial values</b> — Q7. Trace a greedy agent started at high \(Q_1\): choose max, update with \(\alpha=0.5\), watch it cycle through all arms, and argue why it cannot detect later changes (exploration pressure is only an initial-condition effect).</div></div>
+<div class="hot"><span class="prob low">★ LOW (still cover)</span><div><b>Contextual bandits, Markov property, DP cost accounting</b> — Q9, Q10, Q19. One of these "modelling" questions usually appears: is the state sufficient (Markov)? bandit vs contextual bandit vs full RL? backups-per-sweep budget arithmetic (states × actions × successors).</div></div>
+</section>
+
+<section id="notes">
+
+<h2 id="intro">1. Introduction to RL <span class="chip">TB 1.1–1.4</span></h2>
+
+<div class="card">
+<p><b>Definition.</b> Reinforcement learning is learning <i>what to do</i> — how to map situations to actions — so as to maximise a numerical reward signal. The learner (<b>agent</b>) is never told which action is correct; it must discover good actions by trying them (<b>trial-and-error</b>) and the consequences may arrive late (<b>delayed reward</b>).</p>
+<p>At each time step \(t\): the agent observes state \(S_t\), picks action \(A_t\), and the environment returns reward \(R_{t+1}\) and next state \(S_{t+1}\).</p>
+</div>
+
+<pre class="mermaid">
+flowchart LR
+  A["Agent"] -->|"action A_t"| E["Environment"]
+  E -->|"reward R_t+1"| A
+  E -->|"next state S_t+1"| A
+</pre>
+
+<h3>RL vs supervised vs unsupervised</h3>
+<table><thead><tr><th>Paradigm</th><th>Feedback</th><th>Nature</th></tr></thead>
+<tbody>
+<tr><td>Supervised</td><td><b>Instructive</b>: labelled correct outputs</td><td>Generalise from examples of right answers</td></tr>
+<tr><td>Unsupervised</td><td>None</td><td>Find hidden structure (clusters, patterns)</td></tr>
+<tr><td>Reinforcement</td><td><b>Evaluative</b>: scalar reward for the action taken</td><td>Interact, explore, assign credit, maximise long-run return</td></tr>
+</tbody></table>
+<div class="key-point">Evaluative feedback tells you <i>how good</i> the chosen action was, not <i>which</i> action was best. That missing information is exactly why exploration is needed. (Sample Q1a asks precisely this: a supervised pass-predictor learns labels but cannot say which <i>untried</i> exercise would have worked better.)</div>
+
+<h3>Four elements of an RL system</h3>
+<table><thead><tr><th>Element</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><b>Policy</b> \(\pi\)</td><td>Behaviour rule: maps states to actions (or action probabilities)</td></tr>
+<tr><td><b>Reward signal</b></td><td>Immediate scalar; defines what is good <i>now</i>; the goal</td></tr>
+<tr><td><b>Value function</b></td><td>Expected long-run reward; what is good <i>in the long run</i>; basis of decisions</td></tr>
+<tr><td><b>Model</b> (optional)</td><td>Predicts next state/reward; enables planning (model-based vs model-free)</td></tr>
+</tbody></table>
+<div class="mnemonic">"Reward = now, Value = long run." A state can pay little now but have high value because of where it leads — and vice versa. Exam answers comparing policies must use <b>expected total return</b>, not immediate reward.</div>
+
+<h3>Exploration vs exploitation</h3>
+<p>Exploit = choose the currently best-looking action; explore = try less-known actions to improve estimates. Only exploiting can lock in a suboptimal action after misleading early rewards; only exploring wastes what has been learned. Every practical method (ε-greedy, optimistic init, UCB) is a different balance.</p>
+
+<h3>Applications</h3>
+<p>Games (tic-tac-toe, Go, Atari), robotics, autonomous driving, industrial/process control, scheduling and traffic signals, recommendation/advertising, healthcare and tutoring, finance. Common pattern: sequential decisions, uncertain outcomes, actions change future opportunities.</p>
+
+<div class="example">A tutor chooses Review (immediate success probability 0.9) or Challenge (0.5), but Challenge raises the later-pass probability. The <b>agent</b> is the tutor, <b>actions</b> = {Review, Challenge}, <b>reward</b> = points for correct answer + later pass. Review wins on immediate expected reward (1.8 vs 1.0) but Challenge wins on total (8.5 vs 7.3) — delayed reward in action. (Full working: sample Q1.)</div>
+
+<h2 id="bandits">2. Multi-armed Bandits <span class="chip">TB 2.1–2.7, 2.9</span></h2>
+
+<h3>k-armed bandit problem</h3>
+<p>One situation, \(k\) actions. Each action \(a\) has an unknown true value — the expected reward when it is chosen:</p>
+<div class="formula">\[ q_*(a) = \mathbb{E}[R_t \mid A_t = a] \]</div>
+<p>The learner keeps estimates \(Q_t(a)\) and must balance exploiting the best estimate against exploring to improve estimates. The simplest estimate is the <b>sample average</b> of rewards received after choosing \(a\).</p>
+
+<h3>Greedy and ε-greedy selection</h3>
+<p>Greedy picks the highest current estimate: \(A_t = \arg\max_a Q_t(a)\). ε-greedy explores with probability ε (uniform over all \(k\) arms) and exploits otherwise:</p>
+<div class="formula">\[ P(\text{greedy arm}) = 1-\varepsilon + \frac{\varepsilon}{k}, \qquad P(\text{each non-greedy arm}) = \frac{\varepsilon}{k} \]</div>
+
+<pre class="mermaid">
+flowchart TD
+  S["New time step"] --> D{"Draw u uniform in 0 to 1"}
+  D -->|"u less than epsilon"| X["EXPLORE - pick uniformly among all k arms"]
+  D -->|"otherwise"| G["EXPLOIT - pick arm with max Q, split ties evenly"]
+  X --> U["Observe reward R"]
+  G --> U
+  U --> Q["Update ONLY the chosen arm's estimate"]
+  Q --> S
+</pre>
+
+<div class="example"><b>ε-greedy from a Q-table.</b> \(k=4\), \(Q=(1.5,\,2.1,\,1.2,\,0.9)\), \(\varepsilon=0.2\). Greedy arm is \(a_2\). Exploration gives each arm \(0.2/4=0.05\); exploitation adds \(0.8\) to \(a_2\). So \(P(a_2)=0.85\) and \(P(a_1)=P(a_3)=P(a_4)=0.05\). Check: \(0.85+3(0.05)=1\). ✔</div>
+<div class="warn">The greedy arm's probability is \(1-\varepsilon+\varepsilon/k\), <b>not</b> \(1-\varepsilon\) — the random branch can also pick it. And if two arms tie for greedy, each gets \(\varepsilon/k + (1-\varepsilon)/2\) (sample Q5c: \(0.05+0.425=0.475\)).</div>
+
+<h3>10-armed testbed</h3>
+<p>For each task: draw ten true values \(q_*(a)\sim\mathcal{N}(0,1)\) once and fix them; each pull of arm \(a\) returns \(R=q_*(a)+Z\), \(Z\sim\mathcal{N}(0,1)\) — <b>two separate random draws</b> (sample Q4a). Results: greedy improves fast then plateaus low; \(\varepsilon=0.1\) finds the optimal arm faster; \(\varepsilon=0.01\) improves slowly but ends high. Two performance measures — <i>% optimal action</i> and <i>average reward</i> — can rank methods differently when the second-best arm is nearly as good as the best (Q4c).</p>
+
+<h3>Incremental implementation</h3>
+<p>The sample average can be computed without storing rewards: new estimate = old estimate + step-size × error.</p>
+<div class="formula">\[ Q_{n+1} = Q_n + \frac{1}{n}\bigl(R_n - Q_n\bigr) \qquad\text{(exact sample average, } n = \text{count of that arm)} \]</div>
+<div class="formula">\[ \text{NewEstimate} \leftarrow \text{OldEstimate} + \text{StepSize}\,[\,\text{Target} - \text{OldEstimate}\,] \]</div>
+<div class="example"><b>Chain of updates.</b> \(Q_4=3.0\), reward 7.0 is the 4th sample: \(Q_5 = 3 + \tfrac14(7-3) = 4.0\). Another 7.0: \(Q_6 = 4 + \tfrac15(7-4) = 4.6\). Another: \(Q_7 = 4.6 + \tfrac16(7-4.6) = 5.0\). Corrections shrink because \(1/n\) shrinks.</div>
+<div class="warn">Use the count of <b>that arm only</b>, not the global time step. In sample Q5, A's third observation at overall time \(t=5\) uses step \(1/3\): \(Q_A = 4 + (7-4)/3 = 5\).</div>
+
+<h3>Non-stationary problems: constant step-size</h3>
+<p>If reward distributions drift, old samples mislead. A constant step-size keeps recent rewards influential (exponential recency-weighted average):</p>
+<div class="formula">\[ Q_{n+1} = Q_n + \alpha\,(R_n - Q_n), \qquad \alpha \in (0,1] \text{ constant} \]</div>
+<p>Key error dynamics: if the true level jumps to \(r\), the error obeys \(Q' - r = (1-\alpha)(Q-r)\) — it shrinks geometrically. A sample average instead dilutes the old sum slowly.</p>
+<div class="example">\(Q=10\), \(\alpha=0.2\), rewards 14 then 16: \(Q \leftarrow 10+0.2(4)=10.8\), then \(10.8+0.2(5.2)=11.84\) — tracking upward. (Sample Q6 quantifies the speed difference: 4 steps vs 44 steps to get near the new level.)</div>
+
+<h3>Optimistic initial values</h3>
+<p>Start all \(Q_1(a)\) well above realistic rewards. A greedy agent is repeatedly "disappointed": each tried arm is corrected downward, so untried (still-optimistic) arms get their turn — systematic early exploration with no randomness. Limits: a one-off initial effect; useless for non-stationary tasks because nothing re-inflates estimates later (sample Q7c: a changed arm is never re-sampled).</p>
+<div class="warn"><b>Choose, then update.</b> When tracing optimistic-greedy runs, select the arm from the <i>current</i> table, then update only that entry. With ties, apply the stated rule (e.g. alphabetical). Getting the order wrong derails the whole trace.</div>
+
+<h3>Upper-Confidence-Bound (UCB) selection</h3>
+<p>Pick the arm whose <i>plausible upper value</i> is highest: estimate plus an uncertainty bonus that grows with total time \(t\) and shrinks with that arm's count.</p>
+<div class="formula">\[ A_t = \arg\max_a \left[\, Q_t(a) + c\,\sqrt{\frac{\ln t}{N_t(a)}} \,\right] \]</div>
+<p>If \(N_t(a)=0\) the arm is selected immediately. Larger \(c\) → more exploration. After any pull, <i>every</i> arm's bonus changes because \(t\) grew (sample Q8c).</p>
+<div class="example">\(t=20\), \(c=2\): arm 1 has \(Q=1.0, N=10\); arm 2 has \(Q=0.8, N=2\). Scores: \(1.0+2\sqrt{\ln 20/10} \approx 1.0+1.095 = 2.095\) and \(0.8+2\sqrt{\ln 20/2} \approx 0.8+2.448=3.248\). UCB picks arm 2 — lower estimate, much higher uncertainty.</div>
+
+<h3>Associative search (contextual bandits)</h3>
+<p>Ordinary bandit = one situation. A <b>contextual bandit</b> shows a context \(x_t\) (e.g. new vs returning visitor) before the action; the learner maps contexts to actions, but the action still affects <i>only the immediate reward</i>, not the next context. Full RL additionally lets actions change future states. (Sample Q9: with perfect labels value 0.84 vs best fixed 0.60; a noisy classifier helps iff error \(e \lt 0.5\).)</p>
+
+<table><thead><tr><th>Method</th><th>Rule</th><th>Exploration behaviour</th></tr></thead>
+<tbody>
+<tr><td>Greedy</td><td>\(\arg\max_a Q_t(a)\)</td><td>None — can lock onto a bad arm</td></tr>
+<tr><td>ε-greedy</td><td>random with prob ε</td><td>Constant, undirected, continues forever</td></tr>
+<tr><td>Optimistic init</td><td>high \(Q_1\), then greedy</td><td>Early burst only; fails if task changes</td></tr>
+<tr><td>UCB</td><td>\(Q + c\sqrt{\ln t / N}\)</td><td>Directed at uncertain arms; bonus decays with data</td></tr>
+</tbody></table>
+
+<h2 id="mdp">3. Finite MDPs <span class="chip">TB 3.1–3.8</span></h2>
+
+<h3>Agent–environment interface</h3>
+<p>An MDP adds <b>states that change</b>: actions influence the next situation, not just the immediate reward. The trajectory is \(S_0, A_0, R_1, S_1, A_1, R_2, S_2, \dots\) — note the reward after \(A_t\) is indexed \(R_{t+1}\). A <b>finite MDP</b> has finite \(\mathcal{S}, \mathcal{A}, \mathcal{R}\), so values fit in tables.</p>
+<p>The <b>dynamics</b> fully describe the environment:</p>
+<div class="formula">\[ p(s',r \mid s,a) = \Pr\{S_t=s',\, R_t=r \mid S_{t-1}=s,\, A_{t-1}=a\}, \qquad \sum_{s'}\sum_r p(s',r\mid s,a) = 1 \]</div>
+<p>Derived quantities: \(p(s'\mid s,a) = \sum_r p(s',r\mid s,a)\) and \(r(s,a) = \sum_r r \sum_{s'} p(s',r\mid s,a)\).</p>
+<div class="key-point"><b>Markov property:</b> the next state/reward distribution depends only on the current state and action — the state must summarise all history that matters. Sample Q10 shows a failure: queue length alone gives different outcome distributions depending on hidden remaining service time, so (queue length, remaining time) is the sufficient state.</div>
+
+<h3>Goals, rewards, returns, episodes</h3>
+<p>The <b>reward hypothesis</b>: goals can be expressed as maximising expected cumulative reward. Design rewards for <i>what</i> you want achieved, not <i>how</i> — a badly designed reward gets gamed (sample Q3: paying per closure rewards repeat failures; pay once per truly-resolved case instead).</p>
+<table><thead><tr><th></th><th>Episodic task</th><th>Continuing task</th></tr></thead>
+<tbody>
+<tr><td>Ends?</td><td>Yes, at terminal time \(T\) (game over, delivery done)</td><td>No natural end (process monitoring)</td></tr>
+<tr><td>Return</td><td>\(G_t = R_{t+1}+R_{t+2}+\dots+R_T\) (γ ≤ 1 allowed)</td><td>Needs \(\gamma \lt 1\) to keep \(G_t\) finite</td></tr>
+<tr><td>Terminal value</td><td>\(v(\text{terminal}) = 0\) always</td><td>—</td></tr>
+</tbody></table>
+<p>The discounted return — "later rewards count geometrically less" — and its recursion:</p>
+<div class="formula">\[ G_t = R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \cdots = \sum_{k=0}^{\infty} \gamma^k R_{t+k+1}, \qquad G_t = R_{t+1} + \gamma G_{t+1} \]</div>
+<div class="example"><b>Computing \(G_t\).</b> Rewards 2, 3, 5 with \(\gamma = 0.9\): \(G_t = 2 + 0.9(3) + 0.81(5) = 2 + 2.7 + 4.05 = 8.75\). Backwards: \(G_2=5\), \(G_1 = 3+0.9(5)=7.5\), \(G_0 = 2+0.9(7.5)=8.75\). Same answer, and the backward way is faster in exams.</div>
+<div class="warn"><b>γ-indexing trap:</b> the first reward \(R_{t+1}\) is weighted \(\gamma^0 = 1\), not \(\gamma\). A reward arriving on the \(n\)-th transition after \(t\) has weight \(\gamma^{\,n-1}\) (sample Q11c: the 5th-transition reward has weight \(\gamma^4 = 1/16\) for \(\gamma=0.5\)). Also: a constant reward \(r\) forever is worth \(r/(1-\gamma)\) — e.g. 3 per hour at \(\gamma=0.9\) gives \(v = 3/0.1 = 30\) (Q12). Cutting off a log is <b>not</b> termination; the tail \(\gamma^n v\) must be added back.</div>
+
+<h3>Policies and value functions</h3>
+<p>A policy \(\pi(a\mid s)\) gives action probabilities. The <b>state-value</b> is the expected return from \(s\) following \(\pi\); the <b>action-value</b> fixes the first action:</p>
+<div class="formula">\[ v_\pi(s) = \mathbb{E}_\pi[G_t \mid S_t = s], \qquad q_\pi(s,a) = \mathbb{E}_\pi[G_t \mid S_t = s, A_t = a] \]</div>
+<p><b>Bellman equation for \(v_\pi\)</b> — the value of a state is the policy-weighted, dynamics-weighted average of (reward + discounted next value):</p>
+<div class="formula">\[ v_\pi(s) = \sum_a \pi(a\mid s) \sum_{s',r} p(s',r\mid s,a)\,\bigl[r + \gamma\, v_\pi(s')\bigr] \]</div>
+<p><b>Bellman equation for \(q_\pi\)</b> — after taking \(a\), the environment moves, then the policy chooses again:</p>
+<div class="formula">\[ q_\pi(s,a) = \sum_{s',r} p(s',r\mid s,a)\Bigl[r + \gamma \sum_{a'} \pi(a'\mid s')\, q_\pi(s',a')\Bigr] \]</div>
+
+<pre class="mermaid">
+flowchart TD
+  S["state s - value v of s"] --> A1["action a1 taken with policy prob"]
+  S --> A2["action a2 taken with policy prob"]
+  A1 --> N1["reward r1 then state s1 with prob p"]
+  A1 --> N2["reward r2 then state s2 with prob p"]
+  A2 --> N3["reward r3 then state s3 with prob p"]
+  N4["v of s = average over all branches of r plus gamma times v of next state"]
+</pre>
+
+<div class="example"><b>Two-level backup (sample Q13 pattern).</b> \(\gamma=0.8\). At H the only move pays 6 then terminates: \(v_\pi(H) = 6\). At S: Safe pays 4 and ends, so \(q(S,\text{Safe}) = 4\). Risk pays 2 then reaches H with prob 0.75, else −2 and ends: \(q(S,\text{Risk}) = 0.75[2+0.8(6)] + 0.25(-2) = 0.75(6.8) - 0.5 = 4.6\). With \(\pi(\text{Risk})=0.4\): \(v_\pi(S) = 0.4(4.6)+0.6(4) = 4.24\). Note the order: <b>average each action's branches first, then weight by the policy</b>.</div>
+<div class="warn"><b>V vs Q confusion.</b> \(v_\pi(s)\) already averages over the policy's action choice; \(q_\pi(s,a)\) conditions on the first action. So \(v_\pi(s) = \sum_a \pi(a\mid s)\, q_\pi(s,a)\) — never plug \(v\) where a \(q\) is asked. And terminal states contribute value 0, always.</div>
+
+<h3>Optimal value functions</h3>
+<p>\(\pi \ge \pi'\) iff \(v_\pi(s) \ge v_{\pi'}(s)\) for every state. Optimal values: \(v_*(s) = \max_\pi v_\pi(s)\), \(q_*(s,a) = \max_\pi q_\pi(s,a)\). The <b>Bellman optimality equations</b> replace the policy average by a max:</p>
+<div class="formula">\[ v_*(s) = \max_a \sum_{s',r} p(s',r\mid s,a)\bigl[r + \gamma\, v_*(s')\bigr] \]</div>
+<div class="formula">\[ q_*(s,a) = \sum_{s',r} p(s',r\mid s,a)\Bigl[r + \gamma \max_{a'} q_*(s',a')\Bigr] \]</div>
+<div class="key-point"><b>Expectation before max.</b> The agent picks an action <i>before</i> seeing the random outcome, so we max over <i>expected</i> action returns, never over lucky branches (sample Q13c). Given \(v_*\) and the model, acting optimally = one-step lookahead; given \(q_*\), just take \(\arg\max_a q_*(s,a)\) with no model at all.</div>
+<p><b>Optimality and approximation (TB 3.8):</b> solving Bellman optimality exactly needs the full dynamics, enough compute, and the Markov property. Real problems (Atari, traffic) have astronomically many states → approximate values/policies, focus accuracy on frequently-visited states. Also, coarse sensors can make the true optimum unreachable: sample Q14 shows merging two states costs 1.4 per job even with the best randomised policy, and the best <i>deterministic</i> shared action is the best memoryless choice (value of a mixture is linear in the mixing weight, so the max sits at an endpoint).</p>
+
+<h2 id="dp">4. Dynamic Programming <span class="chip">TB 4.1–4.7</span></h2>
+
+<div class="card"><p><b>Setting:</b> finite MDP with <b>known dynamics</b> \(p(s',r\mid s,a)\). DP = planning: turn Bellman equations into repeated update rules (backups). Model needed, no interaction samples needed. Everything later (MC, TD, Q-learning) is a sampled/approximate version of these backups.</p></div>
+
+<h3>Iterative policy evaluation (prediction)</h3>
+<p>Fix \(\pi\); find \(v_\pi\). Repeatedly replace each state's value by its Bellman expectation right-hand side using the current table:</p>
+<div class="formula">\[ v_{k+1}(s) = \sum_a \pi(a\mid s) \sum_{s',r} p(s',r\mid s,a)\bigl[r + \gamma\, v_k(s')\bigr] \]</div>
+<p>Stop when the largest change in a sweep \(\Delta \lt \theta\). <b>Two-array (simultaneous)</b>: all of \(v_{k+1}\) computed from \(v_k\). <b>In-place</b>: new values overwrite immediately and are used within the same sweep — usually converges faster (sample Q15b, Q18b).</p>
+<div class="example"><b>Two sweeps on a 2-state loop (sample Q15).</b> \(\gamma=0.8\); at A: Stop (prob 0.5, r=2, →T) or Move (0.5, r=0, →B); at B: Return (prob 1, r=3, →A). Equations: \(x = 1+0.4y\), \(y = 3+0.8x\). From (0,0): sweep 1 → \((1, 3)\); sweep 2 → \((1+0.4\cdot3,\; 3+0.8\cdot1) = (2.2, 3.8)\). Exact solution: \(x = 2.2+0.32x \Rightarrow x = 55/17 \approx 3.235\), \(y = 95/17 \approx 5.588\).</div>
+
+<h3>Policy improvement</h3>
+<p>Given \(v_\pi\), look one step ahead and act greedily:</p>
+<div class="formula">\[ \pi'(s) = \arg\max_a \sum_{s',r} p(s',r\mid s,a)\bigl[r + \gamma\, v_\pi(s')\bigr] \]</div>
+<p><b>Policy improvement theorem:</b> if \(q_\pi(s, \pi'(s)) \ge v_\pi(s)\) for all \(s\), then \(v_{\pi'} \ge v_\pi\) everywhere. If the greedy policy equals the old policy, the Bellman optimality equation holds and the policy is optimal.</p>
+
+<h3>Policy iteration</h3>
+<pre class="mermaid">
+flowchart LR
+  I["Initialize V and pi arbitrarily"] --> E["Policy Evaluation - sweep until V is close to v_pi"]
+  E --> P["Policy Improvement - make pi greedy wrt V"]
+  P --> C{"Did any action change?"}
+  C -->|"yes"| E
+  C -->|"no"| D["Stop - pi is optimal"]
+</pre>
+<div class="example"><b>Race-car policy iteration (lecture slides).</b> States {Cool, Warm, Overheated(terminal)}; Cool-Slow: stay Cool, r=+1; Cool-Fast: 0.5 Cool / 0.5 Warm, r=+2; Warm-Slow: 0.5 Cool / 0.5 Warm, r=+1; Warm-Fast: → Overheated, r=−10. \(\gamma = 0.9\). Start \(\pi_0 = (\text{Slow}, \text{Slow})\). Evaluation gives \(V(\text{Cool}) = V(\text{Warm}) = 10\) (since \(v = 1+0.9v\)). Improvement: \(q(\text{Cool,Fast}) = 0.5[2+9]+0.5[2+9] = 11 \gt 10\), \(q(\text{Warm,Fast}) = -10 \lt 10\). So \(\pi_1 = (\text{Fast}, \text{Slow}\)) — and after one more cycle values converge near \(V(\text{Cool})\approx 15.5\), \(V(\text{Warm}) \approx 14.5\), policy stable → optimal.</div>
+<div class="warn"><b>One improvement can be insufficient</b> (sample Q16): improving A can raise A's value so much that, after re-evaluation, an action at B that previously looked bad becomes best. Always re-evaluate and re-improve until no action changes, then <i>prove</i> stability by checking every alternative action against the final values.</div>
+
+<h3>Value iteration</h3>
+<p>Truncate evaluation to a single sweep and fold improvement into the backup via max:</p>
+<div class="formula">\[ v_{k+1}(s) = \max_a \sum_{s',r} p(s',r\mid s,a)\bigl[r + \gamma\, v_k(s')\bigr] \]</div>
+<pre class="mermaid">
+flowchart TD
+  I["Initialize V to zeros"] --> B["Sweep all states - Bellman optimality backup with max over actions"]
+  B --> C{"Largest change less than theta?"}
+  C -->|"no"| B
+  C -->|"yes"| X["Extract policy - one-step greedy lookahead on final V"]
+</pre>
+<div class="example"><b>Race-car value iteration, three sweeps</b> (\(\gamma=0.9\), simultaneous, start 0): <br>Sweep 1: \(V_1(\text{Cool}) = \max\{1, 2\} = 2\); \(V_1(\text{Warm}) = \max\{1, -10\} = 1\).<br>Sweep 2: Cool: \(\max\{1+0.9(2),\; 0.5[2+0.9(2)]+0.5[2+0.9(1)]\} = \max\{2.8, 3.35\} = 3.35\); Warm: \(\max\{0.5[1+1.8]+0.5[1+0.9],\, -10\} = 2.35\).<br>Sweep 3: Cool: \(\max\{4.015, 4.565\} = 4.565\); Warm: \(\max\{3.565, -10\} = 3.565\). Greedy actions: Fast in Cool, Slow in Warm — the policy often stabilises long before values converge.</div>
+<div class="warn"><b>Stochastic backup trap</b> (sample Q17): average over an action's outcomes <i>inside</i> the max — e.g. Cross = \(0.8[0+\gamma V(B)] + 0.2[0+\gamma V(A)]\) — never max over individual branches. And agreeing greedy actions on consecutive sweeps does <b>not</b> prove the values are exact; solve the fixed-point equations to check.</div>
+
+<h3>Asynchronous DP and GPI</h3>
+<p><b>Asynchronous DP</b> updates states in any order, always using the latest available values — no rigid full sweeps. It converges (discounted finite MDP) provided every state continues to be updated — states ignored forever keep their error (sample Q18c: never updating C leaves the whole corridor at 0, max error 10). A good order (backwards from the reward) propagates information in fewer backups: 3 instead of 9 in Q18.</p>
+<p><b>Generalized Policy Iteration (GPI)</b>: almost all RL = two interacting processes — evaluation pulls \(V\) toward \(v_\pi\), improvement makes \(\pi\) greedy w.r.t. \(V\). Policy iteration = coarse-grained GPI; value iteration = one-sweep GPI; MC/TD control = sample-based GPI.</p>
+<pre class="mermaid">
+flowchart LR
+  E["Evaluation - V moves toward v_pi"] -->|"values consistent with policy"| I["Improvement - pi made greedy wrt V"]
+  I -->|"greedy policy changes the target"| E
+  E --> O["Joint convergence to v_star and pi_star"]
+  I --> O
+</pre>
+<p><b>Efficiency (TB 4.7):</b> one expected backup costs (successors per state-action) work units. Per sweep: evaluation ≈ \(|S| \times 1 \times n_{succ}\); improvement / value-iteration ≈ \(|S| \times |A| \times n_{succ}\). DP is polynomial in \(|S|, |A|\) — exponentially better than enumerating all \(|A|^{|S|}\) policies — but the "curse of dimensionality" (huge \(|S|\)) is a property of the problem. Sparse storage matters: scanning all 100 states as successors instead of the 3 nonzero ones multiplies cost ×33 (sample Q19).</p>
+
+<h2 id="mc">5. Monte Carlo Methods <span class="chip">TB Ch 5</span></h2>
+
+<div class="card"><p><b>Setting flips:</b> no model now — learn \(v_\pi\) / \(q_\pi\) from <b>complete sampled episodes</b> by averaging observed returns. Model-free, episodic tasks only (must reach termination to know \(G\)), no bootstrapping (unlike DP, estimates are not built from other estimates).</p></div>
+
+<table><thead><tr><th></th><th>DP</th><th>Monte Carlo</th></tr></thead>
+<tbody>
+<tr><td>Needs model \(p(s',r\mid s,a)\)?</td><td>Yes</td><td>No — only episodes</td></tr>
+<tr><td>Backup</td><td>Expected, one-step, all successors</td><td>Sampled, full episode return</td></tr>
+<tr><td>Bootstraps?</td><td>Yes</td><td>No</td></tr>
+<tr><td>Updates during episode?</td><td>n/a (sweeps)</td><td>No — only after termination</td></tr>
+<tr><td>Cost per state independent of \(|S|\)?</td><td>No</td><td>Yes — can evaluate just the states you care about</td></tr>
+</tbody></table>
+
+<h3>MC prediction: first-visit vs every-visit</h3>
+<p>Estimate \(v_\pi(s)\) as the average of returns observed after visits to \(s\):</p>
+<div class="formula">\[ V(s) = \frac{1}{|\mathcal{T}(s)|}\sum_{t \in \mathcal{T}(s)} G_t \quad\text{where } \mathcal{T}(s) = \begin{cases}\text{first visits of } s \text{ per episode} & \text{(first-visit MC)}\\ \text{every occurrence of } s & \text{(every-visit MC)}\end{cases} \]</div>
+<p>Implementation: scan the episode <b>backward</b> with \(G \leftarrow \gamma G + R_{t+1}\); for first-visit, record \(G\) only if \(S_t\) does not appear earlier (at times \(0..t-1\)) in the episode. Both converge to \(v_\pi\); first-visit returns are independent across episodes (cleaner theory), every-visit uses more (correlated) samples.</p>
+<div class="example"><b>Race-car episode, first vs every visit</b> (lecture slides, \(\gamma = 0.6\)). Episode: C,F,2, W,S,1, C,F,2, W,F,−10, O. Backwards: \(G_3 = -10\); \(G_2 = 2+0.6(-10) = -4\); \(G_1 = 1+0.6(-4) = -1.4\); \(G_0 = 2+0.6(-1.4) = 1.16\). Pair (C,F) occurs at \(t=0\) and \(t=2\): <b>first-visit</b> \(Q(C,F) = G_0 = 1.16\) (only the first); <b>every-visit</b> \(Q(C,F) = (1.16 + (-4))/2 = -1.42\). Also \(Q(W,S) = -1.4\), \(Q(W,F) = -10\).</div>
+<div class="warn"><b>First-visit = first in time.</b> A naive backward scan keeps the <i>last</i> visit (sample Q20c). And "first visit" for control means first visit of the <b>(state, action) pair</b>, not of the state — dropping later pairs that share the state is a bug worth marks (sample Q21c).</div>
+
+<h3>MC estimation of action values &amp; exploration</h3>
+<p>Without a model, \(V\) alone cannot rank actions (no one-step lookahead possible) — so estimate \(q_\pi(s,a)\) by averaging returns after visits to \((s,a)\). Problem: a deterministic policy never tries most pairs → <b>maintaining exploration</b>. Fixes: <b>exploring starts</b> (every pair can start an episode — theoretically clean, practically unrealistic) or <b>ε-soft policies</b> (every action keeps probability ≥ \(\varepsilon/|A(s)|\)).</p>
+
+<h3>On-policy first-visit MC control (ε-soft)</h3>
+<p>Same policy generates episodes and gets improved — GPI with sampled evaluation. After updating \(Q\) for the visited pairs, re-point the policy at the new greedy action but keep it ε-soft:</p>
+<div class="formula">\[ \pi(a\mid s) \leftarrow \begin{cases} 1-\varepsilon+\dfrac{\varepsilon}{|A(s)|} & a = \arg\max_a Q(s,a) \\ \dfrac{\varepsilon}{|A(s)|} & \text{otherwise} \end{cases} \]</div>
+<pre class="mermaid">
+flowchart LR
+  G["Generate episode using current epsilon-soft policy"] --> R["Scan backward computing G = gamma G + reward"]
+  R --> F["At each FIRST visit of a pair append G and set Q to the average"]
+  F --> U["Point exploit mass at new argmax Q - keep epsilon soft"]
+  U --> G
+</pre>
+<div class="example"><b>One control update (sample Q22 pattern).</b> At S, counts (2,1,2), means \(Q = (4,3,1)\), ε=0.3, k=3, γ=1. Episode gives (S,b) a first-visit return \(G_0 = 2+3+4 = 9\). Update b with its new count 2: \(Q_b = 3 + (9-3)/2 = 6\). Greedy action flips a→b, so \(\pi\) goes from \((0.8, 0.1, 0.1)\) to \((0.1, 0.8, 0.1)\) — each action keeps \(\varepsilon/3 = 0.1\), the winner gets +0.7.</div>
+
+<h3>Off-policy prediction: importance sampling</h3>
+<p><b>Target policy</b> \(\pi\) = the one we evaluate/improve; <b>behaviour policy</b> \(b\) = the one that generated the episodes. Needed: <b>coverage</b> — \(\pi(a\mid s) \gt 0 \Rightarrow b(a\mid s) \gt 0\). Correct each return by how much likelier its action sequence is under \(\pi\) than under \(b\) (the environment dynamics cancel in the ratio, so this stays model-free):</p>
+<div class="formula">\[ \rho_{t:T-1} = \prod_{k=t}^{T-1} \frac{\pi(A_k \mid S_k)}{b(A_k \mid S_k)} \]</div>
+<p><b>Ordinary</b> (divide by the count) vs <b>weighted</b> (divide by total weight) importance sampling:</p>
+<div class="formula">\[ V_{\text{OIS}}(s) = \frac{\sum_{t\in\mathcal{T}(s)} \rho_{t:T-1}\, G_t}{|\mathcal{T}(s)|} \qquad\qquad V_{\text{WIS}}(s) = \frac{\sum_{t\in\mathcal{T}(s)} \rho_{t:T-1}\, G_t}{\sum_{t\in\mathcal{T}(s)} \rho_{t:T-1}} \]</div>
+<div class="example"><b>OIS vs WIS.</b> Returns (5, 2, 4) with ratios (3, 0.5, 1.5). Weighted returns: 15, 1, 6 → sum 22. OIS \(= 22/3 \approx 7.33\) — outside the observed range [2,5]! WIS \(= 22/(3+0.5+1.5) = 22/5 = 4.4\) — always inside the range when weights are non-negative. That boundedness is why WIS has far lower variance.</div>
+<table><thead><tr><th></th><th>Ordinary IS</th><th>Weighted IS</th></tr></thead>
+<tbody>
+<tr><td>Bias</td><td>First-visit form unbiased</td><td>Biased for finite n (bias → 0)</td></tr>
+<tr><td>Variance</td><td>Can be huge, even <b>infinite</b></td><td>Bounded by return range; much lower</td></tr>
+<tr><td>Zero-weight data</td><td>Counts in denominator (pulls toward 0)</td><td>Denominator 0 → no estimate yet</td></tr>
+<tr><td>Practice</td><td>Rarely preferred</td><td>Standard choice</td></tr>
+</tbody></table>
+<div class="warn"><b>Denominator trap:</b> OIS divides by the <i>number of episodes/visits</i> (here 3) even when some ρ are 0; WIS divides by \(\sum\rho\). Mixing them up flips the answer (sample Q23: 7 vs 6.46). Also, variance explodes with horizon: a deterministic target observed under a coin-flip behaviour has \(\rho = 2^H\) on matching episodes, giving \(\mathrm{Var}(\rho G) = 36(2^H - 1)\) for constant \(G = 6\) (sample Q24).</div>
+
+<h3>Incremental WIS and off-policy MC control</h3>
+<p>Keep a cumulative weight \(C(s,a)\) per pair; each new return \(G\) with weight \(W\) updates:</p>
+<div class="formula">\[ C \leftarrow C + W, \qquad Q \leftarrow Q + \frac{W}{C}\,\bigl(G - Q\bigr) \]</div>
+<p><b>Off-policy MC control</b> (greedy target, soft behaviour): process each episode backward with \(G \leftarrow \gamma G + R_{t+1}\), \(W=1\) initially. At each step: update \(C\) and \(Q(S_t,A_t)\); re-greedify \(\pi(S_t) \leftarrow \arg\max_a Q(S_t,a)\); <b>if \(A_t \ne \pi(S_t)\), break</b> (the target gives this action probability 0, so every earlier ratio in the episode contains a 0 factor — earlier updates would all be zero); else \(W \leftarrow W \cdot \frac{1}{b(A_t\mid S_t)}\).</p>
+<div class="key-point">Why the ratio for \(q(s,a)\) starts <i>after</i> \(t\): the action \(A_t\) is conditioned on (we chose to evaluate it), so only the subsequent decisions need re-weighting. That is why \(Q(S_t,A_t)\) is updated <i>before</i> the greedy check, and why a non-greedy tail action can still update its own pair (sample Q25b).</div>
+<div class="example"><b>Incremental WIS.</b> (W, G) arriving as (2,5), (1,2), (3,4): C=2, V=0+\(\tfrac{2}{2}\)(5−0)=5; C=3, V=5+\(\tfrac13\)(2−5)=4; C=6, V=4+\(\tfrac36\)(4−4)=4. Batch check: (10+2+12)/6 = 4. ✔</div>
+
+<h2 id="formulas">📋 Formula Sheet — Last-Minute Revision</h2>
+<table><thead><tr><th>Formula</th><th>Statement</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td>True action value</td><td>\( q_*(a) = \mathbb{E}[R_t \mid A_t = a] \)</td><td>Defining what a bandit arm is worth</td></tr>
+<tr><td>Sample-average (incremental)</td><td>\( Q_{n+1} = Q_n + \frac{1}{n}(R_n - Q_n) \)</td><td>Stationary bandits; \(n\) = that arm's own count</td></tr>
+<tr><td>Constant step-size</td><td>\( Q_{n+1} = Q_n + \alpha(R_n - Q_n) \); error ×\((1-\alpha)\) per step</td><td>Non-stationary tracking; recency-weighted</td></tr>
+<tr><td>ε-greedy probabilities</td><td>\( P(\text{greedy}) = 1-\varepsilon+\frac{\varepsilon}{k},\; P(\text{other}) = \frac{\varepsilon}{k} \)</td><td>Action-selection probability questions; split exploit mass on ties</td></tr>
+<tr><td>UCB</td><td>\( A_t = \arg\max_a \bigl[Q_t(a) + c\sqrt{\ln t / N_t(a)}\bigr] \)</td><td>Directed exploration; recompute all bonuses when \(t\) changes</td></tr>
+<tr><td>Return (discounted)</td><td>\( G_t = \sum_{k=0}^{\infty}\gamma^k R_{t+k+1} \); recursion \( G_t = R_{t+1}+\gamma G_{t+1} \)</td><td>Any return computation — work backward from \(G_T = 0\)</td></tr>
+<tr><td>Constant-reward value</td><td>\( v = r/(1-\gamma) \) (from \(v = r + \gamma v\))</td><td>Continuing task with same reward each step</td></tr>
+<tr><td>MDP dynamics</td><td>\( p(s',r\mid s,a) \); \( r(s,a) = \sum_r r\sum_{s'} p(s',r\mid s,a) \)</td><td>Extracting transition probs / expected rewards</td></tr>
+<tr><td>Bellman for \(v_\pi\)</td><td>\( v_\pi(s) = \sum_a \pi(a\mid s)\sum_{s',r} p(s',r\mid s,a)[r+\gamma v_\pi(s')] \)</td><td>Policy evaluation; writing value equations to solve exactly</td></tr>
+<tr><td>Bellman for \(q_\pi\)</td><td>\( q_\pi(s,a) = \sum_{s',r} p(s',r\mid s,a)[r+\gamma\sum_{a'}\pi(a'\mid s')q_\pi(s',a')] \)</td><td>Action-value with a stochastic policy afterwards</td></tr>
+<tr><td>Bellman optimality \(v_*\)</td><td>\( v_*(s) = \max_a \sum_{s',r} p(s',r\mid s,a)[r+\gamma v_*(s')] \)</td><td>Optimal values; value-iteration fixed point</td></tr>
+<tr><td>Bellman optimality \(q_*\)</td><td>\( q_*(s,a) = \sum_{s',r} p(s',r\mid s,a)[r+\gamma\max_{a'} q_*(s',a')] \)</td><td>Optimal action values; greedy = \(\arg\max_a q_*\)</td></tr>
+<tr><td>Iterative policy evaluation</td><td>\( v_{k+1}(s) = \sum_a \pi(a\mid s)\sum_{s',r} p[\,r+\gamma v_k(s')] \)</td><td>Hand-computing sweeps for a fixed policy</td></tr>
+<tr><td>Policy improvement</td><td>\( \pi'(s) = \arg\max_a \sum_{s',r} p[\,r+\gamma v_\pi(s')] \)</td><td>Greedy step in policy iteration</td></tr>
+<tr><td>Value iteration</td><td>\( v_{k+1}(s) = \max_a \sum_{s',r} p[\,r+\gamma v_k(s')] \)</td><td>Sweeps with max; average stochastic outcomes before the max</td></tr>
+<tr><td>First-visit MC</td><td>\( V(s) = \text{mean of first-visit returns}; \; G \leftarrow \gamma G + R_{t+1} \) backward</td><td>MC prediction; only first chronological visit per episode</td></tr>
+<tr><td>ε-soft improvement</td><td>\( \pi(a\mid s) = 1-\varepsilon+\varepsilon/|A|\) (greedy), \( \varepsilon/|A| \) (others)</td><td>On-policy MC control policy update</td></tr>
+<tr><td>IS ratio</td><td>\( \rho_{t:T-1} = \prod_{k=t}^{T-1}\pi(A_k\mid S_k)/b(A_k\mid S_k) \)</td><td>Off-policy correction; dynamics cancel</td></tr>
+<tr><td>Ordinary IS</td><td>\( V = \sum \rho G \,/\, n \)</td><td>Unbiased estimate; divide by COUNT</td></tr>
+<tr><td>Weighted IS</td><td>\( V = \sum \rho G \,/\, \sum \rho \)</td><td>Low-variance estimate; divide by TOTAL WEIGHT</td></tr>
+<tr><td>Incremental WIS</td><td>\( C \leftarrow C+W; \; Q \leftarrow Q + \frac{W}{C}(G-Q) \)</td><td>Off-policy MC control updates; \(W \leftarrow W/b(A_t\mid S_t)\) for greedy target</td></tr>
+</tbody></table>
+</section>
+
+<section id="paper">
+<h2>📝 Solved Sample Paper (Official EC2 Samples)</h2>
+<p>All 25 official sample questions, solved step by step. Topics group as: Q1–3 Intro to RL, Q4–9 Bandits, Q10–14 Finite MDPs, Q15–19 DP, Q20–25 Monte Carlo. Attempt each before opening the solution.</p>
+
+<details class="qa"><summary>Q1. Tutor picks Review or Challenge (correct answer = 2 pts, later pass = 10 pts; Review: 0.90 / 0.55, Challenge: 0.50 / 0.75, no discounting). (a) Agent/actions/reward; supervised difference. (b) Best immediate vs best total action. (c) Smallest pass bonus B for Challenge ≥ Review. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> The <b>tutor is the agent</b>; actions = {Review, Challenge}; the reward signal = 2 points on a correct answer plus 10 on the later pass (0 otherwise). It learns a selection rule from evaluative feedback. A supervised pass-predictor learns from labelled outcomes (instructive feedback) — a pass label cannot say which <i>untried</i> exercise would have worked better, so it does not solve the decision problem.</p>
+<p><b>(b)</b> Success-or-zero outcome worth \(r\) with probability \(p\) has mean \(pr\).</p>
+<ol class="steps">
+<li>Immediate: \(E[R_1\mid \text{Review}] = 0.90(2) = 1.8\); \(E[R_1\mid \text{Challenge}] = 0.50(2) = 1.0\). <b>Review</b> wins immediately.</li>
+<li>Total: \(E[G\mid \text{Review}] = 1.8 + 0.55(10) = 1.8+5.5 = 7.3\).</li>
+<li>\(E[G\mid \text{Challenge}] = 1.0 + 0.75(10) = 1.0+7.5 = 8.5\). <b>Challenge</b> wins overall by \(8.5-7.3 = 1.2\) points. (Linearity of expectation — independence of the two outcomes is not required.)</li>
+</ol>
+<p><b>(c)</b> Replace 10 by \(B\):</p>
+<ol class="steps">
+<li>Require \(1.0 + 0.75B \ge 1.8 + 0.55B\).</li>
+<li>\(0.20B \ge 0.8 \Rightarrow B \ge 4\). At \(B=4\) both give \(4\) points; above 4 Challenge is strictly better.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q2. Dispatch: Direct (on-time 0.60) vs Bypass (on-time 0.90, extra cost 1/trip); on-time +6, late −4; policy = 70% Direct. (a) Policy vs model vs reward. (b) Action values and v of the policy. (c) Gain over 50 trips from always-Bypass; tie cost. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> <b>Policy</b> = the route probabilities (0.70, 0.30) — the agent's choice rule. <b>Model</b> = the on-time probabilities given the route (0.60, 0.90) — environment dynamics. <b>Reward</b> = delivery score (+6/−4) minus the 1-point bypass cost. Do not confuse the 70% <i>choice</i> probability with the 60% <i>outcome</i> probability.</p>
+<p><b>(b)</b> Bypass nets 5 on time, −5 late (cost applies to every bypass trip).</p>
+<ol class="steps">
+<li>\(q(D) = 0.6(6) + 0.4(-4) = 3.6 - 1.6 = 2\).</li>
+<li>\(q(B) = 0.9(5) + 0.1(-5) = 4.5 - 0.5 = 4\).</li>
+<li>\(v_\pi(S) = 0.7(2) + 0.3(4) = 1.4 + 1.2 = 2.6\). Episodes end after one delivery, so no continuation value.</li>
+</ol>
+<p><b>(c)</b></p>
+<ol class="steps">
+<li>Per-trip gain of always-Bypass over the current policy: \(4 - 2.6 = 1.4\); over 50 trips: \(50(1.4) = \mathbf{70}\) points.</li>
+<li>With general cost \(c\): \(q(B) = 0.9(6) + 0.1(-4) - c = 5.4 - 0.4 - c = 5 - c\).</li>
+<li>Tie with \(q(D)=2\): \(5-c = 2 \Rightarrow c = \mathbf{3}\) points per trip.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q3. Bot closes 100 cases. Quick: 60 once / 30 twice / 10 thrice; Investigate: 90 / 10 / 0, costing 0.2 per case. (a) Net scores if every closure pays 1 — does ranking match first-time resolution? (b) Pay only first-time resolution. (c) Charge p per reopening — when does Investigate strictly win? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Each case earns one point <i>per closure</i> — a reward-design flaw that rewards reopenings.</p>
+<ol class="steps">
+<li>\(C_Q = 60(1) + 30(2) + 10(3) = 60+60+30 = 150\); Net\(_Q = 150\) (no cost).</li>
+<li>\(C_I = 90(1) + 10(2) + 0 = 110\); Net\(_I = 110 - 100(0.2) = 110 - 20 = 90\).</li>
+<li>Quick "wins" by 60 although its first-time resolution is 60% vs Investigate's 90% — ranking contradicts the real goal.</li>
+</ol>
+<p><b>(b)</b> Award 1 point at day 7 only if the case was resolved on its first closure and never reopened; keep the investigation cost:</p>
+<ol class="steps">
+<li>Net\(_Q = 60\); Net\(_I = 90 - 20 = 70\).</li>
+<li>Investigate now wins by 10 — the reward now encodes the true goal.</li>
+</ol>
+<p><b>(c)</b> Every closure beyond the first follows one reopening: Quick has \(150-100 = 50\) reopenings, Investigate \(110-100 = 10\).</p>
+<ol class="steps">
+<li>Require \(90 - 10p \gt 150 - 50p\).</li>
+<li>\(40p \gt 60 \Rightarrow p \gt 1.5\). At \(p = 1.5\) both score 75 (tie), so a <i>strict</i> win needs \(p \gt 1.5\).</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q4. Ten-armed testbed: arms A, B have means 1.2, 1.1; other eight mean 0. Over 100 pulls, X picks (A,B,rest) = (60,10,30); Y = (40,55,5). (a) The testbed's two random draws; why can B's first reward beat A's? (b) %-optimal and expected reward per pull. (c) Expected cumulative loss vs always-A; why do the two measures disagree? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Draw 1 (once per task): true means \(q_*(a) \sim \mathcal{N}(0,1)\), then fixed. Draw 2 (every pull): reward \(R = q_*(a) + Z\), \(Z \sim \mathcal{N}(0,1)\). B's first reward beats A's when \(1.1 + Z_B \gt 1.2 + Z_A\), i.e. \(Z_B - Z_A \gt 0.1\) — noise differences of that size happen with substantial probability.</p>
+<p><b>(b)</b> A is optimal (1.2 is the largest mean).</p>
+<ol class="steps">
+<li>%-optimal: X \(= 60/100 = 60\%\); Y \(= 40/100 = 40\%\).</li>
+<li>\(E[T_X] = 60(1.2) + 10(1.1) + 30(0) = 72 + 11 = 83 \Rightarrow 0.83\)/pull.</li>
+<li>\(E[T_Y] = 40(1.2) + 55(1.1) + 5(0) = 48 + 60.5 = 108.5 \Rightarrow 1.085\)/pull.</li>
+</ol>
+<p><b>(c)</b> Always-A earns \(100(1.2) = 120\).</p>
+<ol class="steps">
+<li>\(L_X = 120 - 83 = 37\); \(L_Y = 120 - 108.5 = 11.5\).</li>
+<li>A pull of B loses only \(1.2-1.1 = 0.1\) in expectation; a pull of any zero-mean arm loses 1.2. Y picks the optimal arm less often (worse on %-optimal) but its mistakes are almost free, so it wins on reward. The two standard testbed measures need not agree.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q5. Three servers, sample averages from zero: (A,6), (B,4), (A,2), (C,3), (A,7); then ε = 0.15. (a) Trace all updates; greedy server. (b) Next-action probabilities; P(exploration | A chosen). (c) Sixth pick A gets reward 1 — update and recompute probabilities. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Use \(Q \leftarrow Q + (R-Q)/n\) with \(n\) = that server's own count:</p>
+<ol class="steps">
+<li>t1, A: \(0 + (6-0)/1 = 6\) → (6, 0, 0)</li>
+<li>t2, B: \(0 + (4-0)/1 = 4\) → (6, 4, 0)</li>
+<li>t3, A (2nd obs): \(6 + (2-6)/2 = 4\) → (4, 4, 0)</li>
+<li>t4, C: \(0 + (3-0)/1 = 3\) → (4, 4, 3)</li>
+<li>t5, A (3rd obs): \(4 + (7-4)/3 = 5\) → \((Q_A,Q_B,Q_C) = (5, 4, 3)\). <b>A is the unique greedy server.</b></li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>Exploration gives each server \(0.15/3 = 0.05\); exploitation gives A the remaining \(0.85\).</li>
+<li>\(P(A) = 0.85 + 0.05 = 0.90\), \(P(B) = P(C) = 0.05\).</li>
+<li>Bayes with exploration event E: \(P(E \mid A) = \dfrac{P(E)P(A\mid E)}{P(A)} = \dfrac{0.15 \cdot (1/3)}{0.90} = \dfrac{0.05}{0.90} = \dfrac{1}{18} \approx 5.56\%\).</li>
+</ol>
+<p><b>(c)</b> A's 4th observation: \(Q_A = 5 + (1-5)/4 = 5 - 1 = 4\). Now A and B tie at 4, so each gets half the exploit mass:</p>
+<ol class="steps">
+<li>\(P(A) = P(B) = 0.05 + 0.85/2 = 0.05 + 0.425 = 0.475\); \(P(C) = 0.05\).</li>
+<li>Check: \(2(0.475) + 0.05 = 1\). ✔</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q6. Route earned 8 on four uses, then permanently earns exactly 2. Both estimates equal 8 at the change; α = 0.5. (a) First three new estimates for sample mean and constant step. (b) Closed forms after k observations. (c) First k within 0.5 of 2; noisy-reward trade-off. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Old reward sum \(= 4(8) = 32\). Constant step: \(Q' = Q + 0.5(2-Q) = 0.5Q + 1\).</p>
+<ol class="steps">
+<li>k=1: mean \((32+2)/5 = 6.8\); constant \(0.5(8)+1 = 5\).</li>
+<li>k=2: mean \((32+4)/6 = 6\); constant \(0.5(5)+1 = 3.5\).</li>
+<li>k=3: mean \((32+6)/7 \approx 5.429\); constant \(0.5(3.5)+1 = 2.75\).</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>Sample mean over \(4+k\) samples: \(\bar{Q}_k = \dfrac{32+2k}{4+k} = \dfrac{2(4+k)+24}{4+k} = 2 + \dfrac{24}{4+k}\).</li>
+<li>Constant step: error halves each step, \(Q' - 2 = 0.5(Q-2)\), start error \(8-2=6\): \(Q_k = 2 + 6(1/2)^k\).</li>
+</ol>
+<p><b>(c)</b></p>
+<ol class="steps">
+<li>Mean: \(\dfrac{24}{4+k} \le 0.5 \Rightarrow 4+k \ge 48 \Rightarrow k \ge \mathbf{44}\).</li>
+<li>Constant: \(6/2^k \le 0.5 \Rightarrow 2^k \ge 12\); \(2^3 = 8 \lt 12 \le 16 = 2^4 \Rightarrow k = \mathbf{4}\).</li>
+<li>Trade-off: constant α adapts in 4 vs 44 observations, but it permanently gives the latest (noisy) reward weight 0.5, so its estimate keeps fluctuating; the sample mean smooths noise but cannot track change.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q7. Deterministic arms A, B, C pay 4, 6, 2. Greedy agent, optimistic start Q = 10 everywhere, α = 0.5, alphabetical ties; compare with a zero-start greedy agent. (a) First six selections. (b) Six-pull totals and losses vs always-B. (c) Will C ever be selected again? What if C later improves? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Choose the max first, then update only that arm: \(Q \leftarrow (Q+R)/2\).</p>
+<ol class="steps">
+<li>t1: all 10, tie → A: \((10+4)/2 = 7\) → (7, 10, 10)</li>
+<li>t2: tie B,C → B: \((10+6)/2 = 8\) → (7, 8, 10)</li>
+<li>t3: C max → C: \((10+2)/2 = 6\) → (7, 8, 6)</li>
+<li>t4: B max → B: \((8+6)/2 = 7\) → (7, 7, 6)</li>
+<li>t5: tie A,B → A: \((7+4)/2 = 5.5\) → (5.5, 7, 6)</li>
+<li>t6: B max → B: \((7+6)/2 = 6.5\) → (5.5, 6.5, 6)</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>Optimistic rewards: \(4+6+2+6+4+6 = 28\).</li>
+<li>Zero-start: all 0, tie → A, reward 4 → \(Q_A = 2 \gt 0\); A stays greedy forever (averaging with 4 keeps \(Q_A\) positive, B and C stay 0). Total \(6(4) = 24\).</li>
+<li>Best possible \(= 6(6) = 36\). Losses: optimistic \(36-28 = \mathbf{8}\); zero-start \(36-24 = \mathbf{12}\). Optimism explored and found B; the zero-start agent never did.</li>
+</ol>
+<p><b>(c)</b> After t6: \(Q_B = 6.5\), i.e. \(Q_B - 6 = 0.5\). Each further B pull halves the excess: after \(k\) more pulls \(Q_B = 6 + 0.5(1/2)^k \gt 6 = Q_C \gt 5.5 = Q_A\). So in exact arithmetic B is strictly greedy at every finite round — <b>C is never selected again</b>. If C's true reward later rises to 9, its stored estimate stays 6 until it is sampled, which never happens: optimistic initialisation gives only an <i>initial</i> burst of exploration and cannot detect later change.</p>
+</div></details>
+
+<details class="qa"><summary>Q8. UCB after 20 requests: counts (12, 6, 2), estimates (4.8, 4.6, 4.2); U = Q + c√(ln t / N), t = 21. (a) Greedy and UCB choices at c = 1. (b) Smallest c ≥ 0 for which C ties/leads. (c) Selected server earns 3; update and choose at t = 22. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> \(\ln 21 \approx 3.0445\). Bonuses \(d_a = \sqrt{\ln 21 / N(a)}\):</p>
+<ol class="steps">
+<li>\(d_A = \sqrt{3.0445/12} \approx 0.5037 \Rightarrow U_A \approx 5.3037\).</li>
+<li>\(d_B = \sqrt{3.0445/6} \approx 0.7123 \Rightarrow U_B \approx 5.3123\).</li>
+<li>\(d_C = \sqrt{3.0445/2} \approx 1.2338 \Rightarrow U_C \approx 5.4338\).</li>
+<li><b>Greedy</b> picks A (largest Q = 4.8); <b>UCB</b> picks C — its tiny count gives the biggest bonus.</li>
+</ol>
+<p><b>(b)</b> C must match both rivals: \(4.2 + c\,d_C \ge 4.8 + c\,d_A\) and \(4.2 + c\,d_C \ge 4.6 + c\,d_B\).</p>
+<ol class="steps">
+<li>vs A: \(c \ge \dfrac{0.6}{d_C - d_A} = \dfrac{0.6}{0.7301} \approx 0.8218\).</li>
+<li>vs B: \(c \ge \dfrac{0.4}{d_C - d_B} = \dfrac{0.4}{0.5215} \approx 0.7671\).</li>
+<li>Take the larger: \(c \approx \mathbf{0.8218}\) (there C ties A and strictly beats B).</li>
+</ol>
+<p><b>(c)</b> C was chosen (from a), reward 3 is its 3rd sample:</p>
+<ol class="steps">
+<li>\(N_C = 3\), \(Q_C = 4.2 + (3-4.2)/3 = 4.2 - 0.4 = 3.8\).</li>
+<li>\(\ln 22 \approx 3.0910\): \(U_A = 4.8+\sqrt{3.0910/12} \approx 5.308\); \(U_B = 4.6+\sqrt{3.0910/6} \approx 5.318\); \(U_C = 3.8+\sqrt{3.0910/3} \approx 4.815\).</li>
+<li><b>B wins.</b> Note every arm's bonus changed — \(t\) moved from 21 to 22 even for unselected arms.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q9. Portal shows Video or Text; success pays 1. New visitors 60%. Success probs: New (0.8 video / 0.4 text), Returning (0.3 / 0.9). (a) Best fixed policy vs perfect-label policy. (b) Classifier flips labels with prob e = 0.2 — expected successes per 100. (c) For which e does the rule beat the best fixed action? What learning problem is this? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b></p>
+<ol class="steps">
+<li>\(V_{\text{video}} = 0.6(0.8) + 0.4(0.3) = 0.48 + 0.12 = 0.60\); \(V_{\text{text}} = 0.6(0.4) + 0.4(0.9) = 0.24 + 0.36 = 0.60\). Either fixed action: <b>60 per 100</b>.</li>
+<li>Perfect labels → Video for New, Text for Returning: \(0.6(0.8) + 0.4(0.9) = 0.48+0.36 = 0.84\) → <b>84 per 100</b>.</li>
+</ol>
+<p><b>(b)</b> In each group the correct action is used with probability \(1-e = 0.8\):</p>
+<ol class="steps">
+<li>\(P(\text{succ}\mid\text{new}) = 0.8(0.8) + 0.2(0.4) = 0.64+0.08 = 0.72\).</li>
+<li>\(P(\text{succ}\mid\text{ret}) = 0.8(0.9) + 0.2(0.3) = 0.72+0.06 = 0.78\).</li>
+<li>Per 100: \(60(0.72) + 40(0.78) = 43.2 + 31.2 = \mathbf{74.4}\).</li>
+</ol>
+<p><b>(c)</b> Value with always-wrong labels: \(0.6(0.4)+0.4(0.3) = 0.36\). The rule's value is the mixture \(0.84(1-e) + 0.36e\):</p>
+<ol class="steps">
+<li>\(0.84 - 0.48e \gt 0.60 \Rightarrow 0.48e \lt 0.24 \Rightarrow e \lt \mathbf{0.5}\).</li>
+<li>This is a <b>contextual bandit</b> (associative search): a context is observed before acting, reward is immediate, and today's action does not influence future visits.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q10. Printer, W = 2 jobs waiting; controller rejects the request. Current job has 1 min left (h₁) or 5 min left (h₂); R = −W′. (a) P(W′=1) and reward per history — is queue length Markov? (b) Pooled probabilities and mean reward for a 70/30 mix. (c) Error if mix becomes 20/80; a sufficient state. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b></p>
+<ol class="steps">
+<li>Under \(h_1\): the job finishes, one waiting job enters service → \(W' = 2-1 = 1\), \(P(W'=1\mid h_1)=1\), \(R = -1\).</li>
+<li>Under \(h_2\): no completion → \(W' = 2\), \(P(W'=1\mid h_2)=0\), \(R = -2\).</li>
+<li>Same observation (W = 2) and same action give <i>different</i> next-state distributions depending on hidden history → queue length alone <b>fails the Markov property</b>.</li>
+</ol>
+<p><b>(b)</b> Average over hidden histories: \(P(W'=1) = 0.7\), \(P(W'=2) = 0.3\); \(E[R] = 0.7(-1) + 0.3(-2) = -0.7 - 0.6 = -1.3\).</p>
+<p><b>(c)</b></p>
+<ol class="steps">
+<li>New mean: \(0.2(-1) + 0.8(-2) = -0.2 - 1.6 = -1.8\).</li>
+<li>Old prediction −1.3 is too optimistic by \(-1.3 - (-1.8) = \mathbf{0.5}\) — a non-Markov state makes "learned" quantities depend on the history mix.</li>
+<li>Sufficient state: <b>(queue length, remaining service time of the current job)</b> — it determines whether a completion occurs in the next minute.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q11. Five-day campaign with rewards 2, −1, 0, 4, 8 (then terminal); alternative pays 4 immediately. (a) All returns backwards for γ = 0.5; verify G₀ by expansion. (b) Which wins at γ = 0.5 and γ = 1? (c) Minimum final reward B so the campaign matches the alternative at γ = 0.5. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> \(G_5 = 0\); apply \(G_t = R_{t+1} + 0.5\,G_{t+1}\):</p>
+<ol class="steps">
+<li>\(G_4 = 8 + 0.5(0) = 8\)</li>
+<li>\(G_3 = 4 + 0.5(8) = 8\)</li>
+<li>\(G_2 = 0 + 0.5(8) = 4\)</li>
+<li>\(G_1 = -1 + 0.5(4) = 1\)</li>
+<li>\(G_0 = 2 + 0.5(1) = \mathbf{2.5}\)</li>
+<li>Expansion check (first reward has weight \(\gamma^0 = 1\)): \(2 - 0.5(1) + 0.25(0) + 0.125(4) + 0.0625(8) = 2 - 0.5 + 0 + 0.5 + 0.5 = 2.5\). ✔</li>
+</ol>
+<p><b>(b)</b> At \(\gamma = 0.5\): \(4 \gt 2.5\) → take the immediate payment. At \(\gamma = 1\): campaign return \(= 2-1+0+4+8 = 13 \gt 4\) → run the campaign. Discounting can reverse a decision.</p>
+<p><b>(c)</b> Fixed part of \(G_0\) (all but the last reward): \(2 - 0.5 + 0 + 0.5 = 2\). The last reward rides the 5th transition → weight \((1/2)^4 = 1/16\):</p>
+<ol class="steps">
+<li>\(2 + B/16 \ge 4 \Rightarrow B/16 \ge 2 \Rightarrow B \ge \mathbf{32}\).</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q12. Continuing monitor earns 3 every hour, same state, γ = 0.9; the log stops after three hours. (a) Value from the Bellman equation. (b) Three-hour return; loss if the cutoff is treated as termination. (c) Smallest n with omitted tail ≤ 10%; what changes at γ = 1? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Next state = same state, so its value appears on both sides:</p>
+<ol class="steps">
+<li>\(v = 3 + 0.9v \Rightarrow 0.1v = 3 \Rightarrow v = \mathbf{30}\).</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>Observed part: \(G^{(3)} = 3 + 0.9(3) + 0.81(3) = 3 + 2.7 + 2.43 = 8.13\).</li>
+<li>Tail: the service is still worth 30 at hour 3, discounted back: \(\gamma^3 v = 0.729(30) = 21.87\).</li>
+<li>\(8.13 + 21.87 = 30\) ✔. Treating the log boundary as termination understates the value by <b>21.87</b>.</li>
+</ol>
+<p><b>(c)</b> Omitted fraction after \(n\) rewards \(= \gamma^n v / v = 0.9^n\):</p>
+<ol class="steps">
+<li>\(0.9^n \le 0.1 \Rightarrow n \ln 0.9 \le \ln 0.1 \Rightarrow n \ge \ln 0.1/\ln 0.9 \approx 21.85\) (inequality flips: dividing by negative \(\ln 0.9\)).</li>
+<li>\(0.9^{21} \approx 0.109\), \(0.9^{22} \approx 0.0985\) → \(n = \mathbf{22}\) hours.</li>
+<li>At \(\gamma = 1\) the return \(3n\) diverges — there is no finite value, so a "percentage of the value" criterion no longer makes sense (continuing tasks need \(\gamma \lt 1\)).</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q13. At S: Safe pays 4 and ends; Risk pays 2 and reaches H with p = 0.75, else −2 and ends; H pays 6 then ends. γ = 0.8, π(Risk|S) = 0.4. (a) v_π(H), both action values at S. (b) v_π(S), v*(S), gain from switching. (c) Range of p where Safe is strictly optimal; why expectation before max? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Terminal values are 0.</p>
+<ol class="steps">
+<li>\(v_\pi(H) = 6 + 0.8(0) = 6\) (only one action there).</li>
+<li>\(q(S,\text{Safe}) = 4 + 0.8(0) = 4\).</li>
+<li>Risk branches: success \(2 + 0.8(6) = 6.8\); failure \(-2 + 0.8(0) = -2\).</li>
+<li>\(q_\pi(S,\text{Risk}) = 0.75(6.8) + 0.25(-2) = 5.1 - 0.5 = \mathbf{4.6}\).</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>\(v_\pi(S) = 0.4(4.6) + 0.6(4) = 1.84 + 2.4 = \mathbf{4.24}\).</li>
+<li>H has one action, so these action values already equal \(q_*\): \(v_*(S) = \max(4, 4.6) = \mathbf{4.6}\) (always Risk).</li>
+<li>Gain \(= 4.6 - 4.24 = \mathbf{0.36}\).</li>
+</ol>
+<p><b>(c)</b> \(q(S,\text{Risk}) = 6.8p - 2(1-p) = 8.8p - 2\).</p>
+<ol class="steps">
+<li>Safe strictly optimal: \(4 \gt 8.8p - 2 \Rightarrow p \lt 6/8.8 = \mathbf{15/22} \approx 0.682\) (tie at equality).</li>
+<li>The agent commits to a route <i>before</i> the random outcome is revealed, so actions are compared by <b>expected</b> returns — expectation must precede the max. Maxing over realised branches would pretend the agent can see the future.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q14. Inspector sees light job L (prob p) or heavy H; rewards: L — Fast 6 / Careful 4; H — Fast −4 / Careful 8; episodes end after one action. A cheap sensor merges L and H into one observation. (a) Optimal per-state values and mean at p = 0.7. (b) Best shared action; can a randomised policy recover the loss? (c) Switching p; is a perfect sensor at 1.2/job worth it? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> One action ends the episode, so reward = action value.</p>
+<ol class="steps">
+<li>\(v_*(L) = \max(6,4) = 6\) (Fast); \(v_*(H) = \max(-4,8) = 8\) (Careful).</li>
+<li>Mean optimal return: \(0.7(6) + 0.3(8) = 4.2 + 2.4 = \mathbf{6.6}\).</li>
+</ol>
+<p><b>(b)</b> With one shared observation the action cannot depend on the true state:</p>
+<ol class="steps">
+<li>\(V_F = 0.7(6) + 0.3(-4) = 4.2 - 1.2 = 3\); \(V_C = 0.7(4) + 0.3(8) = 2.8 + 2.4 = 5.2\). Best shared action: <b>Careful (5.2)</b>.</li>
+<li>Randomise with \(P(\text{Fast}) = u\): \(V(u) = 3u + 5.2(1-u) = 5.2 - 2.2u\) — linear and decreasing in \(u\), so the max over \(u \in [0,1]\) is at \(u = 0\), value 5.2. <b>No randomised memoryless policy can beat the best deterministic one</b>; the loss \(6.6 - 5.2 = 1.4\) is unavoidable under state aliasing.</li>
+</ol>
+<p><b>(c)</b> General p: \(V_F = 6p - 4(1-p) = 10p-4\); \(V_C = 4p + 8(1-p) = 8-4p\).</p>
+<ol class="steps">
+<li>Equal when \(10p - 4 = 8 - 4p \Rightarrow 14p = 12 \Rightarrow p = \mathbf{6/7}\). Fast is better above 6/7, Careful below.</li>
+<li>At \(p=0.7\): perfect sensor nets \(6.6 - 1.2 = 5.4 \gt 5.2\) → worth it, gain <b>0.2 per job</b>.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q15. Policy evaluation, γ = 0.8, V₀ = (0,0). At A: Stop (0.5, r=2 → T) or Move (0.5, r=0 → B); at B: Return (1.0, r=3 → A). (a) Bellman expectation equations. (b) Two simultaneous sweeps; what changes in-place? (c) Exact solution and largest error after sweep 2. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Let \(x = v_\pi(A)\), \(y = v_\pi(B)\), \(v(T) = 0\):</p>
+<div class="formula">\[ x = 0.5[2 + 0.8(0)] + 0.5[0 + 0.8y] = 1 + 0.4y, \qquad y = 3 + 0.8x \]</div>
+<p><b>(b)</b> Simultaneous = both right-hand sides read the <i>old</i> table:</p>
+<ol class="steps">
+<li>Sweep 1: \(V_1(A) = 1 + 0.4(0) = 1\); \(V_1(B) = 3 + 0.8(0) = 3\).</li>
+<li>Sweep 2: \(V_2(A) = 1 + 0.4(3) = 2.2\); \(V_2(B) = 3 + 0.8(1) = 3.8\).</li>
+<li>In-place (A first): A becomes 1, then B immediately reads it: \(3 + 0.8(1) = 3.8\) — so the <i>first</i> in-place sweep already gives (1, 3.8). Newer information propagates sooner.</li>
+</ol>
+<p><b>(c)</b> Substitute:</p>
+<ol class="steps">
+<li>\(x = 1 + 0.4(3 + 0.8x) = 2.2 + 0.32x \Rightarrow 0.68x = 2.2 \Rightarrow x = 55/17 \approx 3.2353\).</li>
+<li>\(y = 3 + 0.8(55/17) = (51+44)/17 = 95/17 \approx 5.5882\).</li>
+<li>Errors after sweep 2: \(|55/17 - 2.2| \approx 1.0353\); \(|95/17 - 3.8| \approx 1.7882\). Largest: <b>≈ 1.7882 at B</b>.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q16. Policy iteration, γ = 0.9, initial policy Stop at A and B. A: Stop r=3 → T, Move r=1 → B; B: Stop r=4 → T, Return r=0 → A. (a) Evaluate and improve once. (b) Re-evaluate and improve again — why does B's decision change? (c) Evaluate the result and prove stability. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b></p>
+<ol class="steps">
+<li>Evaluate \(\pi_0 = (\text{Stop},\text{Stop})\): \(v_0(A) = 3\), \(v_0(B) = 4\).</li>
+<li>Improve at A: \(q_0(A,\text{Move}) = 1 + 0.9(4) = 4.6 \gt 3\) → Move.</li>
+<li>Improve at B: \(q_0(B,\text{Return}) = 0 + 0.9(3) = 2.7 \lt 4\) → keep Stop. So \(\pi_1 = (\text{Move},\text{Stop})\).</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>Evaluate \(\pi_1\): \(v_1(B) = 4\); \(v_1(A) = 1 + 0.9(4) = 4.6\).</li>
+<li>At A: Move (4.6) still beats Stop (3). At B: \(q(B,\text{Return}) = 0 + 0.9(4.6) = 4.14 \gt 4\) → <b>Return</b>.</li>
+<li>B's decision changes because improving A <i>raised A's value</i>, which only shows up after re-evaluation — one improvement pass is not enough in general. \(\pi_2 = (\text{Move},\text{Return})\).</li>
+</ol>
+<p><b>(c)</b> \(\pi_2\) is a cycle: \(x = 1 + 0.9y\), \(y = 0.9x\):</p>
+<ol class="steps">
+<li>\(x = 1 + 0.81x \Rightarrow 0.19x = 1 \Rightarrow x = 100/19 \approx 5.263\); \(y = 90/19 \approx 4.737\).</li>
+<li>Stability check at A: Move \(= 1+0.9(90/19) = 100/19 \gt 3 =\) Stop ✔. At B: Return \(= 0.9(100/19) = 90/19 \approx 4.737 \gt 4 =\) Stop ✔.</li>
+<li>No action changes → the policy is greedy w.r.t. its own exact values → it satisfies Bellman optimality → <b>optimal</b>.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q17. Value iteration, γ = 0.8, V₀ = (0,0). A: Exit r=2, or Cross r=0 (0.8 → B, 0.2 stay A); B: Exit r=5, or Return r=1 → A. (a) Both optimality backups. (b) Three simultaneous sweeps + selected actions. (c) Greedy actions agree on sweeps 2–3 — are the values exact? Solve exactly. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Average the Cross outcomes <i>before</i> maximising. For old values \((x,y)\):</p>
+<div class="formula">\[ x' = \max\bigl(2,\; 0.8[0+0.8y] + 0.2[0+0.8x]\bigr) = \max(2,\; 0.64y + 0.16x), \qquad y' = \max(5,\; 1 + 0.8x) \]</div>
+<p><b>(b)</b> Inputs fixed within each sweep:</p>
+<ol class="steps">
+<li>Sweep 1 from (0,0): Cross \(= 0\), so \(x = \max(2,0) = 2\) (Exit); Return \(= 1\), so \(y = \max(5,1) = 5\) (Exit). → (2, 5).</li>
+<li>Sweep 2 from (2,5): Cross \(= 0.64(5) + 0.16(2) = 3.2+0.32 = 3.52 \gt 2\) → Cross; Return \(= 1+0.8(2) = 2.6 \lt 5\) → Exit. → (3.52, 5).</li>
+<li>Sweep 3 from (3.52,5): Cross \(= 3.2 + 0.16(3.52) = 3.7632\); Return \(= 1+0.8(3.52) = 3.816 \lt 5\). → (3.7632, 5). Actions: <b>Cross at A, Exit at B</b> on sweeps 2 and 3.</li>
+</ol>
+<p><b>(c)</b> Agreeing actions do <b>not</b> prove exact values. Test the candidate fixed point (Exit at B, Cross at A):</p>
+<ol class="steps">
+<li>\(y = 5\); \(x = 0.64(5) + 0.16x = 3.2 + 0.16x \Rightarrow 0.84x = 3.2 \Rightarrow x = 80/21 \approx 3.8095 \gt 2\) ✔.</li>
+<li>Check B's alternative: Return \(= 1 + 0.8(80/21) = 85/21 \approx 4.048 \lt 5\) ✔. So \(v_* = (80/21,\, 5)\).</li>
+<li>Sweep 3 still underestimates A by \(80/21 - 3.7632 \approx \mathbf{0.0463}\) — the policy converged before the values did.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q18. Corridor A → B → C → T, one action per state, rewards 0, 0, 10; γ = 0.9, start zeros. (a) Simultaneous sweeps until exact values appear. (b) In-place order B, C, B, A — backup counts vs simultaneous and reverse order. (c) Updating only A and B forever: limit, max error, coverage condition. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Backups: \(V'(A) = 0.9V(B)\), \(V'(B) = 0.9V(C)\), \(V'(C) = 10\).</p>
+<ol class="steps">
+<li>Sweep 1: (0, 0, 10)</li>
+<li>Sweep 2: (0, 9, 10)</li>
+<li>Sweep 3: (8.1, 9, 10) — satisfies all three equations (exact). Cost: 3 sweeps × 3 states = <b>9 backups</b>. Values flow <i>backwards one layer per sweep</i>.</li>
+</ol>
+<p><b>(b)</b> In-place reads the latest values:</p>
+<ol class="steps">
+<li>B: \(0.9(0) = 0\) → (0,0,0)</li>
+<li>C: \(10\) → (0,0,10)</li>
+<li>B: \(0.9(10) = 9\) → (0,9,10)</li>
+<li>A: \(0.9(9) = 8.1\) → (8.1,9,10). Total <b>4 backups</b> (vs 9); reverse order C, B, A skips the wasted first B update: <b>3 backups</b>. Update ordering matters enormously.</li>
+</ol>
+<p><b>(c)</b> If C is never updated it stays 0, so B keeps reading 0 and A too:</p>
+<ol class="steps">
+<li>Limiting table (0, 0, 0); max error \(= \max(8.1, 9, 10) = \mathbf{10}\) at C.</li>
+<li>Sufficient condition for asynchronous DP in a finite discounted MDP: <b>every state must continue to be updated (infinitely often)</b> — no state may be ignored forever.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q19. 100 states, 4 actions/state, exactly 3 nonzero successors per pair; 1 work unit evaluates one successor term; budget 12,000 units. (a) Cost of an evaluation sweep, an improvement sweep, a VI sweep. (b) Improvement cycles with 1 vs 4 evaluation sweeps; VI sweeps in budget. (c) Dense-implementation cost; why more cycles ≠ better policy. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Each successor term \(p(s'\mid s,a)[r + \gamma V(s')]\) costs 1 unit.</p>
+<ol class="steps">
+<li>Deterministic policy evaluation (one action per state): \(C_{\text{eval}} = 100 \times 1 \times 3 = \mathbf{300}\).</li>
+<li>Greedy improvement examines all actions: \(C_{\text{improve}} = 100 \times 4 \times 3 = \mathbf{1200}\).</li>
+<li>Value-iteration sweep: same scan with a max, \(C_{\text{VI}} = \mathbf{1200}\).</li>
+</ol>
+<p><b>(b)</b> A cycle with \(m\) evaluation sweeps costs \(300m + 1200\):</p>
+<ol class="steps">
+<li>\(m=1\): \(1500\)/cycle → \(12000/1500 = \mathbf{8}\) complete cycles.</li>
+<li>\(m=4\): \(2400\)/cycle → \(12000/2400 = \mathbf{5}\) cycles.</li>
+<li>Pure VI: \(12000/1200 = \mathbf{10}\) sweeps.</li>
+</ol>
+<p><b>(c)</b> Dense scan of all 100 states as successors: \(100 \times 4 \times 100 = \mathbf{40{,}000}\) per sweep — ratio \(40000/1200 \approx 33.3\); the budget cannot afford even one dense sweep (sparse storage matters). All these schedules are GPI: evaluation tightens value estimates, improvement acts on them. With \(m=1\), leftover evaluation error can <b>misrank actions</b>, so completing more cycles does not guarantee a better final policy — counts alone cannot decide which schedule wins.</p>
+</div></details>
+
+<details class="qa"><summary>Q20. Two episodes, γ = 0.5. E1: A →(2) B →(0) A →(8) T. E2: A →(−1) A →(6) T. (a) Return at every nonterminal time. (b) First-visit and every-visit estimates of v_π(A). (c) A backward scanner keeps the first A it meets per episode — what does it report, and how to fix it? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> \(G_t = R_{t+1} + 0.5\,G_{t+1}\), \(G_T = 0\):</p>
+<ol class="steps">
+<li>E1: \(G_2 = 8\); \(G_1 = 0 + 0.5(8) = 4\) (state B); \(G_0 = 2 + 0.5(4) = 4\).</li>
+<li>E2: \(G_1 = 6 + 0.5(0) = 6\); \(G_0 = -1 + 0.5(6) = 2\).</li>
+</ol>
+<p><b>(b)</b> A's returns in time order: E1 → (4, 8); E2 → (2, 6):</p>
+<ol class="steps">
+<li>First-visit: one return per episode, the chronologically first: \(V_{\text{first}}(A) = (4+2)/2 = \mathbf{3}\).</li>
+<li>Every-visit: all four: \(V_{\text{every}}(A) = (4+8+2+6)/4 = 20/4 = \mathbf{5}\). The later visits (8 and 6) are larger here, pulling the every-visit estimate up.</li>
+</ol>
+<p><b>(c)</b> Scanning backwards, the first A encountered is the <b>last A in time</b>, so it reports \((8+6)/2 = \mathbf{7}\) — neither first-visit nor every-visit. Fix: while scanning backwards, accept time \(t\) only if A does not occur among \(S_0,\dots,S_{t-1}\); equivalently compute all returns backwards, then select first visits in a forward pass.</p>
+</div></details>
+
+<details class="qa"><summary>Q21. Tuples (Sₜ, Aₜ, Rₜ₊₁), γ = 0.5. E1: (S,a,2), (S,b,0), (S,a,8); E2: (S,b,1), (S,a,4). (a) Returns in chronological order. (b) First- and every-visit q(S,a), q(S,b) — preferred action? (c) A bug keeps only the first occurrence of state S per episode — which samples drop, what errors? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Backwards with \(G = R + 0.5G\):</p>
+<ol class="steps">
+<li>E1: \(G_2 = 8\), \(G_1 = 0+0.5(8) = 4\), \(G_0 = 2+0.5(4) = 4\) → (4, 4, 8) in time order.</li>
+<li>E2: \(G_1 = 4\), \(G_0 = 1+0.5(4) = 3\) → (3, 4).</li>
+</ol>
+<p><b>(b)</b> First visits are per <b>(state, action) pair</b>: (S,a) first occurs at E1 t=0 and E2 t=1; (S,b) at E1 t=1 and E2 t=0:</p>
+<ol class="steps">
+<li>\(q_{\text{first}}(S,a) = (4+4)/2 = 4\); \(q_{\text{every}}(S,a) = (4+8+4)/3 = 16/3 \approx 5.33\).</li>
+<li>\(q_{\text{first}}(S,b) = (4+3)/2 = 3.5\); \(q_{\text{every}}(S,b) = 3.5\) (b occurs once per episode).</li>
+<li>Both methods prefer <b>a</b>; the extra sample of 8 lifts a's every-visit estimate.</li>
+</ol>
+<p><b>(c)</b> Keeping only the first S per episode gives \(Q_a = 4\) (from E1 t=0) and \(Q_b = 3\) (from E2 t=0). It wrongly drops the <i>first-visit pairs</i> (S,b) in E1 (return 4) and (S,a) in E2 (return 4). Sample errors vs correct first-visit: a: \(4-4 = 0\); b: \(3-3.5 = \mathbf{-0.5}\). (One sample comparison cannot establish statistical bias — it is just this dataset's error.)</p>
+</div></details>
+
+<details class="qa"><summary>Q22. On-policy first-visit MC control at S: counts (2,1,2), means Q = (4,3,1) for (a,b,c); ε = 0.3, γ = 1. Episode: S —b,2→ X —d,3→ S —b,4→ T. (a) Update first-visit estimates/counts at S. (b) Policy before and after improvement. (c) Expected action value under old vs new policy — is the true gain established? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Returns backwards: \(G_2 = 4\), \(G_1 = 3+4 = 7\), \(G_0 = 2+7 = 9\). Pair (S,b) occurs at t=0 and t=2 — first-visit uses only \(G_0 = 9\):</p>
+<ol class="steps">
+<li>b's count: 1 → 2; incremental mean: \(Q'_b = 3 + \dfrac{9-3}{2} = 6\).</li>
+<li>a, c unchanged. New counts (2, 2, 2), new \(Q = (4, 6, 1)\).</li>
+</ol>
+<p><b>(b)</b> ε-soft: every action gets \(\varepsilon/3 = 0.1\); the greedy one gets \(+0.7\). Greedy flips a → b:</p>
+<ol class="steps">
+<li>\(\pi_{\text{old}} = (0.8,\, 0.1,\, 0.1)\); \(\pi_{\text{new}} = (0.1,\, 0.8,\, 0.1)\).</li>
+</ol>
+<p><b>(c)</b> Compare both policies on the same updated estimates:</p>
+<ol class="steps">
+<li>\(\pi_{\text{old}}\cdot Q' = 0.8(4)+0.1(6)+0.1(1) = 3.2+0.6+0.1 = 3.9\).</li>
+<li>\(\pi_{\text{new}}\cdot Q' = 0.1(4)+0.8(6)+0.1(1) = 0.4+4.8+0.1 = 5.3\).</li>
+<li>Estimated gain \(= 5.3-3.9 = \mathbf{1.4}\) — but \(Q'\) is a noisy sample estimate (b's new mean rests on 2 returns), so this does <b>not</b> certify a true performance gain. This is <b>on-policy</b> control: the improved policy also generates the next episodes.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q23. Behaviour picks L/R with prob 0.5 each at both steps; target picks L with 0.75. Logged: (LL, 8), (LR, 4), (RR, 0). (a) Sequence probabilities and ratios. (b) OIS and WIS estimates of v_π(S) vs the uncorrected mean. (c) Fourth episode (RL, 4): update WIS incrementally; was coverage violated? <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Every behaviour sequence has \(P_b = 0.5^2 = 0.25\); dynamics cancel in \(\rho = P_\pi / P_b\):</p>
+<ol class="steps">
+<li>LL: \(P_\pi = 0.75^2 = 0.5625\); \(\rho = 0.5625/0.25 = 2.25\); \(\rho G = 2.25(8) = 18\).</li>
+<li>LR: \(P_\pi = 0.75(0.25) = 0.1875\); \(\rho = 0.75\); \(\rho G = 0.75(4) = 3\).</li>
+<li>RR: \(P_\pi = 0.25^2 = 0.0625\); \(\rho = 0.25\); \(\rho G = 0\).</li>
+</ol>
+<p><b>(b)</b> \(\sum\rho G = 21\), \(\sum\rho = 3.25\):</p>
+<ol class="steps">
+<li>Uncorrected mean: \((8+4+0)/3 = 4\) — estimates \(v_b\), not \(v_\pi\).</li>
+<li>OIS: \(21/3 = \mathbf{7}\) (divide by the episode count).</li>
+<li>WIS: \(21/3.25 = 84/13 \approx \mathbf{6.462}\) (divide by total weight). Both are above 4 because the target favours the high-return LL path.</li>
+</ol>
+<p><b>(c)</b> RL: \(\rho = \dfrac{0.25 \times 0.75}{0.25} = 0.75\); new cumulative weight \(C = 3.25+0.75 = 4\):</p>
+<ol class="steps">
+<li>Incremental WIS: \(V' = V + \dfrac{W}{C}(G - V) = \dfrac{84}{13} + \dfrac{0.75}{4}\Bigl(4 - \dfrac{84}{13}\Bigr) = \dfrac{84}{13} + \dfrac{3}{16}\cdot\Bigl(-\dfrac{32}{13}\Bigr) = \dfrac{84-6}{13} = \dfrac{78}{13} = \mathbf{6}\).</li>
+<li>Batch check: \((21+3)/(3.25+0.75) = 24/4 = 6\) ✔.</li>
+<li>Coverage held throughout: \(b\) gives every target action probability 0.5 &gt; 0. A sequence (like RL) simply not appearing in a <i>finite</i> log is not a coverage violation.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q24. Target always L; behaviour flips a fair coin at each of 3 steps; every episode returns G = 6. (a) Distribution, mean, variance of Y = ρG. (b) Variance of the OIS mean over 8 episodes; probability WIS has a zero denominator. (c) Horizon H: derive Var(Y) and evaluate at H = 6. <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Only LLL matches the target:</p>
+<ol class="steps">
+<li>\(P_b(\text{LLL}) = (1/2)^3 = 1/8\); its ratio \(\rho = 1/(1/8) = 8\), so \(Y = 8(6) = 48\). Any R → \(\rho = 0\) → \(Y = 0\) (prob 7/8).</li>
+<li>\(E[Y] = \tfrac18(48) = 6\) ✔ (unbiased — equals the true \(v_\pi\)).</li>
+<li>\(E[Y^2] = \tfrac18(48^2) = 2304/8 = 288\); \(\mathrm{Var}(Y) = 288 - 36 = \mathbf{252}\).</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>OIS mean of 8 i.i.d. episodes: \(\mathrm{Var} = 252/8 = \mathbf{31.5}\).</li>
+<li>WIS denominator is zero iff all 8 episodes contain an R: \((7/8)^8 \approx \mathbf{0.3436}\) — then the estimate is undefined. If \(m \gt 0\) episodes match, WIS \(= 48m/8m = 6\) exactly (zero variance given a match!).</li>
+</ol>
+<p><b>(c)</b> With horizon \(H\): match probability \(2^{-H}\), ratio \(2^H\), \(Y = 6 \cdot 2^H\) on a match:</p>
+<ol class="steps">
+<li>\(E[Y] = 2^{-H}\, 6(2^H) = 6\) for every H (still unbiased).</li>
+<li>\(E[Y^2] = 2^{-H}\, 36 (2^{2H}) = 36 \cdot 2^H\); \(\mathrm{Var}(Y) = 36(2^H - 1)\).</li>
+<li>H = 6: \(36(64-1) = \mathbf{2268}\). The return is constant — all the variance comes from the random weights, and it grows <i>exponentially</i> with horizon. This is why plain trajectory-wise OIS breaks down on long episodes.</li>
+</ol>
+</div></details>
+
+<details class="qa"><summary>Q25. Weighted off-policy MC control, greedy target, γ = 0.5, b(each recorded action) = 1/2. Episode: A —x,1→ B —y,2→ C —z,4→ T. Prior (D, Q, Q_alt): (A,x): (1, 2, 1); (B,y): (2, 6, 5.5); (C,z): (1, 2, 2.5). (a) Update C; weight passed to B. (b) Update B; does A update? (c) If B's alternative were 4.5, find new Q(A,x). <span class="marks">5 marks</span></summary><div class="answer">
+<p><b>(a)</b> Backward pass: \(G \leftarrow R + 0.5G\) (start 0), \(W = 1\); update \(D' = D + W\), \(Q' = Q + (W/D')(G-Q)\); then greedy check; then \(W \leftarrow W/b\).</p>
+<ol class="steps">
+<li>At C: \(G = 4 + 0.5(0) = 4\); \(D' = 1+1 = 2\); \(Q'(C,z) = 2 + \tfrac12(4-2) = \mathbf{3}\).</li>
+<li>Greedy check: \(3 \gt 2.5\) → the target now chooses z = the recorded action → continue.</li>
+<li>Weight to B: \(W = 1 \cdot \dfrac{1}{0.5} = \mathbf{2}\) (deterministic target has \(\pi = 1\)).</li>
+</ol>
+<p><b>(b)</b></p>
+<ol class="steps">
+<li>At B: \(G = 2 + 0.5(4) = 4\); \(D' = 2+2 = 4\); \(Q'(B,y) = 6 + \tfrac{2}{4}(4-6) = 6 - 1 = \mathbf{5}\).</li>
+<li>Greedy check: \(5 \lt 5.5\) → the target rejects y → \(\pi(B,y) = 0\), so every earlier ratio contains this zero factor. <b>Stop; A gets no update</b>: \(Q(A,x)\) stays 2, \(D(A,x)\) stays 1.</li>
+<li>The update at B itself is still valid: \(q(B,y)\) conditions on taking y, so only <i>subsequent</i> actions needed correcting — and they were target-consistent.</li>
+</ol>
+<p><b>(c)</b> Now \(5 \gt 4.5\) → y stays greedy → pass \(W = 2 \cdot \dfrac{1}{0.5} = 4\):</p>
+<ol class="steps">
+<li>At A: \(G = 1 + 0.5(4) = 3\); \(D' = 1 + 4 = 5\).</li>
+<li>\(Q'(A,x) = 2 + \dfrac{4}{5}(3-2) = \mathbf{2.8}\).</li>
+</ol>
+</div></details>
+</section>
+
+</main>
+</div>
+<button id="topBtn" title="Back to top">↑</button>
+<footer class="site-footer">
+  Made for BITS Pilani WILP M.Tech (AI &amp; ML) · Mid-Semester EC2 Prep · Study notes simplified from course material.<br>
+  Tip: use the 🌙 button for dark mode · All answers open/close on tap · Works offline once loaded.
+</footer>
+<script>
+const btn = document.getElementById('themeBtn');
+function syncBtn() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+syncBtn();
+btn.onclick = () => {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (d) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+  syncBtn();
+  location.reload(); // re-render mermaid in new theme
+};
+const topBtn = document.getElementById('topBtn');
+addEventListener('scroll', () => { topBtn.style.display = scrollY > 600 ? 'block' : 'none'; });
+topBtn.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>

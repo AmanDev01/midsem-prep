@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACI — Artificial & Computational Intelligence</title>
+<meta name="description" content="Agents, search algorithms, A*, genetic algorithms, minimax & alpha-beta — simplified notes with solved sample papers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+</script>
+<script>
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="logo" href="index.html">🎓 MidSem<span>Prep</span></a>
+  
+  <nav class="main-nav">
+    <a href="index.html" >🏠 Home</a>
+    <a href="aas.html" >AAS</a>
+    <a href="dmml.html" >DMML</a>
+    <a href="drl.html" >DRL</a>
+    <a href="aci.html" class="active" >ACI</a>
+  </nav>
+  <button id="themeBtn" title="Toggle dark mode">🌙</button>
+
+</div></header>
+<div class="wrap">
+<div class="hero"><h1>ACI — Artificial & Computational Intelligence</h1><p>Agents, search algorithms, A*, genetic algorithms, minimax & alpha-beta — simplified notes with solved sample papers.</p>
+<div class="meta"><span>AIMLC ZG557</span><span>Sessions 1–8</span><span>2 sample papers solved</span><span>Numericals + tracing</span></div></div>
+
+<nav class="tabs">
+  <a href="#hot">🎯 Hot Topics</a>
+  <a href="#notes">📘 Study Notes</a>
+  <a href="#paper">📝 Solved Sample Paper</a>
+</nav>
+<main>
+<section id="hot">
+  <h2>🎯 High-Probability Topics — Study These First</h2>
+  <p>Ranking built from the <b>two official sample papers</b> (each worth 30 marks) plus slide emphasis and the CS#8 exam briefing. Pattern across both papers: <b>one algorithm-trace mega-question (A*/UCS, 9–11 marks)</b>, <b>one GA question (4–7 marks)</b>, <b>one agent/PEAS/formulation question</b>, and <b>one mixed short-answer question</b> (Turing test, ACO, tree vs graph search, forward/backward search). Game playing (minimax, alpha-beta, MCTS) was taught right before the exam and is explicitly listed in the CS#7/CS#8 learning objectives — expect it.</p>
+
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>A* trace with g/h/f annotations + OPEN/CLOSED lists</b> — the biggest question in both papers (SP1 Q2: 9M warehouse grid; SP2 Q3: 11M sliding tiles). Practice: compute f = g + h for every generated node, draw 2–3 tree levels, show expansion order, and run an IDA* threshold round. Unannotated trees lose marks — the paper says so explicitly.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Genetic Algorithm — one full generation by hand</b> — appears in BOTH papers (SP1 Q4: nurse scheduling 7M; SP2 Q4: linear equation 4M). Practice: encoding → initial population → fitness → selection (roulette AND tournament) → 1-point crossover → bit-flip mutation, with numbered, titled steps and fitness of offspring.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Problem formulation + PEAS + environment dimensions</b> — SP1 Q3 (6M) asks all three for one scenario. Practice writing the 5 formulation components, a 4-line PEAS, and all 6 environment dimensions with a one-line justification each (≤30 words is the stated limit).</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Admissibility and consistency</b> — SP2 Q3(b),(d),(e): design a heuristic, prove it admissible, argue optimality, and say what consistency adds. Practice the two inequalities, the relaxed-problem justification, and one admissible-but-not-consistent counterexample.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>UCS trace + tree search vs graph search</b> — SP2 Q2 (7M) and SP1 Q1(b). Practice: priority queue ordered by g, goal test at expansion (not generation), replacing a frontier node when a cheaper path is found, and the "A* with h ≥ ε expands a subset of UCS" argument.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Minimax + static evaluation functions</b> — CS#7/CS#8 learning objectives literally say "Apply Min-Max" and "Design static evaluation function". Practice: build a 2–3 level game tree, compute leaf utilities from a weighted feature formula, back values up (MIN takes smallest, MAX takes largest).</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Alpha-beta pruning — which branches get pruned and why</b> — explicit objective: "list nodes pruned by alpha pruning and by beta pruning". Practice: write α, β at every node, fire the prune the moment α ≥ β, and state the final root value equals plain minimax.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>ACO transition probability + pheromone update</b> — SP1 Q1(c),(d) ask the formula and the roles of α and β, plus PSO-vs-ACO comparison. Practice one numeric transition-probability step (slides' TSP example) and the evaporation + deposit update.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>MCTS — 4 phases + UCB1 arithmetic</b> — half of CS#8, taught in the last session before the exam. Practice: name Selection → Expansion → Simulation → Backpropagation, compute UCB1 for 3 children and pick one, and explain why unvisited children go first.</div></div>
+  <div class="hot"><span class="prob low">★ MEDIUM</span><div><b>Hill climbing, its failures, and local beam search</b> — slide exercises (k=3 beam selection) are exam-ready questions. Practice: local maximum / plateau / ridge definitions, random-restart and stochastic variants, and "pick the k best of ALL successors" for beam search.</div></div>
+  <div class="hot"><span class="prob low">★ MEDIUM</span><div><b>NEAT → DeepNEAT → CoDeepNEAT</b> — CS#6/7 has a complete 10-step CoDeepNEAT worked example (image captioning, BLEU fitness). Practice: what a node represents in each method, innovation numbers, speciation, blueprint + module assembly, shared fitness.</div></div>
+  <div class="hot"><span class="prob low">★ MEDIUM</span><div><b>AI definitions, Turing test, forward vs backward search, online vs offline agents</b> — SP2 Q1(a)–(c) style 1.5-mark shorts. Practice one crisp point for AND against the Turing test, and the branching-factor argument for search direction.</div></div>
+</section>
+
+<section id="notes">
+  <h2 id="s1">Session 1 — What is AI &amp; Intelligent Agents <span class="chip">S1</span></h2>
+
+  <h3>Four definitions of AI</h3>
+  <div class="card">
+    <p>AI definitions sit on two axes: <b>thought vs behaviour</b> and <b>human-like vs rational</b>.</p>
+    <table><thead><tr><th></th><th>Human performance</th><th>Rational performance</th></tr></thead>
+    <tbody>
+      <tr><td><b>Thought / reasoning</b></td><td>(1) Thinking Humanly — cognitive modelling (introspection, psych experiments, brain imaging; General Problem Solver compared its reasoning trace with humans)</td><td>(3) Thinking Rationally — laws of thought, Aristotle's syllogisms, formal logic</td></tr>
+      <tr><td><b>Acting / behaviour</b></td><td>(2) Acting Humanly — Turing Test approach</td><td>(4) Acting Rationally — the rational agent approach (this course!)</td></tr>
+    </tbody></table>
+    <p>One-line memory: thinking humanly = <i>how humans think</i>; acting humanly = <i>how humans behave</i>; thinking rationally = <i>what is logically correct</i>; acting rationally = <i>what gives the best outcome</i>.</p>
+  </div>
+
+  <h3>Turing Test (Acting Humanly)</h3>
+  <div class="card">
+    <p>If an interrogator cannot tell whether answers come from a human or a computer, the computer is intelligent. Skills needed to pass: <b>NLP, knowledge representation, automated reasoning, machine learning</b> (+ vision and robotics for the <i>total</i> Turing test).</p>
+    <p><b>Point for:</b> it is an operational, behavioural test — we judge intelligence by observable performance without needing to define how thinking works internally.</p>
+    <p><b>Point against:</b> it is not reproducible, constructive or mathematically analyzable; it rewards human-likeness and deception (chatbot Eugene Goostman "passed" by pretending to be a 13-year-old), and a genuinely intelligent system could fail for being too fast or too accurate.</p>
+  </div>
+  <div class="key-point">Thinking rationally (pure logic) fails in practice for two reasons the slides stress: (1) not all intelligent behaviour is mediated by logical deliberation (reflexes), and (2) logic-based systems are computationally exhaustive and do not scale beyond a few hundred facts.</div>
+
+  <h3>Agents, rationality, PEAS</h3>
+  <div class="card">
+    <p>An <b>agent</b> perceives its environment through <b>sensors</b> and acts on it through <b>actuators</b>. The <b>agent function</b> maps percept histories to actions, \( f : P^{*} \rightarrow A \). The <b>agent program</b> implements it on hardware: <b>agent = architecture + program</b>.</p>
+    <p>A <b>rational agent</b>: for each possible percept sequence, selects the action expected to <b>maximize its performance measure</b>, given the percept history and built-in knowledge. Rationality ≠ <b>omniscience</b> (rational uses available evidence; omniscient knows actual outcomes). Rational agents may do <b>information gathering / exploration</b>, and are <b>autonomous</b> if behaviour is driven by their own experience (learning).</p>
+  </div>
+  <pre class="mermaid">
+flowchart LR
+  ENV["Environment"] -- "percepts" --> SEN["Sensors"]
+  SEN --> PRG["Agent program maps percept history to action"]
+  PRG --> ACT["Actuators"]
+  ACT -- "actions" --> ENV
+  </pre>
+  <div class="mnemonic">PEAS = <b>P</b>erformance measure, <b>E</b>nvironment, <b>A</b>ctuators, <b>S</b>ensors. Write them in this order every time — "robots eat PEAS".</div>
+  <table><thead><tr><th>Agent</th><th>Performance</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr></thead>
+  <tbody>
+    <tr><td>Automated taxi</td><td>Safe, fast, legal, comfortable trip, profit</td><td>Roads, traffic, signals, pedestrians, customers</td><td>Steering, accelerator, brake, signal, horn</td><td>Cameras, sonar, speedometer, GPS, odometer, engine sensors</td></tr>
+    <tr><td>Medical diagnosis system</td><td>Healthy patient, minimize costs and lawsuits</td><td>Patient, hospital, staff</td><td>Screen display (questions, tests, diagnoses, referrals)</td><td>Keyboard (symptoms, findings, patient answers)</td></tr>
+    <tr><td>Part-picking robot</td><td>% of parts in correct bins</td><td>Conveyor belt with parts, bins</td><td>Jointed arm and hand</td><td>Camera, joint-angle sensors</td></tr>
+  </tbody></table>
+
+  <h3>Properties of task environments</h3>
+  <div class="card">
+    <p>Six yes/no style questions decide the agent design: <b>Observable?</b> (sensors see complete state?) · <b>Deterministic?</b> (same action, same result?) · <b>Episodic?</b> (each decision independent?) · <b>Static?</b> (world frozen while agent thinks? <i>semi-dynamic</i> = world frozen but score ticks, e.g. chess with a clock) · <b>Discrete?</b> (countable states/actions?) · <b>Single-agent?</b></p>
+  </div>
+  <table><thead><tr><th>Task</th><th>Observable</th><th>Deterministic</th><th>Episodic</th><th>Static</th><th>Discrete</th><th>Agents</th></tr></thead>
+  <tbody>
+    <tr><td>Crossword puzzle</td><td>Fully</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td><td>Single</td></tr>
+    <tr><td>Chess with a clock</td><td>Fully</td><td>Deterministic (strategic)</td><td>Sequential</td><td>Semi-dynamic</td><td>Discrete</td><td>Multi</td></tr>
+    <tr><td>Poker</td><td>Partially</td><td>Stochastic</td><td>Sequential</td><td>Static</td><td>Discrete</td><td>Multi</td></tr>
+    <tr><td>Taxi driving</td><td>Partially</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td><td>Multi</td></tr>
+    <tr><td>Medical diagnosis</td><td>Partially</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td><td>Single</td></tr>
+    <tr><td>Part-picking robot</td><td>Partially</td><td>Stochastic</td><td>Episodic</td><td>Dynamic</td><td>Continuous</td><td>Single</td></tr>
+    <tr><td>15-puzzle</td><td>Fully</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td><td>Single</td></tr>
+  </tbody></table>
+  <div class="warn">"Deterministic except for other agents' actions" is called <b>strategic</b> (chess). Spam/image classification is the standard <b>episodic</b> example; anything needing long-term planning (taxi, chess, Pac-Man, portfolio bot) is <b>sequential</b>. The real world is partially observable, stochastic, sequential, dynamic, continuous, multi-agent — a common 1-mark filler.</div>
+
+  <h3>Structure of agents — five types</h3>
+  <table><thead><tr><th>Agent type</th><th>Decides using</th><th>Key machinery</th><th>Weakness</th></tr></thead>
+  <tbody>
+    <tr><td>Simple reflex</td><td>Current percept only, condition–action rules</td><td>IF dirty THEN suck</td><td>Fails under partial observability; no memory</td></tr>
+    <tr><td>Model-based reflex</td><td>Percept + internal state ("remembers")</td><td>Transition model + sensor model update the state</td><td>Still rule-driven, no explicit goal</td></tr>
+    <tr><td>Goal-based</td><td>Searches/plans toward a goal ("aims")</td><td>Goal test over projected futures</td><td>Binary goals — cannot trade off quality</td></tr>
+    <tr><td>Utility-based</td><td>Maximizes expected utility ("optimizes")</td><td>Utility function over states</td><td>Utility must be designed</td></tr>
+    <tr><td>Learning</td><td>Improves itself ("improves")</td><td>Performance element, Learning element, Critic, Problem generator</td><td>Needs feedback and time</td></tr>
+  </tbody></table>
+  <div class="key-point">Learning agent parts — <b>Performance element</b> picks actions; <b>Learning element</b> improves it; <b>Critic</b> gives feedback on actions taken; <b>Problem generator</b> deliberately suggests sub-optimal/exploratory actions so the agent learns from unseen situations.</div>
+  <div class="mnemonic">Model-based → <b>remembers</b>; Goal-based → <b>aims</b>; Utility-based → <b>optimizes</b>; Learning → <b>improves</b>.</div>
+
+  <h2 id="s2">Session 2 — Problem-Solving Agents &amp; Uninformed Search <span class="chip">S2</span></h2>
+
+  <h3>Problem-solving agent (PSA) and problem formulation</h3>
+  <div class="card">
+    <p>PSA works in three phases: <b>Formulate → Search → Execute</b>. Assumptions: environment is <b>observable, discrete, known, deterministic</b> — so the solution is a <b>fixed sequence of actions</b>.</p>
+    <p><b>Five components of a problem formulation</b> (memorize; asked verbatim):</p>
+    <ol class="steps">
+      <li><b>Initial state</b> — e.g. In(Arad).</li>
+      <li><b>Actions / operators</b> — ACTIONS(In(Arad)) = {Go(Sibiu), Go(Timisoara), Go(Zerind)}.</li>
+      <li><b>Transition model</b> — RESULT(In(Arad), Go(Sibiu)) = In(Sibiu).</li>
+      <li><b>Goal test</b> — IsGoal(In(Bucharest)) = Yes.</li>
+      <li><b>Path cost</b> — additive step costs, e.g. cost(Arad→Sibiu) = 140 km.</li>
+    </ol>
+  </div>
+  <div class="example">Vacuum world: 2 locations × 2² dirt patterns = <b>8 states</b>; actions Left/Right/Suck; goal = all clean; step cost 1. 8-puzzle: states = 9!/2 reachable (half of permutations are unreachable); actions = move blank L/R/U/D; step cost 1. <b>State-space complexity measures</b> the exam asks for: number of states |S|, branching factor b, solution depth d, maximum depth m.</div>
+  <div class="key-point">Node ≠ state. A search-tree <b>node</b> is bookkeeping with fields <b>n.STATE, n.PARENT, n.ACTION, n.PATH-COST g(n)</b>. Two different nodes can hold the same state if reached by two paths. The frontier is a queue: FIFO → BFS, LIFO → DFS, priority queue → UCS/A*.</div>
+
+  <h3>Tree search vs graph search · forward vs backward</h3>
+  <div class="card">
+    <p><b>Tree search</b> never remembers where it has been — repeated states re-enter the frontier, and cycles can loop forever. <b>Graph search</b> adds an <b>explored (CLOSED) set</b>: each state is expanded at most once. Use graph search whenever the state space has many cycles / multiple paths to the same state — road-map routing, grid worlds, 8-puzzle.</p>
+    <p><b>Forward (data-driven)</b> search starts from known facts/initial state and applies operators toward the goal. <b>Backward (goal-driven)</b> starts from the goal/hypothesis and reasons back. Pick the direction with the <b>smaller branching factor</b> and the end you actually know.</p>
+  </div>
+
+  <h3>Uninformed search comparison</h3>
+  <table><thead><tr><th>Algorithm</th><th>Complete?</th><th>Optimal?</th><th>Time</th><th>Space</th></tr></thead>
+  <tbody>
+    <tr><td>BFS (FIFO)</td><td>Yes (b finite)</td><td>Yes if all step costs equal</td><td>\(O(b^d)\)</td><td>\(O(b^d)\) — memory is the killer</td></tr>
+    <tr><td>UCS (PQ on g)</td><td>Yes (cost ≥ ε &gt; 0)</td><td><b>Yes</b></td><td>\(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\)</td><td>same as time</td></tr>
+    <tr><td>DFS (LIFO)</td><td>No (infinite depth / loops)</td><td>No</td><td>\(O(b^m)\)</td><td>\(O(bm)\) — tiny memory</td></tr>
+    <tr><td>Depth-limited (l)</td><td>No if l &lt; d</td><td>No</td><td>\(O(b^l)\)</td><td>\(O(bl)\)</td></tr>
+    <tr><td>IDS</td><td>Yes</td><td>Yes if unit costs</td><td>\(O(b^d)\)</td><td>\(O(bd)\) — best of both</td></tr>
+    <tr><td>Bidirectional</td><td>Yes (BFS both ends)</td><td>Yes (unit costs)</td><td>\(O(b^{d/2})\)</td><td>\(O(b^{d/2})\)</td></tr>
+  </tbody></table>
+  <p>b = max branching factor, d = depth of shallowest goal, m = max depth. Strategies are judged on <b>completeness, optimality, time, space</b>.</p>
+
+  <h3>UCS worked trace (Romania, from slides)</h3>
+  <ol class="steps">
+    <li>Start Sibiu, goal Bucharest. Expand <b>Sibiu</b> → frontier: Rimnicu Vilcea (80), Fagaras (99).</li>
+    <li>Expand <b>Rimnicu Vilcea</b> (cheapest, 80) → generates Pitesti (177). Frontier: Fagaras (99), Pitesti (177).</li>
+    <li>Expand <b>Fagaras</b> (99) → generates Bucharest (310). It IS the goal but we only <b>test at expansion</b>, so it just joins the frontier. Frontier: Pitesti (177), Bucharest (310).</li>
+    <li>Expand <b>Pitesti</b> (177) → generates Bucharest at cost 278 &lt; 310 → <b>replace</b> the frontier entry. Frontier: Bucharest (278).</li>
+    <li>Expand <b>Bucharest</b> → goal test passes → return Sibiu–RV–Pitesti–Bucharest, cost 278 (optimal; the 310 route is discarded).</li>
+  </ol>
+  <div class="warn">UCS applies the goal test when a node is <b>popped for expansion</b>, not when it is generated. Testing at generation would have returned the suboptimal 310 path. This exact subtlety is a favourite 2-mark question.</div>
+
+  <pre class="mermaid">
+flowchart TD
+  ST["Search strategies"] --> UN["Uninformed - blind"]
+  ST --> INF["Informed - uses heuristic h"]
+  ST --> LOC["Local search and optimization"]
+  UN --> U1["BFS, DFS, UCS"]
+  UN --> U2["DLS, IDS, Bidirectional"]
+  INF --> I1["Greedy Best-First f = h"]
+  INF --> I2["A* f = g + h, IDA*, SMA*"]
+  LOC --> L1["Hill Climbing, Local Beam, Simulated Annealing"]
+  LOC --> L2["Population based: GA, ACO, PSO"]
+  </pre>
+
+  <h2 id="s3">Session 3 — Heuristics, Greedy Best-First &amp; A* <span class="chip">S3</span></h2>
+
+  <h3>Heuristic function</h3>
+  <div class="card">
+    <p>A <b>heuristic h(n)</b> estimates the cheapest cost from state n to the goal. It guides informed search toward promising nodes; it may not give the best answer but finds a good one quickly. 8-puzzle classics: <b>h₁ = number of misplaced tiles</b>, <b>h₂ = sum of Manhattan distances of tiles from goal positions</b> — both admissible; slide test instance: h₁ = 8, h₂ = 3+1+2+2+2+3+3+2 = 18.</p>
+  </div>
+  <div class="formula">\[ \text{Greedy Best-First: } f(n) = h(n) \qquad\qquad \text{A*: } f(n) = g(n) + h(n) \]
+  g(n) = exact cost paid from start to n ("gone"); h(n) = estimated cost n → goal ("hope"); f(n) = estimated total cost of the path through n.</div>
+
+  <h3>Worked example — GBFS vs A* on one graph</h3>
+  <pre class="mermaid">
+flowchart LR
+  S["S h=5"] -->|"1"| A["A h=3"]
+  S -->|"10"| G["G h=0 GOAL"]
+  A -->|"2"| B["B h=4"]
+  A -->|"1"| C["C h=2"]
+  B -->|"5"| D["D h=6"]
+  C -->|"3"| D
+  C -->|"4"| G
+  D -->|"2"| G
+  </pre>
+  <div class="example">
+    <p><b>GBFS</b> (expand lowest h):</p>
+    <ol class="steps">
+      <li>Expand S → frontier A (h=3), G (h=0).</li>
+      <li>Lowest h is G (0) → it is the goal → return <b>S→G, cost 10</b>. Only 2 expansions, but <b>suboptimal</b> (best is 6).</li>
+    </ol>
+    <p><b>A*</b> (expand lowest f = g + h):</p>
+    <table><thead><tr><th>Step</th><th>Expanded</th><th>Generated (g, h, f)</th><th>OPEN after step (f)</th><th>CLOSED</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>—</td><td>S (0, 5, 5)</td><td>S(5)</td><td>—</td></tr>
+      <tr><td>2</td><td>S</td><td>A (1,3,4); G (10,0,10)</td><td>A(4), G(10)</td><td>S</td></tr>
+      <tr><td>3</td><td>A</td><td>B (3,4,7); C (2,2,4)</td><td>C(4), B(7), G(10)</td><td>S, A</td></tr>
+      <tr><td>4</td><td>C</td><td>D (5,6,11); G (6,0,6) → <b>better path, replace G(10)</b></td><td>G(6), B(7), D(11)</td><td>S, A, C</td></tr>
+      <tr><td>5</td><td>G → goal</td><td>return <b>S→A→C→G, cost 6</b> (optimal)</td><td>B(7), D(11)</td><td>S, A, C, G</td></tr>
+    </tbody></table>
+  </div>
+  <div class="warn">GBFS is <b>not optimal</b> and (as tree search) <b>not complete</b> — it can run into dead ends/loops because it ignores g entirely. Also check this graph's heuristic: h(D)=6 but true cost h*(D)=2 → <b>h is NOT admissible at D</b> (and 6 &gt; 2+0 breaks consistency at D→G). A* still returned the optimal path here because D never sat on an optimal path — an inadmissible h removes the <i>guarantee</i>, it does not always break the answer. Perfect "check the heuristic" exam material.</div>
+
+  <h3>When is A* optimal?</h3>
+  <div class="formula">
+    <b>Admissible (optimistic):</b> \( 0 \le h(n) \le h^{*}(n) \) — never overestimates the true cost \(h^*\). <br>
+    <b>Consistent (monotone):</b> for every successor n′ via action a: \( h(n) \le c(n,a,n') + h(n') \) — h drops by at most the step cost, so \( f(n') \ge f(n) \) along any path.
+  </div>
+  <ol class="steps">
+    <li><b>A* tree search is optimal with admissible h.</b> Sketch: suppose a suboptimal goal G₂ is in the frontier and C* is the optimal cost. Then f(G₂) = g(G₂) &gt; C*. Any frontier node n on the optimal path has f(n) = g(n) + h(n) ≤ C* (admissibility) &lt; f(G₂), so n is expanded before G₂. Hence the first goal expanded is optimal.</li>
+    <li><b>A* graph search is optimal with consistent h.</b> f never decreases along a path, so A* expands nodes in non-decreasing f order; the first time a state is expanded we already hold its cheapest path — no re-opening needed.</li>
+    <li>A* expands all nodes with f(n) &lt; C*, some with f(n) = C*, none with f(n) &gt; C* — this is why A* is "optimally efficient".</li>
+  </ol>
+  <div class="warn"><b>Consistent ⇒ admissible (with h(goal)=0), but admissible ⇏ consistent.</b> Counterexample: A→B cost 1, B→G cost 2; h(A)=3, h(B)=1, h(G)=0. Admissible (3≤3, 1≤2) but h(A)=3 &gt; 1 + h(B)=2 — the drop of 2 exceeds the step cost 1 → inconsistent. An inconsistent h can make f dip along a path, forcing graph-search A* to re-open closed nodes to stay optimal.</div>
+
+  <h3>Heuristic accuracy &amp; dominance</h3>
+  <div class="formula">Effective branching factor b*: if A* generates N nodes and the solution is at depth d, \[ N + 1 = 1 + b^{*} + (b^{*})^{2} + \dots + (b^{*})^{d} \] e.g. N = 52, d = 5 ⇒ b* ≈ 1.92. Smaller b* = better heuristic (b* → 1 is ideal).</div>
+  <div class="key-point"><b>Dominance:</b> if both are admissible and \( h_2(n) \ge h_1(n) \) for all n, then h₂ dominates h₁ and A* with h₂ expands <b>no more</b> nodes. Manhattan distance dominates misplaced-tiles. Extremes: h = 0 → A* degenerates to UCS (optimal, slow); perfect h → walks straight to goal O(d); overestimating h → fast but may lose optimality; inconsistent h → may need node re-opening.</div>
+
+  <h3>Where do admissible heuristics come from?</h3>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Relaxed problems</b> — remove constraints. 8-puzzle: "tile moves anywhere" → misplaced tiles h₁; "tiles can pass through each other" → Manhattan h₂. The relaxed state-space is a supergraph of the original, so the relaxed optimum is a <b>lower bound</b> ⇒ admissible (and such heuristics are also consistent).</li>
+      <li><b>Pattern databases</b> — solve a subproblem exactly (e.g. only tiles 1–4), store every pattern's exact cost, look it up during search. Max of several PDB heuristics stays admissible; disjoint PDBs may be added.</li>
+      <li><b>Landmarks</b> — precompute distances to a few landmark states (GPS systems); estimate via nearest landmark.</li>
+      <li><b>Learning from experience</b> — metalevel learning (avoid unhelpful expansions) and feature learning; or supervised learning: train a network \( h(s,\theta) \) to predict cost-to-go.</li>
+    </ol>
+    <p><b>Use case (reference paper):</b> CNN-based heuristics (7 conv layers + 4 CoAt blocks + pooling + FC scalar output) learned for grid domains — Sokoban, maze with teleports, sliding-tile puzzle — then plugged into A* (f = g + h) and GBFS (f = h). GBFS with the learned h is faster but <b>loses the optimality guarantee</b>, since a learned h can overestimate.</p>
+  </div>
+
+  <h2 id="s4">Session 4 — Local Search, Hill Climbing &amp; Online Agents <span class="chip">S4</span></h2>
+
+  <h3>Why local search?</h3>
+  <div class="card">
+    <p>In many problems (8-queens, scheduling, VLSI, hyperparameter tuning) the <b>path is irrelevant — the state itself is the solution</b>. Local search keeps a <b>single current state</b>, moves only to neighbours, ignores paths. Pros: <b>very little memory</b>, works in huge/continuous spaces. The objective ("fitness") function is maximized or minimized. Families: single-instance (hill climbing, local beam, simulated annealing, tabu) and population-based (GA, ACO, PSO).</p>
+  </div>
+
+  <h3>Hill climbing and its failure modes</h3>
+  <ol class="steps">
+    <li>Pick a random start state; evaluate the objective for all successors.</li>
+    <li>Move to the best successor if it improves the current value.</li>
+    <li>Repeat; stop when no successor is better (or global optimum / restart limit k reached).</li>
+  </ol>
+  <div class="example">8-queens, h = number of conflicting queen pairs (minimize). State [2 4 2 2] has h = 4; neighbours are all single-queen moves in one column (4 columns × 3 alternative rows = 12 neighbours). Evaluate all 12, hop to the lowest-h one, repeat — typical run: 4 → 2 → 0 (solution) or gets stuck.</div>
+  <pre class="mermaid">
+flowchart LR
+  A["state A f=2 start"] --> B["state B f=4"]
+  B --> C["state C f=6"]
+  C --> D["plateau f=6"]
+  D --> E["LOCAL MAX f=7"]
+  E -.-> X["all neighbours lower - greedy search stops here"]
+  E -->|"random restart"| F["new start f=3"]
+  F --> G["GLOBAL MAX f=10"]
+  </pre>
+  <table><thead><tr><th>Problem</th><th>What it is</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Local maximum</td><td>Peak lower than the global peak; every neighbour is worse</td><td>Random restart (repeat from k random starts)</td></tr>
+    <tr><td>Plateau / shoulder</td><td>Flat region — no uphill neighbour</td><td>Allow limited sideways moves</td></tr>
+    <tr><td>Ridge</td><td>Ascending ridge whose single-step moves all go downhill</td><td>Combine moves / richer neighbourhood</td></tr>
+  </tbody></table>
+  <div class="key-point">Variants: <b>steepest-ascent</b> (best successor), <b>stochastic HC</b> (choose among uphill moves with probability proportional to improvement/fitness — slides compute Prob = freq of fitness value / total successors), <b>first-choice</b> (take first better successor found), <b>random-restart</b> (complete with probability → 1). Hill climbing is greedy, keeps no history, cannot backtrack — <b>incomplete</b> by itself.</div>
+
+  <h3>Local beam search</h3>
+  <div class="card">
+    <p>Keep <b>k states</b> (not 1). Generate ALL successors of all k states; pick the <b>k best of the whole pool</b>; repeat. This is <b>not</b> k parallel hill climbs: useful information flows between the k threads — unpromising states die, promising regions get more of the beam ("come over here, the grass is greener"). <b>Stochastic beam search</b> picks the k survivors with probability proportional to fitness, preserving diversity.</p>
+    <p><b>Slide exercise solved:</b> k = 3, current {S1:12, S2:15, S3:10}; successor pool {A:16, B:11, C:14, D:18, E:13, F:17}; maximizing → next beam = <b>D(18), F(17), A(16)</b>.</p>
+  </div>
+
+  <h3>Online search agents (vs offline)</h3>
+  <table><thead><tr><th>Offline search</th><th>Online search</th></tr></thead>
+  <tbody>
+    <tr><td>Full model known in advance; simulate before acting</td><td>Environment discovered <b>while acting</b></td></tr>
+    <tr><td>Complete plan first, then execute (BFS, UCS, A*, hill climbing, beam…)</td><td>Planning and execution interleaved; act → observe → update map → decide</td></tr>
+    <tr><td>Route planner with full map</td><td>Robot exploring an unfamiliar building</td></tr>
+    <tr><td>Best when world is static and known</td><td>Needed when world is <b>unknown, dynamic, or too large to model</b>; must balance exploration vs progress</td></tr>
+  </tbody></table>
+
+  <h2 id="s5">Session 5 — Genetic Algorithm &amp; Ant Colony Optimization <span class="chip">S5</span></h2>
+
+  <h3>GA vocabulary and cycle</h3>
+  <div class="card">
+    <p>GA = global, population-based evolutionary search. <b>Population</b> = set of candidate states; <b>individual/chromosome</b> = one candidate; <b>gene</b> = one slot; <b>fitness</b> = objective value; evolution = selection + crossover + mutation per <b>generation</b>. Terminates on fitness threshold, max generations, or stagnation — <b>no convergence guarantee</b>.</p>
+  </div>
+  <pre class="mermaid">
+flowchart TD
+  INIT["Generate initial population k random states"] --> FIT["Evaluate fitness of every individual"]
+  FIT --> CHK{"Threshold reached or budget over?"}
+  CHK -->|"yes"| DONE["Return best individual"]
+  CHK -->|"no"| SEL["Selection - roulette, tournament, rank, elitism"]
+  SEL --> CX["Crossover - 1-point, multi-point, uniform"]
+  CX --> MUT["Mutation - random gene change"]
+  MUT --> NEWP["New population replaces old"]
+  NEWP --> FIT
+  </pre>
+  <table><thead><tr><th>Selection strategy</th><th>How it works</th></tr></thead>
+  <tbody>
+    <tr><td>Roulette wheel</td><td>Pick with probability \( p_i = f_i / \sum f_j \) — fitter = bigger wheel slice</td></tr>
+    <tr><td>Tournament</td><td>Randomly sample a subset (size k), take the fittest; repeat</td></tr>
+    <tr><td>Rank</td><td>Probability from fitness <i>rank</i>, not raw value (robust to outliers)</td></tr>
+    <tr><td>Elitism</td><td>Copy the best individual(s) unchanged into the next generation</td></tr>
+  </tbody></table>
+
+  <h3>GA worked mini-example (one full generation, maximize f(x) = x² on 5 bits)</h3>
+  <ol class="steps">
+    <li><b>Initial population + fitness:</b>
+      <table><thead><tr><th>Chromosome</th><th>x</th><th>f = x²</th><th>p = f/Σf</th></tr></thead>
+      <tbody><tr><td>01101</td><td>13</td><td>169</td><td>0.14</td></tr>
+      <tr><td>11000</td><td>24</td><td>576</td><td>0.49</td></tr>
+      <tr><td>01000</td><td>8</td><td>64</td><td>0.06</td></tr>
+      <tr><td>10011</td><td>19</td><td>361</td><td>0.31</td></tr></tbody></table>
+      Σf = 1170, average 292.5.</li>
+    <li><b>Roulette selection:</b> expected copies = f/avg → 0.58, 1.97, 0.22, 1.23 → mating pool {01101, 11000, 11000, 10011} (weakest 01000 dies).</li>
+    <li><b>1-point crossover:</b> pair 1 at point 4: 0110|1 × 1100|0 → <b>01100</b> (12), <b>11001</b> (25). Pair 2 at point 2: 11|000 × 10|011 → <b>11011</b> (27), <b>10000</b> (16).</li>
+    <li><b>Mutation:</b> flip a random bit with small probability (say none fires this generation).</li>
+    <li><b>New fitness:</b> 144, 625, 729, 256 → Σ = 1754 (was 1170); best improved 576 → <b>729</b>. One generation visibly improved the population.</li>
+  </ol>
+  <div class="mnemonic">GA order every single time: <b>Encode → Populate → Fitness → Select → Crossover → Mutate → Repeat</b>. In SP2 Q4 the examiner explicitly wants these as numbered, titled steps.</div>
+
+  <h3>Ant Colony Optimization</h3>
+  <div class="card"><p>Population of ants builds solutions on a graph edge-by-edge; ants communicate <b>indirectly through pheromone</b> (stigmergy). Loop: Initialization → Construction (probabilistic next-node choice) → Pheromone update (evaporation + deposit) → optional daemon actions (local search, elitism). Stop at a preset iteration count.</p></div>
+  <div class="formula">
+    <b>Next-transition probability</b> of ant k going i → j (j unvisited): \[ P_{ij} = \frac{(\tau_{ij})^{\alpha}\,(\eta_{ij})^{\beta}}{\sum_{h \notin visit_k} (\tau_{ih})^{\alpha}\,(\eta_{ih})^{\beta}}, \qquad \eta_{ij} = \frac{1}{\text{cost}(i,j)} \]
+    <b>Pheromone update:</b> \[ \tau_{ij}^{new} = (1-\rho)\,\tau_{ij}^{old} + \Delta\tau_{ij}^{k}, \qquad \Delta\tau_{ij}^{k} = \frac{Q}{f_k}\ \text{if ant k used edge } (i,j),\ \text{else } 0 \]
+    ρ ∈ (0,1) = evaporation coefficient, Q = constant, f<sub>k</sub> = route cost of ant k.
+  </div>
+  <div class="key-point"><b>α</b> = importance of pheromone intensity (trust the colony's learned trails → exploitation). <b>β</b> = importance of heuristic desirability 1/cost (trust the map → greedy). α = 0 → plain greedy nearest-neighbour; β = 0 → pheromone-only, early random choices then <b>stagnation</b>. <b>Evaporation</b> (1−ρ factor) forgets old/bad trails → keeps exploration alive and prevents premature convergence; <b>deposit</b> Q/f<sub>k</sub> reinforces short tours more (smaller f<sub>k</sub> → bigger deposit) → exploitation.</div>
+  <div class="example"><b>Slide TSP, one step (verified):</b> ant at city 4, α=0.5, β=0.75, ρ=0.1, Q=100. Using τ₄₁=0.35, τ₄₂=0.39, τ₄₃=0.32, τ₄₅=0.68 and distances 69, 28, 72, 49: P₄₁=0.1723, <b>P₄₂=0.3577 (max → go to 2)</b>, P₄₃=0.1596, P₄₅=0.3104. Full tour 4–2–3–5–1–4 has f<sub>k</sub> = 28+39+62+72+69 = 270, so each tour edge gets Δτ = 100/270 ≈ 0.37, e.g. τ₄₂ ← 0.9 × 0.39 + 0.37 ≈ <b>0.72</b>.</div>
+
+  <h2 id="s6">Session 6 — Neural Architecture Search &amp; Neuro-Evolution <span class="chip">S6</span></h2>
+
+  <h3>Why NAS, and what is neuroevolution?</h3>
+  <div class="card">
+    <p><b>Human bottleneck:</b> the space of layer types, connections and hyperparameters is vast; manual trial-and-error does not scale. <b>NAS</b> automates architecture design. <b>Neuroevolution</b> = use genetic algorithms to evolve neural networks: create a population of networks → train each → fitness = validation performance → select best → produce new networks via mutation + crossover → repeat. <b>Bilevel optimization:</b> evolution searches the <i>architecture</i> (DNA/topology); gradient descent learns the <i>weights</i> inside each candidate.</p>
+  </div>
+
+  <h3>NEAT → DeepNEAT → CoDeepNEAT</h3>
+  <table><thead><tr><th></th><th>NEAT</th><th>DeepNEAT</th><th>CoDeepNEAT</th></tr></thead>
+  <tbody>
+    <tr><td>A node is…</td><td>one neuron</td><td>one whole <b>layer</b> (type + hyperparameters: filters, kernel, activation)</td><td>a placeholder for a <b>module species</b> in a blueprint</td></tr>
+    <tr><td>Edges…</td><td>connections with weights</td><td>data flow between layers (<b>no weights stored</b>)</td><td>blueprint edges = data flow between modules</td></tr>
+    <tr><td>Key ideas</td><td>start minimal and grow ("augmenting topologies"); <b>innovation numbers</b> align genes in crossover; <b>speciation</b> protects new designs</td><td>evolves deep multi-layer nets; concatenate/sum multiple inputs, pool on size mismatch</td><td><b>two co-evolving populations</b>: blueprints (macro skeleton) + modules (reusable sub-networks); mirrors ResNet/GoogLeNet-style repeated blocks</td></tr>
+    <tr><td>Limitation</td><td>fine for small nets, cannot design layered deep nets</td><td>outputs tend to be random/unstructured; no reusable blocks</td><td>—</td></tr>
+  </tbody></table>
+  <div class="key-point"><b>Assembly (phenotype construction):</b> pick a blueprint → for each blueprint node choose a module from that node's species → replace nodes with modules → connect along blueprint edges → train the assembled net. <b>Shared fitness:</b> the assembled network's score is credited back to the blueprint AND every participating module, so both populations improve together.</div>
+  <div class="example"><b>CoDeepNEAT one iteration (slide example, image captioning):</b>
+    <ol class="steps">
+      <li>Modules M1 = CNN extractor, M2 = LSTM, M3 = Dense+Softmax; blueprints B1 = [M1→M2→M3], B2 = [M1→M1→M3].</li>
+      <li>Phenotype: Image → CNN → LSTM → Dense+Softmax → caption.</li>
+      <li>Fitness = BLEU: N1 = 0.71, N2 = 0.88, N3 = 0.64. Best = N2.</li>
+      <li>Roulette selection: total 2.23 → P(N1)=0.318, P(N2)=0.395, P(N3)=0.287 → parents N2, N1.</li>
+      <li>1-point crossover after module 1: CNN→LSTM→Dense × CNN→CNN→Dense → children CNN→CNN→Dense and CNN→LSTM→Dense.</li>
+      <li>Mutation: child 1 filter 3×3 → 5×5 (larger patterns); child 2 LSTM → LSTM(256) (better sequences).</li>
+      <li>Re-evaluate: mutated child 2 hits 94% → becomes the new best; loop continues (evaluate → select → crossover → mutate).</li>
+    </ol></div>
+
+  <h2 id="s7">Session 7 — Adversarial Search &amp; Minimax <span class="chip">S7</span></h2>
+
+  <h3>Games as search</h3>
+  <div class="card">
+    <p><b>Adversarial search</b> = search where two or more agents have conflicting goals; my best move must anticipate the opponent's best reply. Formal game description (= PSA components for games): <b>Initial state S₀, PLAYER(s), ACTIONS(s), RESULT(s,a), TERMINAL-TEST(s), UTILITY(s,p)</b> (e.g. win +1, draw 0, loss −1). <b>Two-player zero-sum:</b> one player's gain = other's loss; <b>MAX</b> maximizes the score, <b>MIN</b> minimizes it. Game-tree levels alternate MAX/MIN.</p>
+    <p>vs normal search: ≥2 agents, environment is strategic not passive, next state depends on <b>both</b> players' actions, goal is to win/maximize utility rather than reach a state.</p>
+  </div>
+
+  <h3>Minimax algorithm + worked trace</h3>
+  <div class="mnemonic">Work <b>bottom-up</b>. At a MIN level take the <b>smallest</b> child; at a MAX level take the <b>largest</b>. The root value is MAX's <b>guaranteed</b> outcome against a perfect opponent — the best <i>worst case</i>.</div>
+  <pre class="mermaid">
+flowchart TD
+  A["A MAX = 2"] --> B["B MIN = -1"]
+  A --> C["C MIN = 2 chosen"]
+  B --> D["D MAX = 8"]
+  B --> E["E MAX = -1"]
+  C --> F["F MAX = 2"]
+  C --> G["G MAX = 4"]
+  D --> D1["-1"]
+  D --> D2["8"]
+  E --> E1["-3"]
+  E --> E2["-1"]
+  F --> F1["2"]
+  F --> F2["1"]
+  G --> G1["-3"]
+  G --> G2["4"]
+  </pre>
+  <ol class="steps">
+    <li>D = max(−1, 8) = 8; E = max(−3, −1) = −1 (MAX level above leaves).</li>
+    <li>B = min(8, −1) = <b>−1</b> (MIN picks the worst for MAX).</li>
+    <li>F = max(2, 1) = 2; G = max(−3, 4) = 4.</li>
+    <li>C = min(2, 4) = <b>2</b>.</li>
+    <li>Root A = max(−1, 2) = <b>2</b> → MAX plays toward C. </li>
+  </ol>
+  <div class="warn">Classic mistake: "MAX should choose the branch containing the biggest leaf." Wrong — after MAX moves, <b>MIN replies</b>. In the slide mini-tree with leaves (+3,+5) and (−2,+4): left MIN = min(3,5) = +3, right MIN = min(−2,4) = −2, root = max(3,−2) = <b>+3</b>. MAX can never "reach" the +5. Minimax properties: complete on finite trees, optimal against an optimal opponent, time O(b^m), space O(bm) (depth-first).</div>
+
+  <h3>Static evaluation functions</h3>
+  <div class="card">
+    <p>Full-tree search is impossible for chess-sized games, so we search to a <b>depth limit</b> and apply a <b>static evaluation function</b> to the cutoff states: it scores a board <i>as it stands</i>, without further search. A good eval: higher = better for MAX, lower = better for MIN, <b>fast to compute</b>, correlates with winning chance. Usual shape = weighted features:</p>
+  </div>
+  <div class="formula">\[ Eval(s) = w_1 f_1(s) + w_2 f_2(s) + \dots + w_n f_n(s) \] Chess slide example: material (+5) + king safety (+2) + mobility (+1) + board control (+2) = <b>+10</b> → good for White/MAX. Simplest version: Score = MAX pieces − MIN pieces.</div>
+  <div class="example"><b>Castle Battle (slide exercise, solved):</b> Eval = 2·SoldierAdv + 3·GateDamage + 2·MAXSafety + 4·SupplyControl.
+    <table><thead><tr><th>Leaf</th><th>Features (SA, GD, MS, SC)</th><th>Eval</th></tr></thead>
+    <tbody>
+      <tr><td>L1</td><td>2, 3, 2, 0</td><td>4+9+4+0 = 17</td></tr>
+      <tr><td>L2</td><td>1, 4, 0, 1</td><td>2+12+0+4 = 18</td></tr>
+      <tr><td>M1</td><td>3, 2, 3, 0</td><td>6+6+6+0 = 18</td></tr>
+      <tr><td>M2</td><td>1, 3, 1, 2</td><td>2+9+2+8 = 21</td></tr>
+      <tr><td>R1</td><td>2, 2, 2, 1</td><td>4+6+4+4 = 18</td></tr>
+      <tr><td>R2</td><td>0, 5, 0, 1</td><td>0+15+0+4 = 19</td></tr>
+    </tbody></table>
+    MIN replies: Left = min(17,18) = 17; Main = min(18,21) = 18; Right = min(18,19) = 18. Root MAX = max(17,18,18) = <b>18</b> → attack the Main Gate (or Right — tie).</div>
+
+  <h2 id="s8">Session 8 — Alpha-Beta Pruning &amp; Monte Carlo Tree Search <span class="chip">S8</span></h2>
+
+  <h3>Alpha-beta pruning</h3>
+  <div class="card">
+    <p>Improved minimax: <b>identical final value</b>, but skips subtrees that cannot change the decision. Maintain two bounds down the tree: <b>α = best (highest) value MAX is already guaranteed</b> on the path; <b>β = best (lowest) value MIN is already guaranteed</b>. Initialize α = −∞, β = +∞ at the root. MAX nodes raise α; MIN nodes lower β. <b>Prune the remaining children the moment α ≥ β</b> — the principle: if a player has a better option at an ancestor, this node will never actually be reached.</p>
+  </div>
+  <div class="mnemonic">α = MAX's floor, β = MIN's ceiling. The moment the floor meets or crosses the ceiling (α ≥ β) the room collapses — stop looking at the remaining siblings. α-cutoffs happen at MIN nodes, β-cutoffs at MAX nodes.</div>
+  <pre class="mermaid">
+flowchart TD
+  A["A MAX = 6"] --> B["B MIN = 6"]
+  A --> C["C MIN = 2 cutoff fires here"]
+  B --> D["D MAX = 6"]
+  B --> E["E MAX = 8"]
+  C --> F["F MAX = 2"]
+  C --> G["G PRUNED entirely"]
+  D --> L1["6"]
+  D --> L2["5"]
+  E --> L3["8"]
+  E --> L4["10 PRUNED"]
+  F --> L5["2"]
+  F --> L6["1"]
+  G --> L7["9 never seen"]
+  G --> L8["12 never seen"]
+  </pre>
+  <ol class="steps">
+    <li>Root A (MAX): α=−∞, β=+∞. Descend to B (MIN) → D (MAX).</li>
+    <li><b>D:</b> leaf 6 → v=6, α=6; leaf 5 → v stays 6. D returns 6.</li>
+    <li><b>B (MIN):</b> v=6, β=6 (α still −∞ → continue to E).</li>
+    <li><b>E (MAX)</b> inherits α=−∞, β=6. Leaf 8 → v=8, α=8. Now <b>α(8) ≥ β(6) → PRUNE leaf 10</b> (E is already ≥8; MIN at B will never pick E over 6). E returns 8.</li>
+    <li><b>B:</b> min(6, 8) = 6 → B returns 6. Root: <b>α = 6</b>.</li>
+    <li><b>C (MIN)</b> inherits α=6, β=+∞ → F (MAX, α=6): leaf 2 → v=2; leaf 1 → v=2. F returns 2.</li>
+    <li><b>C:</b> v=2, β=2. Check: <b>β(2) ≤ α(6) → PRUNE G</b> — leaves 9 and 12 are never evaluated (C ≤ 2 while MAX already has 6 at the root).</li>
+    <li>Root A = max(6, 2) = <b>6</b>; best move = toward B. Pruned: leaf 10 (α-cutoff inside E) + whole subtree G (3 of 8 leaves skipped). Same answer minimax would give.</li>
+  </ol>
+  <div class="warn">Two exam traps: (1) alpha-beta <b>never changes the root value or the chosen move</b> — only the work done; if asked "does pruning affect the result?" the answer is NO. (2) <b>How much is pruned depends on move ordering.</b> Perfect ordering (best child first) examines ≈ O(b^{m/2}) nodes — doubling the searchable depth; worst-case ordering prunes nothing. When asked "which branches are pruned", always state the α/β values and the exact α ≥ β comparison that fired.</div>
+
+  <h3>Monte Carlo Tree Search</h3>
+  <div class="card">
+    <p>A heuristic, probabilistic search that <b>needs no evaluation function</b> — it estimates state values from random playouts. Naive Monte-Carlo (simulate every move many times) is far too slow (Go: ≈25 evals/sec vs chess's 1M); MCTS fixes this by growing the tree <b>asymmetrically toward promising moves</b>, balancing <b>exploitation</b> (high win-rate nodes) and <b>exploration</b> (rarely tried nodes). Preconditions (combinatorial game): two players, turn-taking, finite well-defined moves, perfect information — chess, checkers, Go, tic-tac-toe.</p>
+  </div>
+  <pre class="mermaid">
+flowchart LR
+  P1["1. Selection - descend tree picking child with highest UCB1"] --> P2["2. Expansion - add one unexplored child node"]
+  P2 --> P3["3. Simulation - random rollout to a terminal state"]
+  P3 --> P4["4. Backpropagation - update visit count n and win score w on the path"]
+  P4 --> P1
+  </pre>
+  <div class="formula">\[ UCB1(i) = \underbrace{\frac{w_i}{n_i}}_{\text{exploitation: win rate}} + \underbrace{c\,\sqrt{\frac{\ln N}{n_i}}}_{\text{exploration bonus}} \] w<sub>i</sub> = wins through child i, n<sub>i</sub> = visits of i, N = visits of the parent, c ≈ √2. An unvisited child (n=0) has UCB1 = ∞ → <b>every option is tried at least once</b>.</div>
+  <div class="example"><b>UCB1 selection step (c = √2 ≈ 1.414, parent N = 10, ln 10 ≈ 2.303):</b>
+    <table><thead><tr><th>Child</th><th>w/n</th><th>Exploit</th><th>Explore bonus</th><th>UCB1</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>6/4</td><td>1.50</td><td>1.414·√(2.303/4) = 1.07</td><td><b>2.57 ← selected</b></td></tr>
+      <tr><td>B</td><td>3/5</td><td>0.60</td><td>1.414·√(2.303/5) = 0.96</td><td>1.56</td></tr>
+      <tr><td>C</td><td>0/1</td><td>0.00</td><td>1.414·√(2.303/1) = 2.15</td><td>2.15</td></tr>
+    </tbody></table>
+    A wins on exploitation; note C beats B purely on the exploration bonus despite 0 wins. After A's subtree is simulated (say rollout = win), backpropagation does n←n+1 on every node of the path and w←w+1 for the winning player's nodes; after the budget, play the child with the most visits / best win rate.</div>
+  <div class="key-point">MCTS vs alpha-beta: no hand-crafted evaluation needed, <b>anytime</b> (stop whenever, use best stats so far), tree grows asymmetrically, converges toward minimax with enough simulations; alpha-beta is exact to its depth but needs a good static eval and full-width search. AlphaGo = MCTS + learned networks.</div>
+</section>
+
+<section id="paper">
+  <h2>📝 Solved Sample Papers (Both Official Sets)</h2>
+
+  <h3>Sample Paper 1 (AIMLZG557, 2 hours, 30 marks, closed book)</h3>
+
+  <details class="qa"><summary>Q1. (a) Two AI application domains + their challenges; (b) tree vs graph search + scenario; (c) PSO vs ACO; (d) ACO transition probability and roles of α, β <span class="marks">2+2+2+2 = 8 marks</span></summary><div class="answer">
+    <p><b>(a) Two application domains + challenges.</b></p>
+    <p><b>Healthcare</b> — AI for diagnosis from images/symptoms, treatment recommendation, drug discovery. <i>Challenges:</i> patient-data privacy, biased training data producing biased decisions across race/gender, need for explainability before clinicians trust it, liability when a wrong diagnosis harms a patient, safety-critical standards.</p>
+    <p><b>Automotive / autonomous driving</b> — perception, path planning, self-driving taxis. <i>Challenges:</i> partially observable, stochastic, dynamic, continuous environment; rare edge cases cannot all be trained for; real-time safety-critical decisions; ethical choices in unavoidable-accident scenarios; regulation and public trust. (Other acceptable pairs: finance — fraud detection vs adversarial behaviour, explainable credit decisions, regulatory bias concerns; cybersecurity — detecting attacks vs AI-empowered malware/phishing.)</p>
+    <p><b>(b) Tree search vs graph search.</b> Tree search keeps <b>no memory of visited states</b>: the same state may be generated and expanded many times via different paths; it can loop forever on cycles but needs no extra memory. Graph search keeps an <b>explored/CLOSED set</b> (and checks the frontier), so each state is expanded at most once — more memory, far less redundant work. <i>Scenario where graph search is more suitable:</i> route finding on a city road network (or a grid/8-puzzle): many roads reach the same junction, and cycles abound; tree search would re-expand junctions exponentially while graph search visits each junction once.</p>
+    <p><b>(c) PSO vs ACO (both population-based metaheuristics).</b></p>
+    <table><thead><tr><th>Aspect</th><th>PSO</th><th>ACO</th></tr></thead><tbody>
+      <tr><td>Inspiration</td><td>Bird flocking / fish schooling</td><td>Ant foraging with pheromone trails</td></tr>
+      <tr><td>Solution building</td><td>Particles hold complete solutions and <b>move</b> in continuous space using velocity updated toward personal best and global best</td><td>Ants <b>construct</b> solutions component-by-component on a graph using probabilistic edge choices</td></tr>
+      <tr><td>Information sharing</td><td>Direct — everyone sees gbest/pbest memory</td><td>Indirect (stigmergy) — through pheromone deposits + evaporation</td></tr>
+      <tr><td>Natural domain</td><td>Continuous optimization (e.g. weights, hyperparameters)</td><td>Discrete/combinatorial problems (TSP, routing, scheduling)</td></tr>
+      <tr><td>Common ground</td><td colspan="2">Population-based, stochastic, derivative-free, iterate toward optimum, balance exploration/exploitation, no optimality guarantee</td></tr>
+    </tbody></table>
+    <p><b>(d) ACO transition probability.</b> The probability that ant k located at node i moves next to an unvisited node j:</p>
+    <p>\[ P_{ij} = \frac{(\tau_{ij})^{\alpha} (\eta_{ij})^{\beta}}{\sum_{h \notin visit_k} (\tau_{ih})^{\alpha} (\eta_{ih})^{\beta}}, \qquad \eta_{ij} = 1/\text{cost}(i,j) \]</p>
+    <p><b>α (pheromone importance):</b> weights the learned collective experience τ. Large α → ants strongly follow existing trails (exploitation; risk of premature convergence/stagnation); α = 0 → pheromone ignored, search degenerates to a greedy nearest-neighbour heuristic. <b>β (heuristic importance):</b> weights the problem-knowledge desirability η = 1/cost. Large β → greedy, short edges dominate; β = 0 → only pheromone drives choice, early behaviour is nearly random and the colony can lock onto a mediocre tour.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2. Warehouse robot on a 4×4 grid, A*: (a) search tree for 2 levels, (b) g/h/f of all generated nodes, (c) IDA* — first 3 CLOSED-list updates <span class="marks">3+3+3 = 9 marks</span></summary><div class="answer">
+    <p><b>Setup.</b> Start C1 (S), dock C4 (DV), blocked A3. Items at A1, B2, C3, D1 (4 items). <b>Stated assumptions</b> (write yours on the answer sheet — the paper allows it): cost of a move = cost of the cell entered: SP = +12, It = −8 (reward), E = +1, plain/already-collected/DV = +1; a state = (robot cell, set of items still on the board); h(n) = Manhattan(robot, C4) + (#remaining items) + (#SP cells adjacent to robot in the resulting state).</p>
+    <p><b>(a) + (b) Search tree, 2 levels, with g/h/f.</b> Level 0: robot C1, g = 0; h = Manhattan(3) + items(4) + adjSP(1, cell B1) = <b>8</b>; f = 8. Moves from C1: Up/Down/Right (Left is off-grid).</p>
+    <table><thead><tr><th>Lvl</th><th>Action → cell (type)</th><th>g</th><th>h = Manh + items + adjSP</th><th>f = g + h</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Up → B1 (SP)</td><td>+12 = 12</td><td>4 + 4 + 0 = 8</td><td><b>20</b></td></tr>
+      <tr><td>1</td><td>Down → D1 (It, collected)</td><td>−8</td><td>4 + 3 + 1 = 8</td><td><b>0</b></td></tr>
+      <tr><td>1</td><td>Right → C2 (E)</td><td>+1 = 1</td><td>2 + 4 + 1 = 7</td><td><b>8</b></td></tr>
+      <tr><td>2</td><td>B1 → Up → A1 (It)</td><td>12−8 = 4</td><td>5 + 3 + 1 = 9</td><td>13</td></tr>
+      <tr><td>2</td><td>B1 → Down → C1 (plain)</td><td>12+1 = 13</td><td>3 + 4 + 1 = 8</td><td>21</td></tr>
+      <tr><td>2</td><td>B1 → Right → B2 (It)</td><td>12−8 = 4</td><td>3 + 3 + 1 = 7</td><td>11</td></tr>
+      <tr><td>2</td><td>D1 → Up → C1 (plain)</td><td>−8+1 = −7</td><td>3 + 3 + 1 = 7</td><td><b>0</b></td></tr>
+      <tr><td>2</td><td>D1 → Right → D2 (SP)</td><td>−8+12 = 4</td><td>3 + 3 + 1 = 7</td><td>11</td></tr>
+      <tr><td>2</td><td>C2 → Up → B2 (It)</td><td>1−8 = −7</td><td>3 + 3 + 1 = 7</td><td><b>0</b></td></tr>
+      <tr><td>2</td><td>C2 → Down → D2 (SP)</td><td>1+12 = 13</td><td>3 + 4 + 1 = 8</td><td>21</td></tr>
+      <tr><td>2</td><td>C2 → Left → C1 (plain)</td><td>1+1 = 2</td><td>3 + 4 + 1 = 8</td><td>10</td></tr>
+      <tr><td>2</td><td>C2 → Right → C3 (It)</td><td>1−8 = −7</td><td>1 + 3 + 1 = 5</td><td><b>−2</b> (best)</td></tr>
+    </tbody></table>
+    <p>Sample h working (C2 → C3): robot C3, Manhattan to C4 = 1; items left {A1, B2, D1} = 3; neighbours of C3 are B3(E), D3(SP), C2(E), C4(DV) → adjSP = 1; h = 1+3+1 = 5. ✔ Collecting items drives g down (−8), so item cells dominate the frontier — exactly what the heuristic designer intended.</p>
+    <p><b>(c) IDA*, first 3 CLOSED updates.</b> IDA* = depth-first search with an f-cost threshold; initial threshold = f(start) = <b>8</b>; any child with f &gt; 8 is cut and its f recorded for the next threshold. Child order Up, Down, Left, Right. (C1′ denotes the state "robot back at C1, item D1 already collected" — a different state from the start.)</p>
+    <ol class="steps">
+      <li>Expand C1 (f = 8 ≤ 8). <b>CLOSED = {C1}</b>. Children: B1 f=20 → cut (exceeds 8); D1 f=0 → OPEN; C2 f=8 → OPEN. OPEN = {D1(0), C2(8)}.</li>
+      <li>DFS goes deeper on D1 (f = 0). <b>CLOSED = {C1, D1}</b>. Children: C1′ f=0 → OPEN; D2 f=11 → cut. OPEN = {C1′(0), C2(8)}.</li>
+      <li>Expand C1′ (f = 0). <b>CLOSED = {C1, D1, C1′}</b>. Children: B1′ g=5, h=7, f=12 → cut; D1″ (empty now) g=−6, h=8, f=2 → OPEN; C2′ g=−6, h=6, f=0 → OPEN. OPEN = {D1″(2), C2′(0), C2(8)}.</li>
+    </ol>
+    <p>If this threshold round failed, the next threshold = smallest cut f = min(20, 11, 12) = <b>11</b>.</p>
+    <div class="warn">Negative step costs (the −8 item reward) technically break the optimality guarantees of A*/IDA* (g can decrease, so f is not monotone). The exam only wants correct mechanics, but adding one line noting this earns credit.</div>
+  </div></details>
+
+  <details class="qa"><summary>Q3. Automated Quality Control System: (a) complete problem formulation, (b) PEAS, (c) environment dimensions with ≤30-word justifications <span class="marks">2+2+2 = 6 marks</span></summary><div class="answer">
+    <p><b>(a) Problem formulation (5 components).</b></p>
+    <ol class="steps">
+      <li><b>Initial state:</b> a new, uninspected component arriving at a sensor checkpoint on the conveyor; logs/alert counters at current values.</li>
+      <li><b>Actions:</b> capture sensor readings (crack, alignment, solder, voltage); compare with the standards database; classify Accept/Reject; actuate diverter to Reject bin; pass to Packaging; write log; raise alert if defect rate &gt; threshold.</li>
+      <li><b>Transition model:</b> inspecting updates the component's status (unknown → pass/fail); diverting moves it to the Reject bin; passing moves it to Packaging; logging/alerting update the system records.</li>
+      <li><b>Goal test:</b> the component is correctly routed (defect-free → Packaging, defective → Reject bin) and logged; alert raised iff threshold exceeded.</li>
+      <li><b>Path cost:</b> inspection time/energy per component plus penalty for misclassification (false accept being costliest) — minimize per-component cost.</li>
+    </ol>
+    <p><b>(b) PEAS.</b></p>
+    <table><thead><tr><th>P</th><th>E</th><th>A</th><th>S</th></tr></thead><tbody><tr>
+      <td>% components correctly classified; low false-accept/false-reject rate; throughput; timely alerts when defect rate exceeds threshold</td>
+      <td>Conveyor belt, components, defect-standards database, Reject bin, Packaging line, factory conditions</td>
+      <td>Conveyor diverters, belt controls, alert/alarm system, log writer</td>
+      <td>Cameras and AI sensors at checkpoints: crack detectors, alignment sensors, solder-point detectors, voltage meters</td>
+    </tr></tbody></table>
+    <p><b>(c) Environment dimensions (justification ≤30 words each).</b></p>
+    <table><thead><tr><th>Dimension</th><th>Value + justification</th></tr></thead><tbody>
+      <tr><td>Observability</td><td><b>Partially observable</b> — sensors only see surfaces at fixed checkpoints; internal defects or regions between checkpoints are hidden.</td></tr>
+      <tr><td>Determinism</td><td><b>Stochastic</b> — sensor noise and random defect occurrence mean identical actions can yield different readings/outcomes.</td></tr>
+      <tr><td>Episodic?</td><td><b>Episodic</b> — each component is classified independently; the decision on one component does not affect the next.</td></tr>
+      <tr><td>Static?</td><td><b>Dynamic</b> — the belt keeps moving and new components keep arriving while the system is deciding.</td></tr>
+      <tr><td>Discrete?</td><td><b>Continuous percepts, discrete decisions</b> — voltages/images are continuous signals, but the action space (Accept/Reject/alert) is a finite, discrete set.</td></tr>
+      <tr><td>Agents</td><td><b>Single agent</b> — one integrated QC system acts; the belt and components do not pursue goals.</td></tr>
+    </tbody></table>
+  </div></details>
+
+  <details class="qa"><summary>Q4. GA for nurse scheduling (5 nurses × 3 shifts, 15-bit chromosome): (a) 4 chromosomes + fitness, (b) one full iteration — tournament(2), 1-point crossover, single bit-flip <span class="marks">3+4 = 7 marks</span></summary><div class="answer">
+    <p><b>Encoding and fitness (state your design).</b> Bit b(i,j) = 1 means nurse i works shift type j every weekday; bits 1–3 = N1(M,E,N), 4–6 = N2, …, 13–15 = N5. One shift type = 5 shifts/week (OK); two or more types = ≥10 shifts/week → <b>overworked</b>. Fitness (maximize): <b>F = 10·C − 8·V</b>, where C = number of the 3 shift types covered by ≥1 nurse (0–3) and V = number of overworked nurses. Max F = 30 (full coverage, nobody overworked).</p>
+    <p><b>(a) Four random chromosomes.</b></p>
+    <table><thead><tr><th>Chromosome (N1|N2|N3|N4|N5)</th><th>Schedule</th><th>C</th><th>V</th><th>F</th></tr></thead>
+    <tbody>
+      <tr><td>C1 = 100 100 010 000 000</td><td>N1:M, N2:M, N3:E</td><td>2 (M,E)</td><td>0</td><td><b>20</b></td></tr>
+      <tr><td>C2 = 110 000 000 001 000</td><td>N1:M+E (overworked), N4:N</td><td>3</td><td>1</td><td><b>22</b></td></tr>
+      <tr><td>C3 = 000 000 100 100 100</td><td>N3:M, N4:M, N5:M</td><td>1 (M)</td><td>0</td><td><b>10</b></td></tr>
+      <tr><td>C4 = 001 010 000 000 001</td><td>N1:N, N2:E, N5:N</td><td>2 (E,N)</td><td>0</td><td><b>20</b></td></tr>
+    </tbody></table>
+    <p><b>(b) One full iteration.</b></p>
+    <ol class="steps">
+      <li><b>Selection — tournament of 2.</b> Tournament 1: {C1 (20), C3 (10)} → winner <b>C1</b>. Tournament 2: {C2 (22), C4 (20)} → winner <b>C2</b>. Parents = C1, C2. (Tournament: randomly pick 2, keep the fitter.)</li>
+      <li><b>Crossover — 1-point after bit 6</b> (end of N2's genes):<br>
+        C1 = 100100 | 010000000 and C2 = 110000 | 000001000<br>
+        → <b>Offspring O1 = 100 100 000 001 000</b> (N1:M, N2:M, N4:N) → C=2 (M,N), V=0, <b>F = 20</b><br>
+        → <b>Offspring O2 = 110 000 010 000 000</b> (N1:M+E over, N3:E) → C=2 (M,E), V=1, <b>F = 12</b></li>
+      <li><b>Mutation — single bit flip.</b> O1: flip bit 8 (N3's Evening bit 0→1) → <b>100 100 010 001 000</b>: N1:M, N2:M, N3:E, N4:N → C = 3, V = 0 → <b>F = 30 — a feasible full-coverage schedule!</b> O2: flip bit 2 (N1's Evening 1→0) → <b>100 000 010 000 000</b>: N1:M, N3:E → C=2, V=0 → <b>F = 20</b> (mutation removed the overwork penalty).</li>
+      <li><b>Result of generation 1:</b> offspring fitness 30 and 20 vs parents 20 and 22 — population improved; O1 meets the "all shifts covered, nobody overworked" target, so the GA can terminate at the next fitness check.</li>
+    </ol>
+  </div></details>
+
+  <h3>Sample Paper 2 (ZG557 Makeup, 1.5 hours, 30 marks, closed book)</h3>
+
+  <details class="qa"><summary>Q1. (a) Turing test for/against; (b)(c) forward vs backward search scenarios; (d) farmer–wolf–goat–cabbage state representation + node structure; (e) DFS or BFS? <span class="marks">1.5+1.5+1.5+2+1.5 = 8 marks</span></summary><div class="answer">
+    <p><b>(1-a) Turing test.</b> <i>For:</i> it is an objective, behavioural, operational test — intelligence is judged by indistinguishable performance, with no need to define or inspect internal thinking. <i>Against:</i> it is not reproducible, constructive or mathematically analyzable, and it rewards imitation/deception rather than intelligence (Eugene Goostman "passed" by posing as a 13-year-old; a system could also fail for answering too fast or too perfectly).</p>
+    <p><b>(1-b) Verify Dr. Rajiv's cousin claim → BACKWARD (goal-driven) search.</b> The claimed common ancestor is unknown, so you cannot start a forward search from it. Start from the two known people (the claim/goal side) and trace <b>parent links backward</b>: going up, each person has only 2 parents (branching factor 2) for a few generations until the family trees intersect. Searching forward from some ancestor down through ALL descendants would face a huge branching factor.</p>
+    <p><b>(1-c) Plant-species classifier → FORWARD (data-driven) search.</b> The observed plant features (leaf shape, flower colour…) are the known data; the goal (which species) is unknown among many possibilities. So start from the facts and apply classification rules forward until a species is reached — exactly how identification keys work.</p>
+    <p><b>(1-d) State representation.</b> State = positions of the four entities: a 4-tuple <b>(F, W, G, C)</b>, each ∈ {L, R} (one bit each → 16 combinations, of which only 10 are legal). <b>Start = (L, L, L, L); Goal = (R, R, R, R).</b> Invalid states (pruned by a validity check): wolf with goat without farmer (W = G ≠ F), or goat with cabbage without farmer (G = C ≠ F).</p>
+    <p><b>Node data structure:</b></p>
+    <table><thead><tr><th>Field</th><th>Content</th></tr></thead><tbody>
+      <tr><td>state</td><td>4 bits/chars (F, W, G, C) — bank of each entity</td></tr>
+      <tr><td>parent</td><td>pointer to the node this was generated from (to reconstruct the crossing sequence)</td></tr>
+      <tr><td>action</td><td>what the farmer ferried ∈ {alone, wolf, goat, cabbage}</td></tr>
+      <tr><td>g / path-cost</td><td>number of crossings so far (optionally depth, f-value)</td></tr>
+    </tbody></table>
+    <p><b>(1-e) DFS is preferred</b> (per the official key: "least number of nodes expanded — obvious once the state diagram is drawn"). Reason: after pruning illegal states the legal state graph is tiny (10 states) and almost a single corridor — at most ~2 safe choices per step — with the solution at depth 7. DFS (with repeated-state checking) walks nearly straight to the goal, expanding about as many nodes as the solution length, while BFS must expand every shallower level first and store each one.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q2. (a) Uniform-cost search on the given state space (start A, goal F); (b) is UCS tree or graph search?; (c) if h(n) ≥ ε, are A*'s expanded states a subset of UCS's? <span class="marks">4+2+1 = 7 marks</span></summary><div class="answer">
+    <p><b>Note:</b> the graph figure did not survive the PDF extraction. We solve on a representative 6-node graph (A…F, start A, goal F) that exercises every UCS behaviour the examiner marks: <b>A→B 1, A→C 5, B→C 2, B→D 6, C→D 2, C→E 4, C→F 6, D→F 1</b>. Apply the identical procedure to the printed graph in the exam.</p>
+    <p><b>(2-a) UCS trace.</b> Frontier = priority queue ordered by path cost g (h values printed on the figure are <b>ignored — UCS is uninformed</b>). Goal test at expansion.</p>
+    <ol class="steps">
+      <li>Expand <b>A</b> (g=0) → B(1 via A), C(5 via A). Frontier: B(1), C(5). Explored: {A}.</li>
+      <li>Expand <b>B</b> (1) → C via B costs 1+2 = 3 &lt; 5 → <b>replace C(5) by C(3)</b>; D(7). Frontier: C(3), D(7). Explored: {A, B}.</li>
+      <li>Expand <b>C</b> (3) → D via C costs 3+2 = 5 &lt; 7 → <b>replace D(7) by D(5)</b>; E(7); F(9) generated but NOT returned (goal test only at expansion). Frontier: D(5), E(7), F(9). Explored: {A, B, C}.</li>
+      <li>Expand <b>D</b> (5) → F via D costs 5+1 = 6 &lt; 9 → <b>replace F(9) by F(6)</b>. Frontier: F(6), E(7). Explored: {A, B, C, D}.</li>
+      <li>Expand <b>F</b> (6) → goal test passes → return <b>A→B→C→D→F, cost 6</b> (optimal; E never expanded).</li>
+    </ol>
+    <p>What the examiner wants visible: the g-ordered frontier after every step, the two "cheaper path found → replace frontier entry" events, and goal-test-at-expansion.</p>
+    <p><b>(2-b) UCS as presented in class/AIMA is a GRAPH search.</b> It maintains an explored set and replaces a frontier node when a cheaper path to the same state appears. It must be this way because (i) with cycles, tree-search UCS would re-generate the same states endlessly, and (ii) UCS's optimality argument relies on the invariant that <b>when a node is popped, the cheapest path to it has been found</b> — which requires remembering the best known cost per state and never re-expanding finalized states.</p>
+    <p><b>(2-c) Yes (with h admissible, as A* assumes).</b> Let C* be the optimal cost. A* only expands nodes with f(n) = g(n)+h(n) ≤ C*. Since h(n) ≥ ε &gt; 0, every such node has g(n) ≤ C* − ε &lt; C*. UCS (= A* with h = 0) expands <b>every</b> node with g(n) &lt; C*. Therefore each node A* expands is also expanded by UCS: A*'s expansion set ⊆ UCS's. The strictly positive ε even removes the boundary cases at f = C* that tie-breaking would otherwise decide. (If h were allowed to overestimate, A* could chase a suboptimal solution and the subset claim would not be guaranteed.)</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3. 3-black/3-white sliding-tile puzzle (Move 1: slide cost 1; Move 2: hop over 1–2 tiles, cost = tiles jumped): (a) state-space complexity measures, (b) admissible heuristic + why, (c) A* tree to depth 3 with f/g/h annotations, (d) argue optimality, (e) effect of consistency <span class="marks">3+2+3+2+1 = 11 marks</span></summary><div class="answer">
+    <p><b>Conventions</b> (consistent with the paper's own model answer, which counts "W tiles on the wrong side of each B" and evaluates h(B_WBBWW) = 3+2+2 = 7): goal = all <b>W left of all B</b> (W W W _ B B B, blank anywhere), so a "wrong pair" = a W standing to the <b>right</b> of a B.</p>
+    <p><b>(a) Complexity measures of a state space + values here.</b></p>
+    <table><thead><tr><th>Measure</th><th>Meaning</th><th>Value for this puzzle</th></tr></thead><tbody>
+      <tr><td>Size of state space |S|</td><td>Number of distinct configurations</td><td>7 cells, 3 identical B, 3 identical W, 1 blank → 7!/(3!·3!·1!) = <b>140</b></td></tr>
+      <tr><td>Branching factor b</td><td>Moves available per state</td><td>Blank at position p can be filled from p±1 (slide), p±2 (hop 1), p±3 (hop 2) → <b>3 (blank at an end) to 6 (blank in centre)</b></td></tr>
+      <tr><td>Solution depth d / max depth m</td><td>Shallowest goal / longest path</td><td>Instance-dependent; small (≈ a handful of moves) since |S| = 140</td></tr>
+    </tbody></table>
+    <p><b>(b) Admissible heuristic (the official one).</b> \( h(n) = \sum_{\text{each B}} \#\{\text{W tiles on its wrong side}\} \) — i.e. count (B, W) pairs out of order. Example B _ W B B W W: 3 W's wrong w.r.t. the 1st B, 2 w.r.t. the 2nd, 2 w.r.t. the 3rd → h = 7. <b>Why admissible:</b> sliding into the adjacent blank (cost 1) crosses no tile, so it fixes 0 pairs; hopping over k tiles (cost k, k ≤ 2) changes relative order with at most k tiles, fixing at most k wrong pairs. So every unit of cost repairs <b>at most one</b> wrong pair ⇒ at least h(n) cost is still needed ⇒ h(n) ≤ h*(n), never overestimating. (It is informative, but <b>not monotonic/consistent</b> — its value can jump along a path.)</p>
+    <p><b>(c) A* tree search from start W B W B B W _ (blank assumed at the right end — state the blank position you assume; the figure lost it).</b> h(start): B@2 has W@3,W@6 wrong (2); B@4 has W@6 (1); B@5 has W@6 (1) → h = 4, f = 0+4 = 4.</p>
+    <ol class="steps">
+      <li><b>Expand N0 = W B W B B W _ (g0 h4 f4).</b> Children:
+        <table><thead><tr><th>Move</th><th>State</th><th>g</th><th>h</th><th>f</th></tr></thead><tbody>
+          <tr><td>slide W6→7 (cost 1)</td><td>A: W B W B B _ W</td><td>1</td><td>4</td><td>5</td></tr>
+          <tr><td>hop B5→7 over W6 (cost 1)</td><td><b>B: W B W B _ W B</b></td><td>1</td><td>3</td><td><b>4</b></td></tr>
+          <tr><td>hop B4→7 over B5,W6 (cost 2)</td><td>C: W B W _ B W B</td><td>2</td><td>3</td><td>5</td></tr>
+        </tbody></table></li>
+      <li><b>Expand B (lowest f = 4).</b> Blank at 5 → five children:
+        <table><thead><tr><th>Move</th><th>State</th><th>g</th><th>h</th><th>f</th></tr></thead><tbody>
+          <tr><td>slide B4→5</td><td>B1: W B W _ B W B (same state as C, other path)</td><td>2</td><td>3</td><td>5</td></tr>
+          <tr><td>slide W6→5</td><td>B2: W B W B W _ B</td><td>2</td><td>3</td><td>5</td></tr>
+          <tr><td>hop W3→5 over B4</td><td>B3: W B _ B W W B</td><td>2</td><td>4</td><td>6</td></tr>
+          <tr><td>hop B7→5 over W6</td><td>B4: W B W B B W _ (start again — tree search re-generates it)</td><td>2</td><td>4</td><td>6</td></tr>
+          <tr><td>hop B2→5 over W3,B4 (cost 2)</td><td><b>B5: W _ W B B W B</b></td><td>3</td><td>2</td><td><b>5</b></td></tr>
+        </tbody></table></li>
+      <li><b>Expand B5</b> (f = 5 tie with A, C, B1, B2 — break ties toward the smallest h / deepest g). Blank at 2 → depth-3 children:
+        <table><thead><tr><th>Move</th><th>State</th><th>g</th><th>h</th><th>f</th></tr></thead><tbody>
+          <tr><td>slide W1→2</td><td>_ W W B B W B</td><td>4</td><td>2</td><td>6</td></tr>
+          <tr><td>slide W3→2</td><td>W W _ B B W B</td><td>4</td><td>2</td><td>6</td></tr>
+          <tr><td>hop B4→2 over W3</td><td>W B W _ B W B (duplicate of C/B1)</td><td>4</td><td>3</td><td>7</td></tr>
+          <tr><td>hop B5→2 over B4,W3 (cost 2)</td><td>W B W B _ W B (duplicate of B, now g = 5)</td><td>5</td><td>3</td><td>8</td></tr>
+        </tbody></table>
+      Depth 3 reached without a goal (goal needs h = 0) → stop as instructed. Every node above carries its g/h/f — that is what the 3 marks are for.</li>
+    </ol>
+    <p><b>(d) Optimality argument.</b> h is admissible (part b). For A* tree search with an admissible heuristic: when a goal node G is selected for expansion, f(G) = g(G). Suppose g(G) &gt; C* (suboptimal). Some frontier node n on an optimal path would then satisfy f(n) = g(n) + h(n) ≤ C* &lt; f(G), so A* would have expanded n first — contradiction. Hence the first goal A* expands is an optimal solution; A* expands nodes in non-decreasing f order and never returns a path dearer than C*.</p>
+    <p><b>(e) If h were also consistent:</b> the <b>solution would be the same</b> (same optimal cost) — consistency adds nothing to the final answer for tree search. What changes is the <i>process</i>: f becomes non-decreasing along every path, so even <b>graph search</b> is safely optimal without ever re-opening closed nodes, and the first expansion of any state is already via its cheapest path. So: no change in the solution; only efficiency/implementation guarantees improve.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q4. Solve 2a + 7b − 5c + d = 0 (a,b,c,d ∈ [−20,20]) with a GA — show all steps of the first iteration, numbered and titled <span class="marks">4 marks</span></summary><div class="answer">
+    <ol class="steps">
+      <li><b>Step 1 — Representation (encoding).</b> Chromosome = list of 4 integers [a, b, c, d], each in [−20, 20]. E.g. [3, 2, 3, 1] means a=3, b=2, c=3, d=1.</li>
+      <li><b>Step 2 — Generate initial population</b> (k = 4, random): P1 = [3, 2, 3, 1], P2 = [−2, 4, 3, 2], P3 = [5, −1, 0, 4], P4 = [1, 1, 2, 0].</li>
+      <li><b>Step 3 — Fitness function.</b> Error E = 2a + 7b − 5c + d; we want E = 0, so maximize fitness \( F = \frac{1}{1 + |E|} \) (F = 1 ⟺ solution).
+        <table><thead><tr><th>Individual</th><th>E</th><th>|E|</th><th>F</th><th>p = F/ΣF</th></tr></thead><tbody>
+          <tr><td>P1 [3,2,3,1]</td><td>6+14−15+1 = 6</td><td>6</td><td>0.143</td><td>0.168</td></tr>
+          <tr><td>P2 [−2,4,3,2]</td><td>−4+28−15+2 = 11</td><td>11</td><td>0.083</td><td>0.098</td></tr>
+          <tr><td>P3 [5,−1,0,4]</td><td>10−7+0+4 = 7</td><td>7</td><td>0.125</td><td>0.147</td></tr>
+          <tr><td>P4 [1,1,2,0]</td><td>2+7−10+0 = −1</td><td>1</td><td>0.500</td><td>0.587</td></tr>
+        </tbody></table></li>
+      <li><b>Step 4 — Selection</b> (roulette wheel on the probabilities above; best-fit also acceptable): the wheel favours P4 then P1 → parents <b>P4 and P1</b>.</li>
+      <li><b>Step 5 — Crossover</b> (1-point after gene 2): P4 = [1, 1 | 2, 0], P1 = [3, 2 | 3, 1] → offspring <b>O1 = [1, 1, 3, 1]</b> (E = 2+7−15+1 = −5) and <b>O2 = [3, 2, 2, 0]</b> (E = 6+14−10+0 = 10).</li>
+      <li><b>Step 6 — Mutation</b> (randomly reset one gene within [−20, 20]): mutate O1's gene c: 3 → 2 → <b>O1′ = [1, 1, 2, 1]</b>, E = 2 + 7 − 10 + 1 = <b>0</b>.</li>
+      <li><b>Step 7 — Replacement &amp; termination test.</b> New population = {O1′, O2, plus survivors (e.g. elitist copies of P4, P1)}; recompute fitness each generation and stop when some individual reaches |E| = 0 or a generation limit. Here O1′ already satisfies 2(1)+7(1)−5(2)+1 = 0 — the check at the start of iteration 2 would terminate with the solution a=1, b=1, c=2, d=1. (The paper only requires the first iteration of each step, exactly as numbered above.)</li>
+    </ol>
+  </div></details>
+</section>
+
+</main>
+</div>
+<button id="topBtn" title="Back to top">↑</button>
+<footer class="site-footer">
+  Made for BITS Pilani WILP M.Tech (AI &amp; ML) · Mid-Semester EC2 Prep · Study notes simplified from course material.<br>
+  Tip: use the 🌙 button for dark mode · All answers open/close on tap · Works offline once loaded.
+</footer>
+<script>
+const btn = document.getElementById('themeBtn');
+function syncBtn() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+syncBtn();
+btn.onclick = () => {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (d) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+  syncBtn();
+  location.reload(); // re-render mermaid in new theme
+};
+const topBtn = document.getElementById('topBtn');
+addEventListener('scroll', () => { topBtn.style.display = scrollY > 600 ? 'block' : 'none'; });
+topBtn.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>
