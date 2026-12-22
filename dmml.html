@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DMML — Data Management for Machine Learning</title>
-<meta name="description" content="Data representations, architectures, pipelines, DataOps & ML lifecycle — simplified notes, solved questions and hot topics.">
+<meta name="description" content="Data representations, architectures, pipelines, DataOps & ML lifecycle — simplified notes, real past papers solved and hot topics.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -39,8 +39,8 @@ mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securi
 
 </div></header>
 <div class="wrap">
-<div class="hero"><h1>DMML — Data Management for Machine Learning</h1><p>Data representations, architectures, pipelines, DataOps & ML lifecycle — simplified notes, solved questions and hot topics.</p>
-<div class="meta"><span>Sessions 1–7</span><span>Sessions 1–7</span><span>Solved Q&A</span><span>Compare-&-contrast heavy</span></div></div>
+<div class="hero"><h1>DMML — Data Management for Machine Learning</h1><p>Data representations, architectures, pipelines, DataOps & ML lifecycle — simplified notes, real past papers solved and hot topics.</p>
+<div class="meta"><span>Sessions 1–7</span><span>Sessions 1–7</span><span>2 real mid-sem papers solved</span><span>Scenario-based exam</span></div></div>
 
 <nav class="tabs">
   <a href="#hot">🎯 Hot Topics</a>
@@ -49,23 +49,25 @@ mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securi
 </nav>
 <main>
 <section id="hot">
-  <h2>🎯 High-Probability Topics — Study These First</h2>
-  <p>Ranking is based on the weight each topic gets in the official slides and chapter notes, the MediLink lab (the only worked case study — expect at least one scenario in that style), and classic BITS WILP exam patterns: compare-contrast tables plus "choose and justify" scenarios.</p>
+  <h2>🎯 High-Probability Topics — Ranked from REAL Past Papers</h2>
+  <p>This ranking is no longer pattern-guessing — it is computed from the two <b>actual EC2 mid-sem papers</b> (Regular Set 1 &amp; Set 2) plus what the EC3 end-sems re-tested. The confirmed format: <b>3 compulsory scenario questions × 10 marks</b>, each a named mini case study in the MediLink-lab style (PayFast, HealthPredict, StreamFlow / SmartCity, ShopSphere, FinTrust) with 3–4 sub-parts — and the marks sit in binding concepts to the scenario's own numbers.</p>
 
-  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Data Warehouse vs Data Mart vs Data Lake vs Lakehouse</b> — the signature comparison of this course (whole section of Session 3 + Session 2). Be able to: give the 4-way comparison table (schema on write/read, ETL/ELT, cost, risks), define data swamp / dark data / WORN, explain why a lakehouse adds ACID table formats (Delta/Iceberg) to lake storage, and pick the right store for a given scenario.</div></div>
-  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Lambda vs Kappa architecture</b> — the bank fraud scenario from the slides is a ready-made exam question. Be able to: draw both, name the three Lambda layers (batch/cold, speed/hot, serving), state Lambda's duplicate-logic drawback and Kappa's replay idea, list Kappa's costs, and map both onto ML training vs real-time inference (training-serving skew).</div></div>
-  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>OLTP vs OLAP + row-major vs column-major layouts</b> — compare on at least 5 dimensions with one example of each from the same business. Be ready for a small numerical: data read by a query from a row file vs a columnar file (e.g. 160 GB vs 2.4 GB), plus OLAP operations (roll-up, drill-down, slice/dice, pivot) and ACID vs BASE.</div></div>
-  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>ETL vs ELT</b> — define both, explain the three shortcomings of ETL (unstructured data, velocity, real-time) and the two reasons ELT won (cloud infrastructure, need for real-time data). Know where each fits warehouse vs lake, and the EtLT variant.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Warehouse vs Lake vs Lakehouse — "evaluate and recommend"</b> — the biggest single block in BOTH real mid-sems: EC2 Set-1 Q3b + Set-2 Q2b, 4 marks each time. Practice the 4-criteria comparison (unstructured video/image support, structured SQL for feature engineering, data versioning/reproducibility, cost &amp; silo reduction) ending in a lakehouse recommendation backed by Delta/Iceberg ACID + time travel.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Data drift + detection metrics with thresholds</b> — the only topic in ALL FOUR papers: EC2 Set-1 Q2b + Set-2 Q3b + EC3 Set-1 B-Q3 + EC3 Set-2 B-Q3. Define drift in the scenario's terms, name two metrics (PSI with the 0.1 / 0.2 bands; KS test with sustained p &lt; 0.05), state how each is computed and what triggers retraining (CT).</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Data quality problems in ML: bias &amp; fairness, data skew, data drift, leakage, missing values</b> — EC2 Set-1 Q2a + Set-2 Q3a ("identify at least three with evidence", 3 marks). Practice mapping each scenario bullet to exactly one named problem (10% rural vs 40% population = skew; accuracy decay after 3–6 months = drift; group-wise error gaps = bias) and explicitly flagging the listed option with NO evidence (leakage in both sets).</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Data validation framework + pre-ingestion vs pre-training validation</b> — EC2 Set-1 Q2c+2d and Set-2 Q3c+3d (5 marks per set). Know the five dimensions (completeness, consistency, accuracy, timeliness, fairness), automated checks per pipeline stage, and the key distinction: per-feed checks at ingestion vs dataset-level representativeness checks before training — only the latter catches underrepresentation.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>Feature store: point-in-time correctness, leakage prevention, offline vs online</b> — EC2 Set-1 Q3c + Set-2 Q2c (3 marks each) plus a fill-in-the-blank in BOTH EC3 Part A. Rehearse the as-of join story with a concrete 7-day feature, and the two materializations (offline Parquet for training, online key-value for ms inference) killing training-serving skew.</div></div>
+  <div class="hot"><span class="prob high">★★★ VERY HIGH</span><div><b>4-layer data architecture for an ML workload (layered / medallion)</b> — EC2 Set-1 Q3a + Set-2 Q2a (3 marks each), a full 10-mark medallion design in EC3 Set-1 C-Q2, and a Part A blank in both EC3 sets. Name the layers (ingestion → raw storage/bronze → processing silver/gold → serving), give purpose + key transformations per layer, and know dedup / late-arrival / schema-evolution handling per layer.</div></div>
 
-  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Serialization formats + schema evolution + modes of dataflow</b> — the entire Lab 1 (MediLink). Compare CSV / JSON / Avro / Protobuf / Parquet (text vs binary, row vs columnar); define backward and forward compatibility precisely; state the Avro default-value rule; match the 3 dataflow modes (database, REST/RPC, message broker) to consumers like MediLink's four.</div></div>
-  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data as asset vs liability</b> — PII restrictions, the three liability-reduction approaches (access restriction, pseudonymization, connection removal — recommended), why deletion is hard (tapes, Shift+Del), when to delete, crypto-shredding. Hospital/medical-records scenario is the favourite.</div></div>
-  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data sensitivity of ML pipelines + 5 reliability properties</b> — "the pipeline ran fine but the model got worse" = distribution change. Ordinary pipelines are sensitive to volume + correctness; ML pipelines also to distribution. Reliability = Durability, Consistency, Version control, Performance, Availability (and why integrity is not listed).</div></div>
-  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Five data models + normalization</b> — relational / hierarchical / graph / document / key-value comparison table; the 3-step "choose a model" recipe; what 1NF–BCNF each removes; normalize-for-writing vs denormalize-for-reading.</div></div>
-  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Data mesh vs data fabric + centralization models</b> — the four data mesh principles verbatim; the one-line distinction (mesh changes <i>who owns</i> data, fabric changes <i>how it is reached</i>); centralized vs decentralized vs hybrid with the bank / insurer / telecom examples, MDM and golden source.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Big-data architecture design + Lambda vs Kappa</b> — EC2 Set-1 Q1a+1b (6 marks) and re-tested as EC3 Set-2 C-Q2b. Practice the component map (streaming ingestion → stream processing; lake → batch; serving), then a choose-and-justify against stated needs (sub-second alerts + years of backtesting → Lambda) with an arrow-flow diagram and the dual-codebase drawback + mitigation.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>ACID vs BASE in one system</b> — EC2 Set-1 Q1c+1d (4 marks): one financial example per ACID letter, then the split design (ACID core ledger; BASE replicas for history display/dashboards) and the trade-off sentence — availability + scale bought with eventual consistency and possible staleness.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Choosing data models per data type</b> — EC2 Set-2 Q1a (3 marks): one scenario, three data shapes. Recipe: time-series/wide-column for high-rate telemetry, object storage + metadata catalog for video (never a DB for pixels), document model for evolving JSON; justify by query pattern + scalability, and invoke graph only for connected-data queries.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Row-store vs column-store per workload</b> — EC2 Set-2 Q1b (3 marks) + the notes' numericals. Hot write path = row (whole-record writes), historical analytics = columnar Parquet (column pruning + compression over months), video = neither. Keep the 160 GB vs 2.4 GB style calculation ready.</div></div>
+  <div class="hot"><span class="prob med">★★ HIGH</span><div><b>Serialization for high-throughput streams: JSON vs Protobuf vs Avro</b> — EC2 Set-2 Q1c (2 marks) + the "unmanaged schema evolution" blank in both EC3 Part A. Compare text/binary, sizes (81 vs 33 vs 32 bytes), evolution rules (Protobuf tag numbers; Avro defaults with writer/reader resolution), and recommend binary at 10,000 events/s with the bandwidth arithmetic.</div></div>
 
-  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Data lifecycle phases + DM components + roles</b> — generation → ingestion → processing → post-processing with activities in each; IBM's 4 components (integration/processing, storage, governance, security); DMBOK framework; the 6 data roles; the "what is missing" case-study pattern (architecture + governance).</div></div>
-  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>ML lifecycle, three levels of ML software, DevOps vs DataOps vs MLOps</b> — the lifecycle loop, Data/Model/Code levels, CT (continuous training) as the piece unique to MLOps, DataOps pillars (automation, observability, incident response) and the 5 observability pillars.</div></div>
-  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Ingestion: considerations, ways to ingest, CDC, data contracts and lineage</b> — batch vs micro-batch vs streaming, push vs pull, full snapshot vs incremental watermark (and why a watermark misses deletes → CDC), the list of ingestion factors, what a data contract contains.</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Batch vs micro-batch vs streaming pipeline design</b> — EC2 Set-2 Q1d (2 marks): assign one mode per requirement purely by latency need (sub-second alert → stream; near-real-time features → micro-batch; monthly trends and training → batch) and chain them in a single arrow flow.</div></div>
+  <div class="hot"><span class="prob low">★ MODERATE</span><div><b>Ingestion hygiene: data contracts, idempotent/dedup loading, DAG orchestration, lineage, freshness</b> — the EC3 Part A blank bank (contract, DAG, freshness/ingestion, schema evolution) and the retailer case (duplicate retries, vendor schema change) in EC3 Set-1 C-Q2. This is also the fallback vocabulary for any "symptom → root cause" sub-part.</div></div>
+  <div class="warn"><b>Format intel from the real papers:</b> closed book, 2 hours, 30%, exactly 3 compulsory scenario questions × 10 marks; sub-parts answered consecutively, each question from a fresh page, and <b>assumptions must be stated at the start of your answer</b> — the cover sheet demands it. Answer to marks depth: a 3-mark part wants ~3 developed points or a labelled design; a 4-mark "evaluate" wants a comparison table plus an explicit recommendation. Always quote the scenario's own numbers back ("500 GB/day", "10% rural vs 40%", "sub-second") — the EC3 rubric even prints that generic definitions without linking to the case will not fetch full marks. Finally, topics not directly tested this cycle (ETL vs ELT, mesh vs fabric, OLTP vs OLAP, PII/liability, modes of dataflow) are still one syllabus line away and underpin several answers above — keep a 2-line definition and one table each ready.</div>
 </section>
 
 <section id="notes">
@@ -753,89 +755,534 @@ flowchart LR
 </section>
 
 <section id="paper">
-  <h2>📝 Practice Paper (with Full Solutions)</h2>
-  <p><b>Practice Paper (created from syllabus pattern — no official sample was shared).</b> Modeled on BITS WILP mid-semester style: regular, closed/open-book mix of concept, compare-contrast, numerical and scenario questions. Attempt first, then open the solutions. Total <b>30 marks</b>, ~2 hours.</p>
+  <h2>📝 Real Past Papers — Solved (2025-26 Mid-Sem + Syllabus Questions from End-Sem)</h2>
+  <p>These are the <b>actual previous-cycle papers</b>, solved in full at exam depth. The two EC2 sets are the very exam you will write — closed book, 2 hours, 30% weight, 3 compulsory scenario questions × 10 marks. The EC3 (end-sem, open book, 40%) sets are included only where a question falls inside the sessions 1–7 mid-sem syllabus; everything else is listed as excluded with the reason.</p>
 
-  <details class="qa"><summary>Q1. Classify each of the following as structured, semi-structured, unstructured or quasi-structured, with one line of justification each: (a) a CSV of bank transactions, (b) a customer complaint e-mail, (c) an X-ray image, (d) a web-server access log. <span class="marks">3 marks</span></summary><div class="answer">
-    <p><b>(a) Structured</b> — fixed columns with fixed types; a full schema is defined in advance.</p>
-    <p><b>(b) Semi-structured</b> — some fields are fixed (from, to, subject, date) while the body is free text; part schema, part free.</p>
-    <p><b>(c) Unstructured</b> — no schema at all; the pixels need feature extraction or a model before any analysis.</p>
-    <p><b>(d) Quasi-structured</b> — every line follows a loose convention but there is no declared schema; useful facts (URL parameters, referrer) are buried inside strings and must be parsed out with patterns.</p>
-    <p><i>Marking: 0.5 for each correct class + 0.25–0.5 for each justification. Common error: calling JSON/e-mail "unstructured" — they have partial structure.</i></p>
-  </div></details>
+  <h3>🏆 Mid-Sem Paper EC2 — Regular Set 1 (Actual Exam)</h3>
 
-  <details class="qa"><summary>Q2. State two advantages of declarative querying over imperative querying, with a reason for each. Where does MapReduce sit between the two styles, and why can a failed MapReduce task simply be re-run? <span class="marks">3 marks</span></summary><div class="answer">
-    <p><b>Advantage 1 — optimizer freedom:</b> the query states only <i>what</i> is wanted, so the database's query optimizer chooses indexes, join order and the execution plan; performance can improve in a new release with no change to the query (visible in SQL execution plans).</p>
-    <p><b>Advantage 2 — natural parallelism:</b> because no step order is fixed, the database can spread the work across cores or machines; an imperative loop fixes the sequence and resists splitting.</p>
-    <p><b>MapReduce sits between the two:</b> you write two small functions imperatively — <b>map</b> (emit key-value pairs per record) and <b>reduce</b> (combine values sharing a key) — but, like a declarative system, the framework decides where and in what order they run across machines. Because map and reduce must be <b>pure functions with no side effects</b>, a failed piece produces no partial state and can simply be executed again on another machine.</p>
-  </div></details>
+  <details class="qa"><summary>Q1. PayFast fintech — Big Data architecture, Lambda vs Kappa, ACID vs BASE <span class="marks">10 marks</span></summary><div class="answer">
+    <p><i>Scenario recap: millions of transactions/day; sub-second fraud detection; years of history for regulatory backtesting; high availability on Black Friday peaks; a monolithic relational DB that can no longer cope. State an assumption up front, e.g. "millions/day ≈ a few thousand transactions/second average, with sharp seasonal peaks".</i></p>
 
-  <details class="qa"><summary>Q3. A payments company's feature table has 20 million rows and 200 columns at an average of 8 bytes per value. A nightly fraud-training job reads 10 of those columns. (a) How much data must be read from a row-major file and from a column-major file? (b) At 1 GB/s sequential read, state both read times. (c) The same company's app writes 3,000 small transactions per second that must never be half-recorded. Name the processing type, the suitable layout and one file/DB example for EACH of the two workloads. <span class="marks">4 marks</span></summary><div class="answer">
-    <p><b>(a)</b> Full table = 20,000,000 × 200 × 8 = 32,000,000,000 bytes = <b>32 GB</b>. Row-major must read every row in full: <b>32 GB</b>. Column-major reads only the 10 needed columns: 20,000,000 × 10 × 8 = 1,600,000,000 bytes = <b>1.6 GB</b> (200 ÷ 10 = 20× less).</p>
-    <p><b>(b)</b> Row-major: 32 s. Column-major: 1.6 s. (Compression would widen the gap further — similar values stored together compress well.)</p>
-    <p><b>(c)</b> Training workload = <b>OLAP</b>: few large reads of selected columns over history → <b>column-major</b> layout; example: Parquet files / Amazon Redshift or BigQuery. App writes = <b>OLTP</b>: many small whole-record writes needing <b>ACID</b> guarantees (a payment is atomic — all or nothing) → <b>row-major</b> layout; example: a relational row store such as MS SQL Server/PostgreSQL (events can additionally be published as Avro for downstream use).</p>
-    <p><i>Marking: 1.5 for (a), 0.5 for (b), 2 for (c) — both workloads must be mapped correctly with examples.</i></p>
-  </div></details>
-
-  <details class="qa"><summary>Q4. MediLink publishes analyzer events in Avro. The quality team adds a new field analyzer_id, but producers and consumers are upgraded at different times. Define backward and forward compatibility, state the Avro rule that keeps both, and explain exactly what breaks if the field is added as required with no default. <span class="marks">3 marks</span></summary><div class="answer">
-    <p><b>Backward compatibility:</b> newer code can read data written by older code (a v2 reader reads a v1 message). <b>Forward compatibility:</b> older code can read data written by newer code (a v1 reader reads a v2 message).</p>
-    <p><b>Avro rule:</b> add or remove fields <b>only if they have a default value</b>. Avro resolves the writer's schema against the reader's schema: a new (v2) reader of an old (v1) message fills the default (e.g. analyzer_id = "UNKNOWN") — backward compatible; an old (v1) reader of a new (v2) message simply ignores the extra field — forward compatible. The message grows only a few bytes because Avro writes no field names, only values in schema order.</p>
-    <p><b>Without a default:</b> when a v2 reader meets a v1 message there is no value and no default to fill, so schema resolution fails (SchemaResolutionError in the lab) — <b>every old message becomes unreadable by the new code</b>, i.e. backward compatibility is broken. Also never reuse a field name (or a Protobuf tag number) for a different meaning.</p>
-  </div></details>
-
-  <details class="qa"><summary>Q5. A hospital chain wants a readmission-risk model from records containing names, phone numbers, government IDs, diagnoses and discharge dates. The data science team requests a full copy of the records. As the data manager, how do you reduce the liability while still enabling the model? Name all three approaches, state which is recommended, and describe how the hospital applies it. <span class="marks">3 marks</span></summary><div class="answer">
-    <p>Do not hand over a full copy — the data is an asset for care but a legal/reputational liability if breached (PII needs consent and deletion criteria; DPDP Act/GDPR apply). Three approaches:</p>
-    <ol>
-      <li><b>Access restriction</b> — only approved roles may read the patient table; granular permissions; every access logged for traceability.</li>
-      <li><b>Anonymization/pseudonymization</b> — replace identifiers reversibly (the model sees pseudo-IDs; a separate locked key table maps back); protects against casual inspection while preserving model-relevant properties.</li>
-      <li><b>Connection removal (recommended)</b> — build the training table with <b>no identifier that leads back to the person</b>: only what the model needs (age band, diagnosis codes, length of stay, discharge date). It reduces risk the most because a leak of model data exposes nobody; it is harder and not trivially reversible.</li>
+    <h4>(a) Big Data architecture for PayFast (3 marks)</h4>
+    <p>The monolithic RDBMS fails volume, latency and peak availability simultaneously, so adopt the generalized big-data architecture with a hot (stream) and a cold (batch) path:</p>
+    <div class="formula">Payment gateways → Kafka (streaming ingestion: partitioned, replicated log) → Flink / Spark Streaming (real-time fraud scoring) → alert / block action<br>Kafka → data lake raw zone (Parquet on object storage, Delta/Iceberg tables) → Spark batch (backtesting, compliance, training sets) → warehouse / analytical views → reports &amp; models</div>
+    <ol class="steps">
+      <li><b>Transaction ingestion (streaming):</b> a durable, partitioned message broker (Kafka). It decouples payment gateways from all consumers in time and space, buffers Black Friday bursts (back-pressure instead of dropped transactions), and partition replication keeps ingestion available when a node fails.</li>
+      <li><b>Fraud detection (real-time processing):</b> a stream processor (Flink / Spark Structured Streaming) consumes the transaction topic, enriches each event with online features from a key-value store (millisecond lookups) and scores it with the deployed model — meeting the sub-second SLA; hits go to an alert topic / blocking service.</li>
+      <li><b>Historical analysis (batch processing):</b> orchestrated Spark jobs (Airflow DAGs) over the lake compute fraud-pattern reports, regulatory outputs and model-training datasets from years of complete, immutable history — accuracy over latency.</li>
+      <li><b>Storage layer for massive volume:</b> an object-storage data lake holding the full transaction history as columnar Parquet under a Delta/Iceberg table format (ACID + time travel → auditable, reproducible compliance runs); a warehouse/analytical store for curated views; a key-value online store for serving features. Separation of storage and compute lets compute scale elastically for peaks while storage simply grows.</li>
     </ol>
-    <p><b>Application:</b> link visits across time with a pseudonymous key held in a separate locked system; only the clinical system maps a risk score back to a named patient at the moment care is delivered. Set consent, retention and deletion rules up front (crypto-shredding handles copies on backups).</p>
-  </div></details>
 
-  <details class="qa"><summary>Q6. An e-commerce company's New Year's Eve forecast for one region is far below last year, yet every pipeline shows green. Investigation reveals that one language's app events were silently dropped for two weeks after an app update. Explain why the data pipeline succeeded while the ML pipeline failed, and propose two specific controls that would have caught this. <span class="marks">3 marks</span></summary><div class="answer">
-    <p><b>Why:</b> this is the <b>data sensitivity of ML pipelines</b>. An ordinary data pipeline is sensitive only to <i>volume</i> and <i>correctness</i>: fewer rows still move and the job reports success (a one-language drop is a small volume change). An ML pipeline additionally contains a <b>model that learned the data's distribution</b>; when a whole segment disappears, the learned patterns no longer match reality, so forecasts for that region/language degrade — with no error raised anywhere.</p>
-    <p><b>Control 1 — distribution monitoring:</b> track the <i>share</i> of events by key segments (language, region, country) and alert when a segment drops sharply or vanishes. A ±20% total-volume alert would NOT catch a 12% drop; a segment-share check would.</p>
-    <p><b>Control 2 — treat app releases as schema/contract changes:</b> validate each feed against the last known valid feed (schema + field null-shares + counts per segment) at ingestion, gated so a failed validation stops the pipeline before data reaches training; ideally enforce via a data contract/schema registry between the mobile team and the data team.</p>
-  </div></details>
+    <h4>(b) Lambda vs Kappa — choice, justification, flow (3 marks)</h4>
+    <p><b>Choose Lambda.</b> PayFast's two stated workloads map one-to-one onto Lambda's two paths:</p>
+    <table>
+      <thead><tr><th>Requirement from the scenario</th><th>Lambda layer</th><th>Why it fits</th></tr></thead>
+      <tbody>
+        <tr><td>Sub-second fraud alerts</td><td><b>Speed (hot) layer</b> — incremental real-time views</td><td>Low latency at a small accuracy cost — exactly what alerting needs</td></tr>
+        <tr><td>Backtesting on years of data for regulatory compliance</td><td><b>Batch (cold) layer</b> — full immutable history, precomputed accurate views</td><td>Batch remains the more efficient, cost-effective engine for enormous historical recomputation, and regulators need accurate, reproducible, auditable results</td></tr>
+        <tr><td>One platform answering both</td><td><b>Serving layer</b></td><td>Merges fresh-but-approximate with accurate-but-older views per query</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">Transactions → immutable append-only log (Kafka) → Speed layer: Flink fraud scoring → real-time views (NoSQL) → Serving layer ← batch views (warehouse) ← Batch layer: Spark over the lake (full history)</div>
+    <p><b>Why not Kappa:</b> Kappa would serve backtests by replaying years of the event log through the stream processor — complicated and expensive in practice (its known challenge), and its single-codebase advantage matters less here than cheap, accurate batch over regulatory history. <b>Trade-off to acknowledge:</b> Lambda keeps the same fraud-feature logic in two codebases (error-prone, hard to reconcile, invites training-serving skew) — mitigate with one feature definition in a feature store and/or a unified engine (Spark/Beam) compiling one logic to both paths.</p>
 
-  <details class="qa"><summary>Q7. Distinguish ETL from ELT and give the two reasons ELT became popular. A streaming-media company needs (a) an exact monthly subscription-revenue dashboard and (b) a recommendation model trained on viewing logs, thumbnails and subtitles. Recommend storage for each and state whether one lakehouse could serve both. <span class="marks">3 marks</span></summary><div class="answer">
-    <p><b>ETL vs ELT:</b> ETL extracts and <b>transforms data on a staging server before loading</b>, so only curated structured data lands in the warehouse. ELT <b>loads raw data first</b> and transforms it inside the warehouse/lake. ELT became popular because of (1) <b>advances in cloud infrastructure</b> — cheap, elastic storage and massively parallel compute inside the platform, and (2) <b>the need for real-time data</b> — ETL cannot keep up with unstructured data, growing velocity or real-time flows.</p>
-    <p><b>(a) Data warehouse:</b> revenue is structured, needs a defined schema (facts + dimensions), consistency and fast analytical queries for an exact finance dashboard.</p>
-    <p><b>(b) Data lake:</b> viewing logs are semi-structured; thumbnails and subtitles are unstructured; volume is large — the lake is optimized for cost and multi-type sources (AI, analytics at scale).</p>
-    <p><b>Lakehouse — yes:</b> it keeps all data cheaply in object storage while adding warehouse-style schema, governance and <b>ACID transactions</b> (Delta/Iceberg) for the structured revenue tables — one copy of data, one governance regime, serving BI and ML together.</p>
-  </div></details>
+    <h4>(c) Why ACID is essential, with per-property examples (2 marks)</h4>
+    <table>
+      <thead><tr><th>Property</th><th>Meaning</th><th>PayFast example</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b>tomicity</td><td>All or nothing</td><td>A card payment debits the customer and credits the merchant as one unit; a crash mid-transfer rolls back — never money debited but not credited</td></tr>
+        <tr><td><b>C</b>onsistency</td><td>Valid state → valid state</td><td>Invariants hold after every transaction: balance never exceeds the credit limit, total debits = total credits; a violating transaction is rejected</td></tr>
+        <tr><td><b>I</b>solation</td><td>Concurrent transactions never see each other's partial work</td><td>Two simultaneous charges on one card cannot both read the same available limit and jointly overspend it — no double spend</td></tr>
+        <tr><td><b>D</b>urability</td><td>Committed data survives failures</td><td>Once "payment confirmed" is returned, the record survives power loss or node crash (write-ahead log + replicas) — a confirmed Black Friday order can never vanish</td></tr>
+      </tbody>
+    </table>
+    <p>Financial transactions are the canonical ACID workload: money moves in multi-step operations where partial completion is unacceptable and every committed rupee must be provable afterwards.</p>
 
-  <details class="qa"><summary>Q8. A bank is designing a fraud platform: analysts need pattern reports over two years of transactions, and branch staff must be alerted within seconds of a suspicious transaction. The team has strong batch skills and little streaming experience. (a) Recommend Lambda or Kappa and describe the layers of your design and what each does. (b) State the main drawback of your choice and one ML-specific risk, with a mitigation for each. <span class="marks">4 marks</span></summary><div class="answer">
-    <p><b>(a) Recommend Lambda.</b> The immutable, append-only transaction source feeds two paths:</p>
+    <h4>(d) BASE for non-critical features + the trade-off (2 marks)</h4>
+    <p><b>Split design:</b> keep the core payment/ledger path ACID; serve read-heavy, staleness-tolerant features — transaction-history display and the analytics dashboard — from BASE stores: NoSQL read replicas fed asynchronously from the transaction log (CDC).</p>
     <ul>
-      <li><b>Batch layer (cold path):</b> stores all raw transactions (two years, immutable) and periodically computes accurate, precomputed fraud-pattern views in the warehouse — serves the analysts' reports and provides complete history for model training.</li>
-      <li><b>Speed layer (hot path):</b> stream-processes each incoming transaction for low-latency scoring/alerting, writing incremental real-time views (typically a NoSQL store) — fresh but possibly less accurate.</li>
-      <li><b>Serving layer:</b> indexes the batch views and combines them with real-time views (merged queries or separate services) so consumers choose timely-approximate or accurate-older results.</li>
+      <li><b>B</b>asically <b>A</b>vailable — the history page and dashboards keep serving through Black Friday peaks and partial failures, adding zero load to the ACID core.</li>
+      <li><b>S</b>oft state — replica contents keep changing while they catch up with the ledger.</li>
+      <li><b>E</b>ventual consistency — all replicas converge after a delay.</li>
     </ul>
-    <p>Fit: the team's batch skills cover the larger half; exact historical reporting stays on mature batch tooling. Kappa would demand streaming expertise they lack, and replaying two years of events for every recomputation is slow and costly.</p>
-    <p><b>(b) Drawback of Lambda:</b> the same logic exists in <b>two codebases/frameworks</b> (batch and speed), which is error-prone and hard to reconcile. Mitigation: shared transformation libraries or a unified engine (Spark/Flink/Beam) so one definition compiles to both paths. <b>ML risk — training-serving skew:</b> training features (batch) and alert features (speed) computed by different code can disagree, degrading the deployed model. Mitigation: a <b>feature store</b> / single feature definition serving both offline training and online scoring, plus regular reconciliation between layers.</p>
+    <p><b>Trade-off:</b> consistency is exchanged for availability and horizontal scale — a just-completed payment may take seconds to appear in the displayed history, and dashboard totals may briefly lag the ledger. Acceptable for display and analytics; never for authorization, where a stale balance would permit overspending.</p>
   </div></details>
 
-  <details class="qa"><summary>Q9. A quick-commerce firm's central data team is a bottleneck: a six-week request backlog, and orders data is repeatedly misread because the central team does not understand cancellation rules. State the four principles of data mesh, and say in one line each why mesh (and not data fabric) fixes this scenario. <span class="marks">2 marks</span></summary><div class="answer">
-    <p><b>Four principles:</b> (1) <b>Domain-oriented decentralized data ownership and architecture</b>; (2) <b>Data as a product</b>; (3) <b>Self-serve data infrastructure as a platform</b>; (4) <b>Federated computational governance</b>.</p>
-    <p><b>Why mesh fits:</b> the symptoms are a central bottleneck plus lost domain knowledge — mesh moves ownership to the orders/delivery teams who understand cancellation rules (principle 1), makes them publish documented, SLA-backed datasets (2), turns the central team into a platform team providing catalogs/pipelines/monitoring (3), while shared privacy and interoperability rules stay global (4). <b>Data fabric</b> only unifies <i>access</i> across existing systems — ownership (and the misreading) would stay with the central team, so fabric alone does not fix the root cause. Mesh changes who <i>owns</i> data; fabric changes how data is <i>reached</i>.</p>
+  <details class="qa"><summary>Q2. HealthPredict AI — data quality problems, drift metrics, validation stages, validation framework <span class="marks">10 marks</span></summary><div class="answer">
+    <h4>(a) Three (plus one) data quality problems with evidence (3 marks)</h4>
+    <table>
+      <thead><tr><th>Problem</th><th>Evidence in the scenario</th><th>Why it is that problem</th></tr></thead>
+      <tbody>
+        <tr><td><b>Data skew</b> (unrepresentative training sample)</td><td>Training has 10% rural patients vs 40% of actual hospital patients</td><td>Training distribution ≠ serving distribution from day one; the model under-learns rural patterns, so predictions for rural patients are unreliable</td></tr>
+        <tr><td><b>Data drift</b></td><td>Accuracy drops significantly after 6 months of deployment</td><td>The live input distribution (patient mix, clinical practice, seasonal illness) keeps moving away from the training snapshot — silent decay with zero code change</td></tr>
+        <tr><td><b>Bias &amp; fairness</b></td><td>Elderly patients with multiple comorbidities get systematically higher false negatives</td><td>Group-conditioned error disparity: the riskiest group's readmissions are missed most often — a fairness failure with direct clinical harm</td></tr>
+        <tr><td><b>Missing values</b> (systematic)</td><td>30% of some EHR fields missing for certain demographics</td><td>Missing-not-at-random: missingness correlates with demographics, so imputing or dropping rows biases exactly those groups further</td></tr>
+      </tbody>
+    </table>
+    <p><b>Discrimination mark:</b> the one listed option with no supporting evidence is <b>data leakage</b> — nothing suggests outcome/future information entered the features. Saying so shows you can tell the five apart.</p>
+
+    <h4>(b) Two drift-detection metrics with thresholds (2 marks)</h4>
+    <ol class="steps">
+      <li><b>PSI (Population Stability Index)</b> per key feature (age, comorbidity count, admission-type shares): bin the training distribution into deciles, compute live shares per bin over a rolling window (e.g. 30 days), PSI = Σ (live% − train%) × ln(live% ÷ train%). Bands: &lt; 0.1 stable; 0.1–0.2 investigate; <b>&gt; 0.2 significant shift → trigger retraining</b>.</li>
+      <li><b>Kolmogorov–Smirnov (KS) test</b> for continuous clinical variables (length of stay, lab values, blood pressure): D = maximum gap between training and live CDFs; <b>drift when p &lt; 0.05 (or D above the critical value) sustained over consecutive windows → retrain</b> — the persistence condition avoids retraining on one-off blips.</li>
+    </ol>
+    <p><i>Healthcare-specific bonus line:</i> also monitor <b>segment shares</b> (rural %, elderly %) with a chi-square test — it targets this scenario's exact failure mode — and the live readmission (label) rate where ground truth arrives.</p>
+
+    <h4>(c) Pre-ingestion vs pre-training validation — which catches the rural issue (2 marks)</h4>
+    <table>
+      <thead><tr><th></th><th>Pre-ingestion validation</th><th>Pre-training validation</th></tr></thead>
+      <tbody>
+        <tr><td>Where / when</td><td>At the pipeline boundary, per source feed (each EHR extract), before landing</td><td>On the fully assembled training dataset, just before training</td></tr>
+        <tr><td>Checks</td><td>Schema/data-contract conformance, types, clinical-code validity, null share per field, feed volume &amp; freshness, PII tagging</td><td>Dataset-level statistics: segment representativeness vs served population, label balance, leakage scan, point-in-time correctness</td></tr>
+        <tr><td>Sees</td><td>One feed/record at a time</td><td>The aggregate statistical shape of the whole dataset</td></tr>
+      </tbody>
+    </table>
+    <p><b>Pre-training validation would have caught the rural underrepresentation:</b> a representativeness assertion comparing the training set's rural share (10%) against the hospital-network baseline (40%) — e.g. "each monitored segment's share must lie within 10 points of the population share" — fails loudly. Pre-ingestion passes, because every individual rural record is perfectly valid; the defect exists only at dataset level.</p>
+
+    <h4>(d) Data validation framework for the readmission pipeline (3 marks)</h4>
+    <table>
+      <thead><tr><th>Dimension</th><th>What HealthPredict monitors</th></tr></thead>
+      <tbody>
+        <tr><td>Completeness</td><td>Null share per EHR field <i>per demographic slice</i> — the 30% pockets must alarm, not average away</td></tr>
+        <tr><td>Consistency</td><td>Units (kg vs lb), one patient identity across systems (MRN), uniform code sets (ICD-10/SNOMED)</td></tr>
+        <tr><td>Accuracy</td><td>Vitals within physiological ranges; codes valid against the dictionary; dates ordered (admit ≤ discharge)</td></tr>
+        <tr><td>Timeliness</td><td>Feed-freshness SLAs (discharge records land within X hours); no stale snapshots entering features</td></tr>
+        <tr><td>Fairness</td><td>Segment shares (rural, elderly) vs population; per-group error rates (false-negative parity) once deployed</td></tr>
+      </tbody>
+    </table>
+    <ol class="steps">
+      <li><b>Pre-ingestion (per feed, at landing):</b> a data contract with each EHR source — schema, types, nullability, units, change process; <b>PII handled at the door</b> (names/IDs tagged and pseudonymized before data spreads — DPDP/GDPR); clinical-code membership checks; volume + freshness alarms; failing batches quarantined, never silently dropped.</li>
+      <li><b>Post-ingestion / transformation:</b> patient dedup via MRN, unit standardization, referential integrity (every admission joins a valid patient), cross-source consistency reconciliation.</li>
+      <li><b>Pre-training:</b> representativeness vs population baselines (rural 40%, age mix), label balance, <b>leakage scan</b> (no post-outcome fields such as readmission dates inside features; point-in-time joins only), distribution diff against the last trained snapshot.</li>
+      <li><b>Post-deployment:</b> the drift monitors from (b), per-group false-negative tracking, prediction-distribution watch; threshold breaches trigger the continuous-training (CT) retraining pipeline.</li>
+    </ol>
+    <div class="key-point">Automation: every check is a codified test (Great Expectations-style) run by the orchestrator on each load; failures <b>gate</b> promotion to the next stage; results are logged with lineage so any bad model traces back to the offending batch — the five observability pillars (freshness, volume, schema, distribution, lineage) in action.</div>
   </div></details>
 
-  <details class="qa"><summary>Q10. In the MediLink lab, the analytics extract used a watermark on updated_at, and critical alerts used a message broker. (a) Why updated_at and not collected_at, and what class of change can this watermark method still never detect — what is the production fix? (b) Give two reasons the alert flow uses a broker instead of REST polling, and the one property the production broker must add over the lab's ZeroMQ demo. <span class="marks">2 marks</span></summary><div class="answer">
-    <p><b>(a)</b> A correction (e.g. the re-run haemoglobin that became CRITICAL) changes <b>updated_at</b> but not collected_at — a collected_at watermark would never pick the corrected row, leaving dashboards stale (the incident in the story). Watermark extraction still <b>cannot see deletes</b>: a deleted LIMS row never satisfies "updated_at &gt; watermark". Production fix: <b>change data capture (log-based CDC)</b> or soft-delete flags that propagate deletions.</p>
-    <p><b>(b)</b> (1) Polling adds delay and load, while a broker delivers published events in milliseconds — needed for "alert within seconds"; (2) producers and consumers are <b>decoupled in time and space</b>: analyzers publish once without waiting or knowing the consumers, and new consumers (alerting, archive, a future ML scorer) subscribe without any producer change. The production broker must be <b>durable</b> (persist events, e.g. Kafka's on-disk log with consumer offsets), because the lab's in-memory pub/sub lost any critical events published while the alert consumer was down.</p>
+  <details class="qa"><summary>Q3. StreamFlow Media — 4-layer ML data architecture, warehouse vs lake vs lakehouse, feature store <span class="marks">10 marks</span></summary><div class="answer">
+    <h4>(a) 4-layer data architecture for the recommendation workload (3 marks)</h4>
+    <div class="formula">PostgreSQL (CDC) + Kafka clickstream (500 GB/day JSON) + video/metadata uploads → ① Ingestion → ② Storage (raw lake, versioned) → ③ Processing (clean → join → features) → ④ Serving (feature store, training sets, rec API)</div>
+    <ol class="steps">
+      <li><b>Ingestion layer</b> — purpose: land all three source shapes without hurting the sources. Watch history via CDC from PostgreSQL (incremental, no load on production OLTP); the 500 GB/day clickstream JSON via a streaming broker (Kafka); videos, thumbnails and transcripts via object-store upload. Key work: serialization (Avro events), landing validation, metadata/lineage capture.</li>
+      <li><b>Storage layer (raw / bronze)</b> — one object-storage lake of immutable, as-delivered data: clickstream compacted to partitioned Parquet, videos as blobs plus a metadata catalog, everything under versioned Delta/Iceberg tables — this is what restores <b>reproducible ML experiments</b>, their stated gap.</li>
+      <li><b>Processing layer (silver → gold)</b> — dedupe and sessionize clickstream, join watch history × clickstream × video metadata, engineer features (per-user watch-time aggregates, genre click rates, content embeddings from transcripts/thumbnails), publish tested gold tables. Centralizing these governed transformations is the direct attack on "60% of engineer time on integration and cleaning": the cleaning logic is written and tested once, not per engineer.</li>
+      <li><b>Serving layer</b> — feature store (offline training sets + online low-latency lookups), point-in-time training snapshots, the recommendation API and BI dashboards.</li>
+    </ol>
+
+    <h4>(b) Data Warehouse vs Data Lake vs Data Lakehouse for StreamFlow (4 marks)</h4>
+    <table>
+      <thead><tr><th>Criterion (from the question)</th><th>Data Warehouse</th><th>Data Lake</th><th>Data Lakehouse</th></tr></thead>
+      <tbody>
+        <tr><td>Unstructured video / thumbnails / audio transcripts</td><td>Poor — schema-on-write, structured only; video does not fit</td><td>Native — any format in cheap object storage</td><td>Native — the same object storage underneath</td></tr>
+        <tr><td>Structured SQL data for feature engineering (PostgreSQL history)</td><td>Excellent — schema, SQL, performance</td><td>Weak — no ACID tables or enforced schema; swamp / WORN risk</td><td>Excellent — SQL engines over ACID table formats (Delta/Iceberg) with schema enforcement</td></tr>
+        <tr><td>Data versioning / reproducible experiments</td><td>Limited — snapshots are costly add-ons</td><td>None by default — files get overwritten</td><td><b>Built in — time travel + transaction log</b>: train on "the table as of run date"</td></tr>
+        <tr><td>Cost &amp; scalability at 500 GB/day</td><td>High — warehouse storage pricing for raw clickstream</td><td>Lowest</td><td>Low — object storage plus elastic, separately-scaled compute</td></tr>
+      </tbody>
+    </table>
+    <p><b>Recommendation: Lakehouse.</b> It alone satisfies all four criteria at once: video and JSON land cheaply as in a lake; the watch-history tables keep warehouse-grade SQL, ACID and schema enforcement for feature engineering; Delta/Iceberg time travel supplies the missing data versioning (pin every training set to a table version); and one copy of data under one governance layer attacks the 60% integration overhead that a separate warehouse + lake would preserve. A warehouse alone cannot hold video; a raw lake alone re-creates the swamp and keeps experiments irreproducible.</p>
+
+    <h4>(c) How a feature store prevents leakage and ensures point-in-time correctness (3 marks)</h4>
+    <p>A <b>feature store</b> keeps one governed definition per feature and materializes it twice: an <b>offline store</b> (historical, columnar tables) for training and an <b>online store</b> (key-value, millisecond lookups) for inference. Because both paths read the <i>same definition</i>, training-serving skew is eliminated.</p>
+    <p><b>Point-in-time correctness = leakage prevention:</b> feature values are stored time-stamped, and training sets are built with an <b>as-of (point-in-time) join</b> — each training row receives the feature values that were known <i>before</i> that row's event/label timestamp. The join physically cannot read the future.</p>
+    <p><b>StreamFlow example — <code>user_avg_watch_time_7d</code>:</b> for the training example "user U was shown video V on 10 March — did U watch it?", the store serves the feature as of 10 March (window 3–10 March). Computing it naively over today's full watch table would include watches that happened <i>after</i> 10 March — some caused by the recommendation itself — which is <b>data leakage</b>: offline accuracy looks brilliant, production disappoints. At inference, the online store returns U's latest value in milliseconds for the live request, computed by the identical definition that built the training data.</p>
   </div></details>
 
+  <h3>🏆 Mid-Sem Paper EC2 — Regular Set 2 (Actual Exam)</h3>
+
+  <details class="qa"><summary>Q1. SmartCity IoT — data models per data type, row vs column store, serialization, processing pipeline <span class="marks">10 marks</span></summary><div class="answer">
+    <h4>(a) Data models for the three data types (3 marks)</h4>
+    <table>
+      <thead><tr><th>Data type</th><th>Recommended model</th><th>Justification (query pattern + scale)</th></tr></thead>
+      <tbody>
+        <tr><td>Vehicle GPS events — structured, 10,000 events/s</td><td><b>Time-series model</b> (TimescaleDB / InfluxDB); a wide-column NoSQL store (Cassandra) is also defensible</td><td>Append-only writes at very high rate; the dominant queries are time-windowed aggregates per road segment or vehicle ("average speed, last 5 minutes"); time-series engines add retention and downsampling. One relational server cannot sustain 10,000 writes/s plus the window scans.</td></tr>
+        <tr><td>Traffic camera footage — unstructured video (100 cameras, 30 fps, 1080p)</td><td><b>Object storage (data lake) for the streams + a metadata catalog</b> (document or relational: camera_id, location, start_ts, codec)</td><td>No database stores pixels well — video is unstructured, huge and append-only. Store blobs cheaply, query the catalog to locate footage; ML jobs (vehicle counting) read the blobs by reference.</td></tr>
+        <tr><td>Pollution + weather reports — semi-structured JSON from government APIs</td><td><b>Document model</b> (MongoDB / PostgreSQL JSONB)</td><td>Nested, evolving third-party schemas; store documents as-is and query by region/date without a migration every time the API adds fields.</td></tr>
+      </tbody>
+    </table>
+    <p><i>Why no graph model:</i> no stated query follows relationships — graph would only enter for road-network connectivity/routing. Use the 3-step recipe: relationship shape → dominant query → name the model + an example system.</p>
+
+    <h4>(b) Row-store vs column-store for this scenario (3 marks)</h4>
+    <table>
+      <thead><tr><th></th><th>Row-store</th><th>Column-store</th></tr></thead>
+      <tbody>
+        <tr><td>Fast at</td><td>Writing/reading whole records (OLTP-style)</td><td>Scanning few columns over many rows (OLAP)</td></tr>
+        <tr><td>Compression</td><td>Weak — mixed types per row</td><td>Strong — similar sensor values stored adjacently (run-length)</td></tr>
+        <tr><td>Weakness</td><td>Analytics must read everything</td><td>Slow single-record writes and updates</td></tr>
+      </tbody>
+    </table>
+    <ol class="steps">
+      <li><b>GPS hot path (real-time alerts): row-oriented.</b> Each event is written and consumed as a whole record at 10,000/s — write-optimized ingest (Avro on the wire into a row-layout / time-series write path). Alerting reads the full latest record, never column scans.</li>
+      <li><b>Historical analytics (weekly pollution trends over months of data): columnar</b> — Parquet in the lake or a columnar warehouse. A trend query touches 3–4 columns (timestamp, station, PM2.5) out of dozens: column pruning cuts I/O roughly in proportion (≈10× here), and similar adjacent values compress heavily, making months of history cheaply scannable.</li>
+      <li><b>Video: neither</b> — binary blobs in object storage; only its metadata catalog follows the rules above.</li>
+    </ol>
+    <p><b>Trade-off summary:</b> use both in sequence — hot row-oriented ingest for freshness, periodically compacted into columnar Parquet for cheap history. Pay write-friendliness where data lands; pay read-friendliness where analysts scan.</p>
+
+    <h4>(c) Serialization for vehicle → cloud transmission: JSON vs Protobuf vs Avro (2 marks)</h4>
+    <p><b>Role:</b> in-vehicle readings (in-memory objects) are serialized to bytes for transmission over constrained mobile links and deserialized in the cloud; both sides must share the algorithm and schema. At 10,000 events/s, every byte per message multiplies into bandwidth and cost.</p>
+    <table>
+      <thead><tr><th></th><th>JSON</th><th>Protobuf</th><th>Avro</th></tr></thead>
+      <tbody>
+        <tr><td>Encoding</td><td>Text; field names repeat in every message</td><td>Binary; numeric field tags</td><td>Binary; no tags — values in schema order</td></tr>
+        <tr><td>Size (Kleppmann's record)</td><td>81 bytes</td><td>33 bytes</td><td>32 bytes — smallest</td></tr>
+        <tr><td>Schema &amp; evolution</td><td>No enforced schema; int/float ambiguity</td><td>.proto schema; never reuse tag numbers; new fields optional</td><td>Writer/reader schema resolution; add/remove fields only with defaults</td></tr>
+        <tr><td>Fit here</td><td>Debugging; the low-volume government-API side</td><td>Device→cloud over gRPC: compact, typed, cheap to parse on embedded CPUs</td><td>Kafka-centric streaming with a schema registry; best size + safest evolution</td></tr>
+      </tbody>
+    </table>
+    <p><b>Recommendation: binary</b> — Protobuf on the vehicle→cloud link (gRPC device SDKs) or Avro end-to-end if Kafka + a schema registry is the backbone. JSON at 81 bytes vs ~32 means roughly 60% of bandwidth wasted at 10,000 events/s.</p>
+
+    <h4>(d) Processing pipeline: raw IoT → ML-ready traffic features (2 marks)</h4>
+    <div class="formula">Sensors/vehicles → Kafka → ① Stream (Flink): validate, dedupe, map-match, geo-window → traffic alerts (&lt; 1 s) · ② Micro-batch (Spark Structured Streaming, 1–5 min): per-segment speed/flow aggregates → feature store (online + offline) · ③ Batch (nightly Spark): months of GPS + pollution + weather joins → training features → traffic-prediction model (scored live via ①)</div>
+    <ol class="steps">
+      <li><b>Stream</b> for the sub-second traffic alerts — unbounded events where latency <i>is</i> the requirement; cleaning here = drop GPS outliers, dedupe device retries.</li>
+      <li><b>Micro-batch</b> for near-real-time features (5-minute average speed per road segment): seconds-to-minutes freshness suffices, and micro-batching is cheaper and simpler to operate than pure streaming.</li>
+      <li><b>Batch</b> for the weekly pollution trend analysis and for model training over months of history — bounded data where accuracy and cost-efficiency matter and latency does not.</li>
+    </ol>
+  </div></details>
+
+  <details class="qa"><summary>Q2. ShopSphere e-commerce — 4-layer ML architecture, warehouse vs lake vs lakehouse, feature store <span class="marks">10 marks</span></summary><div class="answer">
+    <p><i>Note: this is the Set-1 Q3 template with a retail skin — the same three-part structure appeared in both sets, which is exactly why it tops the hot-topics ranking.</i></p>
+
+    <h4>(a) 4-layer data architecture for the multimodal recommender (3 marks)</h4>
+    <div class="formula">Kafka clickstream (high-velocity JSON) + CDC from legacy SQL + review/image/video uploads → ① Ingestion → ② Storage (raw lake, versioned Delta/Iceberg) → ③ Processing (conform → join → features/embeddings) → ④ Serving (feature store, training snapshots, rec API, BI)</div>
+    <ol class="steps">
+      <li><b>Ingestion layer</b> — a streaming broker for the real-time clickstream; CDC/batch connectors from the legacy relational databases (no load on production); object upload + API for reviews, images and videos. Activities: contract validation at the door, PII tagging, lineage capture.</li>
+      <li><b>Storage layer (raw / bronze)</b> — immutable as-delivered data on object storage under versioned table formats; raw is retained so any transformation can be replayed — the foundation of reproducibility.</li>
+      <li><b>Processing layer (silver → gold)</b> — dedupe and sessionize clickstream; conform legacy entities (one customer ID, one product ID across systems); extract features from unstructured content (review-text and image embeddings); publish tested, documented gold feature tables. One central, tested transformation layer replaces every scientist's private scripts — the direct fix for "70% of time locating, cleaning and integrating".</li>
+      <li><b>Serving layer</b> — feature store (offline + online), versioned training snapshots, the recommendation API and dashboards.</li>
+    </ol>
+
+    <h4>(b) Data Warehouse vs Data Lake vs Data Lakehouse for ShopSphere (4 marks)</h4>
+    <table>
+      <thead><tr><th>Criterion (from the question)</th><th>Warehouse</th><th>Lake</th><th>Lakehouse</th></tr></thead>
+      <tbody>
+        <tr><td>Unstructured images/videos/reviews for deep learning</td><td>Not supported — schema-on-write, tabular only</td><td>Native blob storage</td><td>Native blob storage — the same lake underneath</td></tr>
+        <tr><td>Structured SQL data for feature engineering</td><td>Excellent</td><td>Poor — no ACID or enforced schema; swamp and WORN risk</td><td>Excellent — SQL over Delta/Iceberg tables with schema enforcement</td></tr>
+        <tr><td>Data versioning &amp; reproducible ML results</td><td>Weak — expensive snapshots</td><td>Absent by default</td><td><b>Time travel + ACID transaction log</b> — pin "data as of" for every experiment</td></tr>
+        <tr><td>Reducing data silos &amp; the 70% integration tax</td><td>Needs a parallel lake for media → two copies, two stacks, more silos</td><td>One store but ungoverned → scientists keep writing custom cleaning scripts</td><td>One copy of all three sources, one catalog, one governance layer — BI and ML on the same tables</td></tr>
+      </tbody>
+    </table>
+    <p><b>Recommendation: Lakehouse.</b> Warehouse-only fails the multimodal requirement outright; lake-only is roughly what they suffer today — cheap but ungoverned, hence the 70% integration tax and irreproducible results. The lakehouse trains deep-learning models on raw media and runs SQL feature engineering on the same single copy of data, and its table-format versioning (time travel) is precisely the reproducibility the scenario says is missing.</p>
+
+    <h4>(c) Feature store: leakage prevention and point-in-time correctness (3 marks)</h4>
+    <p>One governed definition per feature, materialized to an <b>offline store</b> (historical tables for training) and an <b>online store</b> (key-value, millisecond serving). Same definition on both paths → no training-serving skew; time-stamped values → training joins are <b>point-in-time (as-of)</b>, so each training row sees only feature values known before its label event.</p>
+    <p><b>ShopSphere example — <code>user_clicks_per_category_7d</code> feeding a "will user U buy product P?" model:</b> for a training impression on 5 April, the store joins the feature as of 5 April (window 29 March – 5 April). A naive join over the full click table would include clicks made <i>after</i> the purchase — often caused by it (order tracking, re-views) — leaking the outcome into the features: offline AUC inflates, production performance collapses. At serve time the online store returns U's current value in milliseconds, computed by the identical definition; and because the offline store can rebuild any training set as of any date, results become reproducible — the scenario's other stated gap.</p>
+  </div></details>
+
+  <details class="qa"><summary>Q3. FinTrust Bank — credit-scoring data quality problems, drift metrics, validation framework <span class="marks">10 marks</span></summary><div class="answer">
+    <h4>(a) Three data quality problems with evidence (3 marks)</h4>
+    <table>
+      <thead><tr><th>Problem</th><th>Evidence in the scenario</th><th>Why it is that problem</th></tr></thead>
+      <tbody>
+        <tr><td><b>Data skew</b></td><td>Young borrowers (age &lt; 30) are 5% of training data vs 30% of the live applicant pool</td><td>The training sample is unrepresentative of the serving population — the model has barely learned young-borrower patterns, so its scores for 30% of today's applicants are unreliable</td></tr>
+        <tr><td><b>Data drift</b></td><td>Accuracy drops sharply after 3 months of deployment</td><td>The applicant-pool distribution keeps moving (demographics, incomes, economic conditions) away from the training snapshot — silent decay with no code change</td></tr>
+        <tr><td><b>Bias &amp; fairness</b></td><td>Certain demographic groups get systematically lower approval rates despite similar credit profiles</td><td>Group-conditioned outcome disparity not explained by creditworthiness — discrimination learned from historical data; a fair-lending/regulatory breach, not merely a quality bug</td></tr>
+      </tbody>
+    </table>
+    <p><b>Data leakage</b> — the fourth listed option — has no evidence here (nothing indicates outcome information inside the features); state that explicitly for the discrimination mark.</p>
+
+    <h4>(b) Two drift-detection metrics with thresholds (2 marks)</h4>
+    <ol class="steps">
+      <li><b>PSI</b> on the key scoring features (age, income, credit utilization): bin the training distribution into deciles and compare live application shares per bin over a rolling window; <b>PSI &gt; 0.2 → retrain</b> (0.1–0.2 = investigate). The age feature's PSI is already screaming here: a 5% → 30% segment share is a massive shift.</li>
+      <li><b>KS test</b> on continuous features and on the model's output-score distribution: D = maximum gap between training and live CDFs; <b>sustained p &lt; 0.05 over consecutive windows → retrain</b>. Score-distribution KS also catches combined shifts that no single feature shows.</li>
+    </ol>
+    <p><i>Credit-specific addition:</i> track approval rate per demographic group — a widening gap is simultaneously a drift signal and a fairness alarm.</p>
+
+    <h4>(c) Pre-ingestion vs pre-training validation — which catches the bias (2 marks)</h4>
+    <p><b>Pre-ingestion validation</b> runs per source feed at the pipeline boundary (bureau files, partner-bank feeds, application forms): schema/contract conformance, types, ranges (age 18–100, income ≥ 0), null shares, freshness — each record in isolation. <b>Pre-training validation</b> runs on the assembled training dataset just before training: representativeness vs the current applicant pool, label balance, leakage scan, point-in-time correctness of bureau features.</p>
+    <p><b>The young-borrower underrepresentation is caught by pre-training validation:</b> an assertion comparing training segment shares against the live applicant-pool baseline (5% vs 30% for age &lt; 30) fails immediately. Pre-ingestion cannot see it — every individual young-borrower record is valid; the defect is a property of the dataset's aggregate composition, visible only when the training set is assembled.</p>
+
+    <h4>(d) Data validation framework for the credit-scoring pipeline (3 marks)</h4>
+    <table>
+      <thead><tr><th>Dimension</th><th>FinTrust checks</th></tr></thead>
+      <tbody>
+        <tr><td>Completeness</td><td>Null shares for income, employment and bureau fields — per demographic slice, so gaps cannot hide inside averages</td></tr>
+        <tr><td>Consistency</td><td>Same units/currency across source systems (monthly vs annual income!), one customer identity across bank + bureau records</td></tr>
+        <tr><td>Accuracy</td><td>Range and validity rules: age 18–100, income ≥ 0, valid product codes; cross-field logic (loan start ≤ application date)</td></tr>
+        <tr><td>Timeliness</td><td>Bureau-data freshness SLA; never score a stale snapshot as current</td></tr>
+        <tr><td>Fairness</td><td>Training segment shares vs the applicant pool; approval-rate and error-rate parity by group in production</td></tr>
+      </tbody>
+    </table>
+    <ol class="steps">
+      <li><b>Pre-ingestion:</b> data contracts with bureaus and partner feeds (schema, units, mandatory currency code, change process); PII tagged and access-restricted on landing; failing batches quarantined with alerts, never silently dropped.</li>
+      <li><b>Transformation stage:</b> application dedup, entity resolution, unit/currency standardization, referential integrity.</li>
+      <li><b>Pre-training:</b> representativeness assertions (age/demographic shares vs the live pool), label balance, <b>leakage scan</b> — exclude post-decision fields (e.g. the repayment behaviour of the very loan being decided) and enforce point-in-time bureau features.</li>
+      <li><b>Post-deployment:</b> PSI/KS drift monitors, group-wise approval and false-rejection tracking, prediction-distribution watch; breaches trigger CT retraining plus a fairness review.</li>
+    </ol>
+    <div class="key-point">Credit scoring is regulated: every check must be an automated test inside the orchestrated pipeline, results logged with lineage, and failures must <b>gate</b> deployment — an auditable trail from any lending decision back to the exact data batch that trained the model.</div>
+  </div></details>
+
+  <h3>End-Sem Paper EC3 Set 1 — mid-sem-syllabus questions only</h3>
+  <p>EC3 format: open book, 40%, 2.5 hours — Part A (10 × 0.5 contextual fill-ins), Part B (3 × 5 short answers), Part C (2 × 10 long answers). Solved below: everything inside sessions 1–7; exclusions listed after.</p>
+
+  <details class="qa"><summary>Part A. Contextual fill-in-the-blanks — the 8 in-syllabus blanks <span class="marks">0.5 each</span></summary><div class="answer">
+    <table>
+      <thead><tr><th>#</th><th>Scenario cue</th><th>Answer</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>Raw clickstream stored "as-is" → deduplicated, validated layer → business-level aggregates</td><td><b>Medallion</b> Architecture</td><td>The Bronze/Silver/Gold layered design — S3's layered architectures</td></tr>
+        <tr><td>4</td><td>Precomputed user features (7-day session count) served to both training and real-time inference</td><td><b>Feature</b> store</td><td>One definition, offline + online materialization (S5)</td></tr>
+        <tr><td>5</td><td>MapReduce word count: all values for the same word are combined</td><td><b>Reduce</b> phase</td><td>Map emits (word, 1); reduce combines values sharing a key — the sort/group transport before it is the shuffle, which Set 2 asks</td></tr>
+        <tr><td>6</td><td>Prices arrive as strings instead of decimals, breaking downstream jobs</td><td>unmanaged <b>schema</b> evolution</td><td>A type change is a breaking schema change with no contract/registry at the boundary (S1/S7)</td></tr>
+        <tr><td>7</td><td>RAG answers go stale — the document store not refreshed for months</td><td>data <b>freshness</b></td><td>The freshness observability pillar: is the data up to date, when did it last land? (S5)</td></tr>
+        <tr><td>8</td><td>"Income" treated differently after merging a monthly-figure and an annual-figure system</td><td>data <b>integration</b> issue</td><td>Semantic/unit standardization failure when merging sources (consistency is also creditable)</td></tr>
+        <tr><td>9</td><td>"ingest → validate → transform → train → evaluate" as a directed graph of tasks</td><td><b>DAG</b></td><td>Directed Acyclic Graph — how Airflow/Dagster represent pipelines (S4)</td></tr>
+        <tr><td>10</td><td>Expected schema, ranges and semantics defined and enforced at ingestion</td><td>data <b>contract</b></td><td>The producer–consumer agreement enforced at the pipeline boundary (S7)</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="qa"><summary>Part B Q2. Conflicting patient weights from EHR batch vs IoT stream — quality dimensions + early checks <span class="marks">5 marks</span></summary><div class="answer">
+    <h4>(a) Two data quality dimensions most likely violated</h4>
+    <p><b>Consistency</b> — the same patient carries two contradictory values (68 kg vs 75 kg) across sources at the same logical time: cross-source agreement is broken. <b>Accuracy</b> — at least one value is wrong as a statement about the patient's true weight (unit slip, stale reading or device error). (<i>Timeliness</i> is a defensible alternative second pick: the batch EHR may be presenting an old measurement as current.)</p>
+    <h4>(b) Link each dimension to the scenario + one practical early check</h4>
+    <table>
+      <thead><tr><th>Dimension</th><th>Link to the scenario</th><th>Automated early check</th></tr></thead>
+      <tbody>
+        <tr><td>Consistency</td><td>Legacy EHR (batch, lagging) and IoT monitors (stream, fresh) write the same attribute independently with no reconciliation rule</td><td>Cross-source reconciliation test at the merge point: for one patient_id within a time window, assert |EHR value − IoT value| ≤ tolerance (e.g. 2 kg); conflicts go to a quarantine queue with a precedence rule (latest <i>event-time</i> wins) instead of a silent overwrite</td></tr>
+        <tr><td>Accuracy</td><td>A 7 kg gap suggests a wrong unit (lb vs kg), a stale batch value or a mis-calibrated device</td><td>Ingestion-time validation per source: physiological range + unit checks, plus per-source distribution monitoring (a feed whose weights sit ≈2.2× high is sending pounds); compare event timestamps, not load timestamps, so a late batch value is never treated as the newest</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="qa"><summary>Part B Q3. Churn model degrades post-pandemic — explain drift, monitor, mitigate <span class="marks">5 marks</span></summary><div class="answer">
+    <h4>(a) What data drift means in this context</h4>
+    <p><b>Data drift</b> = the statistical distribution of the model's production inputs has moved away from the distribution it was trained on. Post-pandemic, the behaviour features (session frequency, basket size, channel mix, purchase cadence) no longer look like the training data, so the patterns the model learned no longer describe current customers — performance decays although no code or pipeline failed: the classic "pipeline green, model wrong" silent data failure. If the behaviour→churn relationship itself changed, that is additionally <b>concept drift</b> — most post-pandemic shifts contain both.</p>
+    <h4>(b) One monitoring approach + one mitigation strategy</h4>
+    <p><b>Monitoring:</b> a scheduled distribution comparison between the training snapshot and a rolling production window per key feature — PSI (alert at &gt; 0.2, investigate 0.1–0.2) or a KS test (sustained p &lt; 0.05) — plus the prediction-score distribution and live precision/recall wherever churn labels arrive.</p>
+    <p><b>Mitigation:</b> continuous training (CT) — a retraining pipeline triggered by the drift alert (or on schedule) that retrains on a recent post-pandemic window, validates against a holdout, and republishes through the model registry; in the interim, reweight training data toward recent periods so the model tracks the new behaviour sooner.</p>
+  </div></details>
+
+  <details class="qa"><summary>Part C Q2. Omni-channel retailer: dashboards ≠ drill-downs — ingestion vs transformation analysis + Medallion design <span class="marks">10 marks</span></summary><div class="answer">
+    <h4>(a) Ingestion problem or integration/transformation problem? (≈4 marks)</h4>
+    <table>
+      <thead><tr><th>Symptom</th><th>Root cause lives in…</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Duplicate transactions from retry logic</td><td><b>Ingestion</b></td><td>At-least-once delivery with no idempotent landing (no dedup key, no MERGE) — the duplicates are created at the door</td></tr>
+        <tr><td>Late-arriving events from some stores</td><td><b>Ingestion/processing boundary</b></td><td>Events arrive after aggregates were computed; ingestion must capture event time, and transformation must be able to reprocess affected periods</td></tr>
+        <tr><td>Schema changes (new columns, type changes) from the new POS vendor</td><td><b>Ingestion</b></td><td>No data contract / schema registry at the boundary — breaking changes flowed in unmanaged</td></tr>
+      </tbody>
+    </table>
+    <p><b>Verdict: primarily a data ingestion problem.</b> All three root causes originate at the ingestion boundary — delivery semantics, event-time capture, contract enforcement; the revenue-vs-drill-down mismatch is merely the downstream symptom surfacing at integration time. The transformation layer shares secondary responsibility for not being defensive: idempotent upserts, reprocessing windows for late data and schema-aware parsing would have contained each failure. So: ingestion-led, with missing transformation safeguards.</p>
+
+    <h4>(b) Medallion (Bronze/Silver/Gold) design for this retailer (≈6 marks)</h4>
+    <div class="formula">POS / store feeds → Bronze (raw, append-only, load metadata) → Silver (idempotent MERGE dedup, conformed schema, late-event upserts by event date) → Gold (revenue aggregates rebuilt from Silver) → dashboards = drill-downs</div>
+    <ol class="steps">
+      <li><b>Bronze — raw:</b> land every record append-only, exactly as delivered — duplicates, vendor schema variants and all — stamped with ingestion metadata (source, batch_id, load_ts, event_ts, checksum). Never edited: the immutable audit and replay base.</li>
+      <li><b>Silver — cleaned/conformed:</b> <b>deduplication</b> via idempotent MERGE/upsert on the natural key (store_id + pos_txn_id + event_ts), so retry copies collapse into one row however often they arrive. <b>Late arrivals:</b> process by <i>event date</i> — upsert into the day the transaction actually happened and recompute the affected event-date partitions when stragglers land. <b>Schema evolution:</b> a data contract + schema registry with the POS vendor — additive columns with defaults are auto-accepted; type changes are breaking → routed to quarantine with an alert, never silently loaded.</li>
+      <li><b>Gold — business aggregates:</b> daily revenue by store/channel derived only from Silver and recomputed (or incrementally recomputed for the partitions Silver touched), so executive totals equal transaction drill-downs <i>by construction</i> — both read the same deduplicated base.</li>
+    </ol>
+    <p><b>Quality checks and metadata to prevent recurrence:</b> at Bronze landing — contract/schema validation, volume and freshness alarms; at Silver — a uniqueness assertion on the natural key, a dedup-rate metric, null/type tests, lateness-distribution monitoring; at Gold — a <b>reconciliation test</b>: gold daily total = sum of silver transactions per store/day, alerting on any mismatch. Lineage is captured at every hop so a wrong dashboard figure traces back to the exact batch and source, and the five observability pillars (freshness, volume, schema, distribution, lineage) are dashboarded for the pipeline itself.</p>
+  </div></details>
+
+  <div class="card"><b>Excluded from EC3 Set 1 (beyond the mid-sem syllabus):</b>
+    <ul>
+      <li><b>Part A blanks 1–2</b> (event-time semantics; HDFS block replication / fault tolerance) — stream-processing time semantics and Hadoop cluster internals belong to post-mid-sem sessions.</li>
+      <li><b>Part B Q1</b> (event-time vs processing-time + watermarks for late-arriving POS events) — event-time/watermark stream processing is taught after session 7.</li>
+      <li><b>Part C Q1</b> (LLM fine-tuning data pipeline: tokenization, embedding generation, RAG refresh) — LLM/GenAI data-pipeline topics are end-sem territory outside sessions 1–7.</li>
+    </ul>
+  </div>
+
+  <h3>End-Sem Paper EC3 Set 2 — mid-sem-syllabus questions only</h3>
+  <p>Same EC3 format as Set 1. In-syllabus questions solved below; exclusions listed after.</p>
+
+  <details class="qa"><summary>Part A. Contextual fill-in-the-blanks — the 8 in-syllabus blanks <span class="marks">0.5 each</span></summary><div class="answer">
+    <table>
+      <thead><tr><th>#</th><th>Scenario cue</th><th>Answer</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>Raw IoT sensor logs → validated, conformed layer → hourly KPIs for dashboards</td><td><b>Medallion</b> Architecture</td><td>The Bronze/Silver/Gold layered pattern (S3)</td></tr>
+        <tr><td>4</td><td>Centralized "last 30-day transaction count" reused consistently by many models</td><td><b>Feature</b> store</td><td>Shared, governed feature definitions across models (S5)</td></tr>
+        <tr><td>5</td><td>Intermediate key-value pairs sorted and grouped before reduction</td><td><b>Shuffle</b> (shuffle &amp; sort) phase</td><td>The transport/grouping step between map and reduce — Set 1 asked the combining step, which is reduce</td></tr>
+        <tr><td>6</td><td>A downstream model breaks after a source silently adds a categorical column</td><td>unmanaged <b>schema</b> evolution</td><td>An uncontracted schema change propagating downstream (S1/S7)</td></tr>
+        <tr><td>7</td><td>RAG degrades because new research papers are not ingested regularly</td><td>data <b>ingestion</b> practices</td><td>No regular ingestion cadence keeping the corpus current — "freshness" is also creditable (S7/S5)</td></tr>
+        <tr><td>8</td><td>Two merged systems define "active customer" differently → inconsistent churn metrics</td><td>data <b>consistency</b> issue</td><td>Definitional/semantic consistency across merged sources — "integration" is also creditable</td></tr>
+        <tr><td>9</td><td>"extract → validate → transform → load → train" as a directed graph of tasks</td><td><b>DAG</b></td><td>Directed Acyclic Graph in the orchestrator (S4)</td></tr>
+        <tr><td>10</td><td>Documented schema, nullability and value ranges enforced at the pipeline boundary</td><td>data <b>contract</b></td><td>The producer–consumer agreement with enforcement at the boundary (S7)</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <details class="qa"><summary>Part B Q2. Fraud model precision drops — a partner bank sends unconverted currency <span class="marks">5 marks</span></summary><div class="answer">
+    <h4>(a) Two data quality dimensions violated</h4>
+    <p><b>Accuracy</b> — interpreted in the model's base currency, the new partner's amounts are numerically wrong (a routine purchase in a weaker currency looks like a huge anomaly), so the amount-based feature values no longer reflect reality — hence legitimate transactions flagged as fraud and the precision drop. <b>Consistency</b> — the same field, transaction_amount, means different things across sources: cross-source semantic/unit standardization is broken. (<i>Validity</i> is an acceptable alternative wording for the first.)</p>
+    <h4>(b) Link each dimension + one automated pre-inference check</h4>
+    <table>
+      <thead><tr><th>Dimension</th><th>Link to the scenario</th><th>Automated check (before model inference)</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>Unconverted amounts distort every amount-derived feature the fraud model uses</td><td><b>Per-source distribution monitor</b> on amount at ingestion: quantiles/PSI per source partition — a new feed whose median sits tens of times off the fleet (e.g. ≈80× for an unconverted currency) alarms on day one, before any record reaches the model</td></tr>
+        <tr><td>Consistency</td><td>No enforced unit convention was agreed when the partner bank was onboarded</td><td><b>Data contract + schema registry</b>: currency_code is a mandatory field, and an ingestion assertion rejects/quarantines records whose currency ≠ base currency unless a conversion rate and flag are present</td></tr>
+      </tbody>
+    </table>
+    <p><i>Worth one extra line:</i> also monitor model precision per source segment — a quality incident localized to one partner appears as a segment-level drop long before the global average moves.</p>
+  </div></details>
+
+  <details class="qa"><summary>Part B Q3. Recommendations turn irrelevant after a UI redesign — drift, early signal, mitigation <span class="marks">5 marks</span></summary><div class="answer">
+    <h4>(a) What data drift means in this context</h4>
+    <p>The redesign changed <i>how users express interest</i> — click positions, dwell times, navigation paths, session shapes — so the distribution of the model's input features in production no longer matches the pre-redesign training distribution. That is <b>data drift</b>: the world generating the data changed while the model's learned mapping stayed frozen, so relevance decays with no code or model change. (If a click's meaning as an interest signal itself changed, concept drift rides along — the mitigation is the same.)</p>
+    <h4>(b) One early signal + one mitigating action</h4>
+    <p><b>Early signal:</b> distribution monitoring of the key interaction features (click-through rate, dwell time, click-position distribution) and of the model's prediction scores — PSI/KS between the training window and a rolling live window, correlated with the release calendar: a step-change on redesign day is a definitive drift signature long before business KPIs confirm it.</p>
+    <p><b>Action:</b> trigger retraining (CT) on post-redesign interaction data once enough has accumulated, validated through an A/B test against the old model; in the gap, blend in behaviour-light fallbacks (popularity/recency ranking) so recommendations degrade gracefully instead of confidently serving stale patterns.</p>
+  </div></details>
+
+  <details class="qa"><summary>Part C Q2(b). Redesign a distributed architecture for real-time events + low-latency queries at scale <span class="marks">5 marks</span></summary><div class="answer">
+    <p>This is the Session-3 Lambda-vs-Kappa design question in end-sem clothing. Given an existing batch estate plus new real-time needs, propose a <b>Lambda architecture</b>:</p>
+    <div class="formula">All sources → durable partitioned log (Kafka) → Speed layer: Flink/Spark Streaming incremental aggregates → real-time views (low-latency NoSQL) · same log → lake (Parquet/Delta) → Batch layer: Spark full recomputation → batch views (warehouse) · Serving layer merges both for queries</div>
+    <ol class="steps">
+      <li><b>Real-time event processing:</b> everything is ingested through an immutable, partitioned, replicated log; the speed (hot) layer processes events as they arrive and maintains incremental real-time views — fresh within seconds, approximate.</li>
+      <li><b>Low-latency queries:</b> queries never scan raw history — they hit <i>precomputed</i> views: real-time views for the recent window, indexed batch views for deep history; the serving layer merges them so answers are both fresh and complete.</li>
+      <li><b>Scalability:</b> partitioned log + scale-out stream and batch workers + separation of storage (cheap object store) and compute (elastic clusters) — each layer scales independently.</li>
+      <li><b>The batch-vs-stream trade-off, handled:</b> batch remains the accurate, cost-effective engine for enormous historical recomputation; streaming buys latency on the in-motion slice at an accuracy/cost premium — Lambda assigns each workload to the side that does it best.</li>
+      <li><b>Justification + the alternative:</b> Lambda's cost is duplicate logic in two codebases — mitigate with a unified engine (Spark/Beam) or shared feature/metric definitions. If the team can run everything as streams and history is modest enough to replay from the log, <b>Kappa</b> (one stream codebase, replay for recomputation) is the simpler evolution; for big-data analytics over huge history, batch's cost-efficiency keeps Lambda the safer recommendation.</li>
+    </ol>
+  </div></details>
+
+  <div class="card"><b>Excluded from EC3 Set 2 (beyond the mid-sem syllabus):</b>
+    <ul>
+      <li><b>Part A blanks 1–2</b> (event-time processing; the NameNode as HDFS's central metadata service) — stream-processing semantics and HDFS internals are post-mid-sem sessions.</li>
+      <li><b>Part B Q1</b> (event-time + watermark-duration trade-off for late trip events) — watermark semantics are taught in the stream-processing session after the mid-sem.</li>
+      <li><b>Part C Q1</b> (vertical vs horizontal scaling, Spark cluster pipeline and partitioning keys for CLV) — distributed processing and cluster-scaling design is post-mid-sem material.</li>
+      <li><b>Part C Q2(a)</b> (HDFS architecture + MapReduce cluster diagrams) — Hadoop internals are post-mid-sem; only the MapReduce programming idea (S1) is in scope, which is why part (b) is solved above and (a) is not.</li>
+    </ul>
+  </div>
 </section>
 
 </main>
 </div>
 <button id="topBtn" title="Back to top">↑</button>
+<div class="zoom-overlay" id="zoomOverlay" hidden>
+  <div class="zoom-stage" id="zoomStage"><div class="zoom-inner" id="zoomInner"></div></div>
+  <div class="zoom-toolbar">
+    <button data-z="out" title="Zoom out" aria-label="Zoom out">−</button>
+    <button data-z="in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button data-z="reset" title="Reset view" aria-label="Reset view">⟲</button>
+    <button data-z="close" title="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="zoom-hint">Scroll / pinch to zoom · drag to pan · double-click to toggle · Esc or tap outside to close</div>
+</div>
 <footer class="site-footer">
   Made for BITS Pilani WILP M.Tech (AI &amp; ML) · Mid-Semester EC2 Prep · Study notes simplified from course material.<br>
-  Tip: use the 🌙 button for dark mode · All answers open/close on tap · Works offline once loaded.
+  Tip: use the 🌙 button for dark mode · Tap any diagram to zoom 🔍 · All answers open/close on tap · Works offline once loaded.
 </footer>
+<script>
+(function () {
+  const overlay = document.getElementById('zoomOverlay');
+  const stage = document.getElementById('zoomStage');
+  const inner = document.getElementById('zoomInner');
+  let scale = 1, tx = 0, ty = 0;
+  const pointers = new Map();
+  let pinchDist = 0, last = null, downTime = 0, movedTotal = 0, lastTap = 0;
+
+  function apply() {
+    inner.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function openZoom(svg) {
+    inner.innerHTML = '';
+    const c = svg.cloneNode(true);
+    c.style.maxWidth = 'none';
+    c.removeAttribute('width'); c.removeAttribute('height');
+    inner.appendChild(c);
+    let w = 800, h = 600;
+    const vb = c.viewBox && c.viewBox.baseVal;
+    if (vb && vb.width > 0) { w = vb.width; h = vb.height; }
+    else { try { const bb = c.getBBox(); if (bb.width) { w = bb.width; h = bb.height; } } catch (e) {} }
+    const fit = Math.min((innerWidth * 0.92) / w, (innerHeight * 0.82) / h);
+    inner.style.width = (w * fit) + 'px';
+    inner.style.height = (h * fit) + 'px';
+    c.setAttribute('width', '100%'); c.setAttribute('height', '100%');
+    scale = 1; tx = 0; ty = 0; apply();
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeZoom() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    pointers.clear(); pinchDist = 0; last = null;
+  }
+  function zoomAt(px, py, factor) {
+    const ns = Math.min(14, Math.max(0.25, scale * factor));
+    const k = ns / scale;
+    const r = stage.getBoundingClientRect();
+    const x = px - r.left - r.width / 2, y = py - r.top - r.height / 2;
+    tx = x - (x - tx) * k; ty = y - (y - ty) * k; scale = ns; apply();
+  }
+  function toggleZoom(px, py) {
+    if (scale > 1.25) { scale = 1; tx = 0; ty = 0; apply(); }
+    else zoomAt(px, py, 2.4 / scale);
+  }
+
+  document.querySelectorAll('pre.mermaid').forEach(function (p) {
+    p.addEventListener('click', function () {
+      const svg = p.querySelector('svg');
+      if (svg) openZoom(svg);
+    });
+  });
+
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+
+  stage.addEventListener('pointerdown', function (e) {
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const p = Array.from(pointers.values());
+      pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    } else if (pointers.size === 1) {
+      last = { x: e.clientX, y: e.clientY };
+      downTime = Date.now(); movedTotal = 0;
+    }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2 && pinchDist > 0) {
+      const p = Array.from(pointers.values());
+      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      const mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+      if (d > 0) { zoomAt(mx, my, d / pinchDist); pinchDist = d; }
+      movedTotal += 20;
+    } else if (pointers.size === 1 && last) {
+      const dx = e.clientX - last.x, dy = e.clientY - last.y;
+      tx += dx; ty += dy; movedTotal += Math.abs(dx) + Math.abs(dy);
+      last = { x: e.clientX, y: e.clientY }; apply();
+    }
+  });
+  stage.addEventListener('pointerup', function (e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchDist = 0;
+    if (pointers.size === 1) { const p = Array.from(pointers.values())[0]; last = { x: p.x, y: p.y }; }
+    if (pointers.size === 0) {
+      last = null;
+      const quickTap = movedTotal < 10 && (Date.now() - downTime) < 350;
+      if (quickTap) {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        if (el && !inner.contains(el)) { closeZoom(); return; }
+        const now = Date.now();
+        if (now - lastTap < 350) { toggleZoom(e.clientX, e.clientY); lastTap = 0; }
+        else lastTap = now;
+      }
+    }
+  });
+  stage.addEventListener('pointercancel', function (e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchDist = 0;
+    if (pointers.size === 0) last = null;
+  });
+  stage.addEventListener('dblclick', function (e) { toggleZoom(e.clientX, e.clientY); });
+
+  document.querySelector('.zoom-toolbar').addEventListener('click', function (e) {
+    const b = e.target.closest('button'); if (!b) return;
+    const r = stage.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (b.dataset.z === 'in') zoomAt(cx, cy, 1.4);
+    else if (b.dataset.z === 'out') zoomAt(cx, cy, 1 / 1.4);
+    else if (b.dataset.z === 'reset') { scale = 1; tx = 0; ty = 0; apply(); }
+    else if (b.dataset.z === 'close') closeZoom();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeZoom();
+  });
+})();
+</script>
 <script>
 const btn = document.getElementById('themeBtn');
 function syncBtn() { btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
